@@ -278,11 +278,13 @@
     const mainEl = document.getElementById("taChartMain");
     const rsiEl = document.getElementById("taChartRsi");
     const btn = document.getElementById("taToggleRsiBtn");
+    const chk = document.getElementById("taShowRsi");
     const h = taRsiHidden ? 520 : 380;
     if (mainEl) mainEl.style.height = `${h}px`;
     if (taMainChart && mainEl) taMainChart.resize(mainEl.clientWidth, h);
     if (rsiEl) rsiEl.style.display = taRsiHidden ? "none" : "block";
     if (btn) btn.textContent = taRsiHidden ? "⤡ Show RSI" : "⤢ Hide RSI / Expand";
+    if (chk) chk.checked = !taRsiHidden;
   }
 
   function toggleTaRsi() {
@@ -371,7 +373,7 @@
     const rsiEl = document.getElementById("taChartRsi");
     mainEl.innerHTML = "";
     rsiEl.innerHTML = "";
-    const chartOpts = { layout: { background: { color: "#0b0f17" }, textColor: "#cbd5e1" }, grid: { vertLines: { color: "#1e293b" }, horzLines: { color: "#1e293b" } }, timeScale: { timeVisible: tf === "INTRADAY_15M", borderColor: "#243047" } };
+    const chartOpts = { layout: { background: { color: "#0b0f17" }, textColor: "#cbd5e1" }, grid: { vertLines: { color: "#1e293b" }, horzLines: { color: "#1e293b" } }, timeScale: { timeVisible: tf === "INTRADAY_15M", borderColor: "#243047" }, crosshair: { mode: 0 } };
     const hMain = taRsiHidden ? 520 : 380;
     mainEl.style.height = `${hMain}px`;
     rsiEl.style.display = taRsiHidden ? "none" : "block";
@@ -379,9 +381,19 @@
     taRsiChart = LightweightCharts.createChart(rsiEl, { ...chartOpts, height: 130 });
     const candles = d.candles || [];
     const markers = (d.chart_markers || []).slice().sort((a, b) => a.time - b.time);
+    const emaLabels = m.ema_labels || (tf === "INTRADAY_15M" ? [5, 8, 13, 21] : (tf === "MONTHLY" ? [10, 20, 50, 100] : [21, 34, 55, 89]));
+    ["thEma1", "thEma2", "thEma3", "thEma4"].forEach((id, i) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = `EMA ${emaLabels[i]}`;
+    });
+    const cntEl = document.getElementById("taCandleCount");
+    if (cntEl) cntEl.textContent = `Candles: ${candles.length}`;
+
+    let cs = null;
     let markerTarget = null;
+    const emaSeriesList = [];
     if (pat !== "line") {
-      const cs = taMainChart.addCandlestickSeries({ upColor: "#10b981", downColor: "#ef4444", borderVisible: false, wickUpColor: "#10b981", wickDownColor: "#ef4444" });
+      cs = taMainChart.addCandlestickSeries({ upColor: "#10b981", downColor: "#ef4444", borderVisible: false, wickUpColor: "#10b981", wickDownColor: "#ef4444" });
       cs.setData(candles);
       markerTarget = cs;
     }
@@ -389,14 +401,99 @@
       [["ema21", "#38bdf8"], ["ema34", "#22c55e"], ["ema55", "#f59e0b"], ["ema89", "#ef4444"]].forEach(([k, col], idx) => {
         const s = taMainChart.addLineSeries({ color: col, lineWidth: 1.6, priceLineVisible: false });
         s.setData(candles.map((c, i) => ({ time: c.time, value: d.series[k][i] })).filter((x) => x.value !== null));
+        emaSeriesList.push(s);
         if (!markerTarget && idx === 0) markerTarget = s;
       });
     }
-    if (markerTarget && markers.length && typeof markerTarget.setMarkers === "function") {
-      markerTarget.setMarkers(markers);
-    }
     const rs = taRsiChart.addLineSeries({ color: "#a855f7", lineWidth: 1.8 });
-    rs.setData(candles.map((c, i) => (d.series.rsi[i] !== null ? { time: c.time, value: d.series.rsi[i] } : null)).filter(Boolean));
+    const rsiData = candles.map((c, i) => (d.series.rsi[i] !== null ? { time: c.time, value: d.series.rsi[i] } : null)).filter(Boolean);
+    rs.setData(rsiData);
+
+    const applyChartToggles = () => {
+      const showEmas = document.getElementById("taShowEmas")?.checked !== false;
+      const showSigs = document.getElementById("taShowSignals")?.checked !== false;
+      emaSeriesList.forEach((s) => s.applyOptions({ visible: showEmas }));
+      if (markerTarget && typeof markerTarget.setMarkers === "function") {
+        markerTarget.setMarkers(showSigs ? markers : []);
+      }
+    };
+    applyChartToggles();
+    const emaChk = document.getElementById("taShowEmas");
+    const sigChk = document.getElementById("taShowSignals");
+    const rsiChk = document.getElementById("taShowRsi");
+    if (emaChk) emaChk.onchange = applyChartToggles;
+    if (sigChk) sigChk.onchange = applyChartToggles;
+    if (rsiChk) {
+      rsiChk.checked = !taRsiHidden;
+      rsiChk.onchange = () => { taRsiHidden = !rsiChk.checked; syncTaChartHeights(); };
+    }
+
+    const barByTime = new Map();
+    candles.forEach((c, i) => {
+      barByTime.set(c.time, {
+        ...c,
+        e1: d.series.ema21?.[i],
+        e2: d.series.ema34?.[i],
+        e3: d.series.ema55?.[i],
+        e4: d.series.ema89?.[i],
+        rsi: d.series.rsi?.[i],
+      });
+    });
+    const renderHud = (bar) => {
+      const hud = document.getElementById("taOhlcHud");
+      if (!hud || !bar) return;
+      const chg = bar.close - bar.open;
+      const col = chg >= 0 ? "#34d399" : "#f87171";
+      hud.innerHTML = `<span>O:<strong style="color:${col}">${bar.open}</strong></span><span>H:<strong style="color:${col}">${bar.high}</strong></span><span>L:<strong style="color:${col}">${bar.low}</strong></span><span>C:<strong style="color:${col}">${bar.close}</strong></span><span>Vol:<strong>${bar.volume ?? 0}</strong></span><span style="color:#38bdf8;">EMA${emaLabels[0]}:${fmt(bar.e1)}</span><span style="color:#a855f7;">RSI:${fmt(bar.rsi)}</span>`;
+    };
+    if (candles.length) renderHud(barByTime.get(candles[candles.length - 1].time));
+
+    let syncingRange = false;
+    taMainChart.timeScale().subscribeVisibleLogicalRangeChange((range) => {
+      if (syncingRange || !range) return;
+      syncingRange = true;
+      taRsiChart.timeScale().setVisibleLogicalRange(range);
+      syncingRange = false;
+    });
+    taRsiChart.timeScale().subscribeVisibleLogicalRangeChange((range) => {
+      if (syncingRange || !range) return;
+      syncingRange = true;
+      taMainChart.timeScale().setVisibleLogicalRange(range);
+      syncingRange = false;
+    });
+
+    let syncingCross = false;
+    taMainChart.subscribeCrosshairMove((param) => {
+      if (syncingCross) return;
+      syncingCross = true;
+      if (param && param.time !== undefined && barByTime.has(param.time)) {
+        const b = barByTime.get(param.time);
+        renderHud(b);
+        if (b.rsi !== null && b.rsi !== undefined && typeof taRsiChart.setCrosshairPosition === "function") {
+          taRsiChart.setCrosshairPosition(b.rsi, param.time, rs);
+        }
+      } else {
+        if (candles.length) renderHud(barByTime.get(candles[candles.length - 1].time));
+        if (typeof taRsiChart.clearCrosshairPosition === "function") taRsiChart.clearCrosshairPosition();
+      }
+      syncingCross = false;
+    });
+    taRsiChart.subscribeCrosshairMove((param) => {
+      if (syncingCross) return;
+      syncingCross = true;
+      const targetS = cs || emaSeriesList[0];
+      if (param && param.time !== undefined && barByTime.has(param.time) && targetS) {
+        const b = barByTime.get(param.time);
+        renderHud(b);
+        if (typeof taMainChart.setCrosshairPosition === "function") {
+          taMainChart.setCrosshairPosition(b.close, param.time, targetS);
+        }
+      } else if (typeof taMainChart.clearCrosshairPosition === "function") {
+        taMainChart.clearCrosshairPosition();
+      }
+      syncingCross = false;
+    });
+
     taMainChart.timeScale().fitContent();
     taRsiChart.timeScale().fitContent();
 

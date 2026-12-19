@@ -501,7 +501,7 @@ function renderOverview(data) {
       if (isFrozen) leftPx += c.w;
       switch (c.key) {
         case "time": return `<td style="${st}">${r.time}</td>`;
-        case "sentiment": return `<td style="${st}"><span class="${sentCls}">${r.sentiment === "Bullish" ? "▲ Bullish" : "▼ Bearish"}</span></td>`;
+        case "sentiment": return `<td style="${st}"><span class="${sentCls}" style="white-space:nowrap;display:inline-flex;align-items:center;gap:4px;">${r.sentiment === "Bullish" ? "▲ Bullish" : "▼ Bearish"}</span></td>`;
         case "pe_ce_oi_chg": return `<td style="${st}">${fmtDelta(r.pe_ce_oi_chg)}</td>`;
         case "put_oi": return `<td class="pe-text" style="${st}">${fmt(r.put_oi)}</td>`;
         case "call_oi": return `<td class="ce-text" style="${st}">${fmt(r.call_oi)}</td>`;

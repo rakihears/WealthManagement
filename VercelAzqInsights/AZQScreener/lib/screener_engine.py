@@ -171,8 +171,10 @@ def evaluate_technical_metrics(
     lows = [float(c["low"]) for c in candles]
     vols = [float(c.get("volume", 0) or 0) for c in candles]
 
-    is_intraday = timeframe.upper() in ("INTRADAY_15M", "15M", "INTRADAY")
-    p1, p2, p3, p4 = (5, 8, 13, 21) if is_intraday else (21, 34, 55, 89)
+    tf_u = timeframe.upper()
+    is_intraday = tf_u in ("INTRADAY_15M", "15M", "INTRADAY")
+    is_monthly = tf_u in ("MONTHLY", "1MO", "1M")
+    p1, p2, p3, p4 = (5, 8, 13, 21) if is_intraday else ((10, 20, 50, 100) if is_monthly else (21, 34, 55, 89))
 
     ema21_s = _ema_series(closes, p1)
     ema34_s = _ema_series(closes, p2)
@@ -429,6 +431,8 @@ def _fetch_symbol_candles(
     tf_u = timeframe.upper()
     if tf_u in ("INTRADAY_15M", "15M", "INTRADAY"):
         tf_key, bars, period, interval = "15m", 300, "1mo", "15m"
+    elif tf_u in ("MONTHLY", "1MO", "1M"):
+        tf_key, bars, period, interval = "1mo", 120, "10y", "1mo"
     elif tf_u == "WEEKLY":
         tf_key, bars, period, interval = "1w", 156, "3y", "1wk"
     else:
@@ -700,7 +704,7 @@ def run_screener_scan(
 ) -> Dict[str, Any]:
     """DB-first Breakout & EMA Screener: serves derived rows from TimeSeriesStore when fresh/post-market."""
     universe = load_universe()
-    tf = timeframe.upper() if timeframe.upper() in ("DAILY", "WEEKLY", "INTRADAY_15M") else "DAILY"
+    tf = timeframe.upper() if timeframe.upper() in ("DAILY", "WEEKLY", "MONTHLY", "INTRADAY_15M") else "DAILY"
     store = get_ts_store()
     mkt_open = _is_nse_market_open()
     db_ttl = (300 if tf == "INTRADAY_15M" else 1800) if mkt_open else 16 * 3600

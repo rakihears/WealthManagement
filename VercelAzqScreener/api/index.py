@@ -94,8 +94,10 @@ def evaluate_technical_metrics(
     lows = [float(c["low"]) for c in candles]
     vols = [float(c.get("volume", 0) or 0) for c in candles]
 
-    is_intraday = timeframe.upper() in ("INTRADAY_15M", "15M", "INTRADAY")
-    p1, p2, p3, p4 = (5, 8, 13, 21) if is_intraday else (21, 34, 55, 89)
+    tf_u = timeframe.upper()
+    is_intraday = tf_u in ("INTRADAY_15M", "15M", "INTRADAY")
+    is_monthly = tf_u in ("MONTHLY", "1MO", "1M")
+    p1, p2, p3, p4 = (5, 8, 13, 21) if is_intraday else ((10, 20, 50, 100) if is_monthly else (21, 34, 55, 89))
     ema21_s = _ema_series(closes, p1)
     ema34_s = _ema_series(closes, p2)
     ema55_s = _ema_series(closes, p3)
@@ -246,8 +248,10 @@ async def fetch_yahoo_chart_async(
     tf_u = timeframe.upper()
     if tf_u in ("INTRADAY_15M", "15M"):
         rng_p, interval = "1mo", "15m"
+    elif tf_u in ("MONTHLY", "1MO", "1M"):
+        rng_p, interval = "10y", "1mo"
     elif tf_u == "WEEKLY":
-        rng_p, interval = "5y", "1wk"
+        rng_p, interval = "3y", "1wk"
     else:
         rng_p, interval = "2y", "1d"
     try:

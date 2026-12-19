@@ -102,6 +102,7 @@
         <select id="globalTf">
           <option value="DAILY" selected>DAILY (500d · 21/34/55/89/200)</option>
           <option value="WEEKLY">WEEKLY (1095d / 3y · 21/34/55/89/200)</option>
+          <option value="MONTHLY">MONTHLY (10y · 10/20/50/100)</option>
           <option value="INTRADAY_15M">INTRADAY 15m (5/8/13/21/200 + VWAP/SMC)</option>
         </select>
       </label>
@@ -244,13 +245,24 @@
       <div id="taHeaderBanner" class="card" style="display:none;margin-bottom:12px;border-left:4px solid #38bdf8;background:linear-gradient(90deg,rgba(56,189,248,0.08),rgba(17,24,39,0.95));"></div>
       <div class="grid-2" id="taCards"></div>
       <div class="card" style="margin-bottom:12px;">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding-bottom:8px;margin-bottom:8px;border-bottom:1px solid var(--border);font-size:12px;">
+          <div id="taOhlcHud" style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;font-family:ui-monospace,monospace;">
+            <span style="color:var(--muted);">Move cursor over chart for bar OHLCV</span>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
+            <span id="taCandleCount" class="pill p-hold">Candles: —</span>
+            <label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;"><input type="checkbox" id="taShowEmas" checked /> EMA Script</label>
+            <label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;"><input type="checkbox" id="taShowSignals" checked /> Buy/Sell/Hold Signals</label>
+            <label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;"><input type="checkbox" id="taShowRsi" checked /> RSI Pane</label>
+          </div>
+        </div>
         <div id="taChartMain" style="height:380px;"></div>
         <div id="taChartRsi" style="height:130px;margin-top:6px;"></div>
       </div>
       <div class="table-box" style="max-height:320px;">
         <table>
           <thead>
-            <tr><th>Date</th><th>Open</th><th>High</th><th>Low</th><th>Close</th><th>Volume</th><th>EMA 21</th><th>EMA 34</th><th>EMA 55</th><th>EMA 89</th><th>Gain</th><th>Loss</th><th>RSI (14)</th></tr>
+            <tr><th>Date</th><th>Open</th><th>High</th><th>Low</th><th>Close</th><th>Volume</th><th id="thEma1">EMA 21</th><th id="thEma2">EMA 34</th><th id="thEma3">EMA 55</th><th id="thEma4">EMA 89</th><th>Gain</th><th>Loss</th><th>RSI (14)</th></tr>
           </thead>
           <tbody id="taHistBody"></tbody>
         </table>
@@ -357,7 +369,7 @@
     </div>
   </div>
 
-  <script src="/static/screener.js?v=9"></script>
+  <script src="/static/screener.js?v=10"></script>
   <script>
     (function () {
       const logos = ["/static/azq_logo.jpg","/static/azq_logo_10.jpg","/static/azq_logo_10_smooth.jpg","/static/azq_logo_12.jpg","/static/azq_logo_vector_1797523791069.jpg"];

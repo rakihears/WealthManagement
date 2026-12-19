@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AZQ — BANKNIFTY Call &amp; Put Spreads (ATM ±300)</title>
+  <link rel="icon" type="image/jpeg" href="/static/azq_logo.jpg" />
+  <link rel="stylesheet" href="/static/style.css" onerror="this.onerror=null;this.href='style.css';" />
+  <style>
+    .nav-link {
+      font-size: 12px; color: #93c5fd; text-decoration: none;
+      padding: 5px 10px; border: 1px solid var(--border); border-radius: 6px;
+      background: var(--surface-2);
+    }
+    .nav-link:hover { border-color: var(--accent); }
+    .spread-section { padding: 8px 20px 32px; }
+    .spread-tabs { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+    .tab-btn {
+      padding: 7px 14px; border-radius: 6px; font-size: 12px; font-weight: 600;
+      cursor: pointer; border: 1px solid var(--border);
+      background: var(--surface); color: var(--muted);
+    }
+    .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .spread-table th, .spread-table td { text-align: right; padding: 8px 10px; }
+    .spread-table th:first-child, .spread-table td:first-child,
+    .spread-table th:nth-child(2), .spread-table td:nth-child(2) { text-align: left; }
+    .pill-debit { color: #fbbf24; font-weight: 600; }
+    .pill-credit { color: #34d399; font-weight: 600; }
+    .error-banner {
+      margin: 0 20px 10px; padding: 8px 12px; border-radius: 6px; font-size: 12px;
+      background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.45); color: #fca5a5;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="/static/azq_logo.jpg" alt="AZQ Logo" width="32" height="32" style="border-radius:7px;display:block;object-fit:cover;" />
+      <h1>AZQ • BANKNIFTY Spreads (ATM ±300)</h1>
+      <span class="pill-ro">STRICT READ-ONLY</span>
+    </div>
+    <div class="controls">
+      <a href="/" class="nav-link">&larr; OI Tracker</a>
+      <span id="sourceBadge" class="badge badge-demo">DEMO: Simulated Feed</span>
+      <label class="ctrl-label">
+        Range:
+        <select id="rangeSelect">
+          <option value="200">±200</option>
+          <option value="300" selected>±300</option>
+          <option value="500">±500</option>
+          <option value="700">±700</option>
+          <option value="1000">±1000</option>
+        </select>
+      </label>
+      <label class="ctrl-label">
+        Width:
+        <select id="widthSelect">
+          <option value="0" selected>All Widths</option>
+          <option value="100">100 pts</option>
+          <option value="200">200 pts</option>
+          <option value="300">300 pts</option>
+          <option value="400">400 pts</option>
+          <option value="500">500 pts</option>
+        </select>
+      </label>
+      <label class="ctrl-label">
+        Lot Size:
+        <input id="lotInput" type="number" value="30" min="1" max="500" style="width: 64px;" />
+      </label>
+      <label class="ctrl-label">
+        Refresh:
+        <select id="intervalSelect">
+          <option value="5000">5s</option>
+          <option value="10000" selected>10s</option>
+          <option value="15000">15s</option>
+          <option value="30000">30s</option>
+        </select>
+      </label>
+      <span id="countdown" class="countdown">Next: 10s</span>
+      <button id="refreshNowBtn" class="btn btn-secondary">Refresh Now</button>
+      <button id="connectBtn" class="btn btn-primary">Connect Kotak Neo</button>
+    </div>
+  </header>
+
+  <section class="kpi-strip">
+    <div class="kpi"><span class="kpi-label">BANKNIFTY Spot</span><span id="kpiSpot" class="kpi-val">—</span></div>
+    <div class="kpi"><span class="kpi-label">ATM Strike (Range ±300)</span><span id="kpiAtm" class="kpi-val">—</span></div>
+    <div class="kpi"><span class="kpi-label">Total CE OI (±300)</span><span id="kpiCeOi" class="kpi-val ce-text">—</span></div>
+    <div class="kpi"><span class="kpi-label">Total PE OI (±300)</span><span id="kpiPeOi" class="kpi-val pe-text">—</span></div>
+    <div class="kpi"><span class="kpi-label">PCR (±300)</span><span id="kpiPcr" class="kpi-val">—</span></div>
+    <div class="kpi"><span class="kpi-label">API Endpoint</span><span class="kpi-val" style="font-size:12px;color:#93c5fd;">/option-chain/banknifty-spread</span></div>
+  </section>
+
+  <div id="liveErrorBanner" class="error-banner"></div>
+
+  <main class="table-wrap">
+    <div class="table-header-note">
+      <span><strong>BANKNIFTY Option Chain (ATM −300 to ATM +300)</strong></span>
+      <span id="lastUpdated">Last updated: —</span>
+    </div>
+    <table class="oi-table">
+      <thead>
+        <tr>
+          <th colspan="5" class="group-ce">CALLS (CE)</th>
+          <th colspan="2" class="group-mid">STRIKE</th>
+          <th colspan="5" class="group-pe">PUTS (PE)</th>
+        </tr>
+        <tr>
+          <th>ΔOI 30s</th>
+          <th>ΔOI 15s</th>
+          <th>ΔOI 10s</th>
+          <th>CE OI</th>
+          <th>CE LTP</th>
+          <th>STRIKE</th>
+          <th>PCR</th>
+          <th>PE LTP</th>
+          <th>PE OI</th>
+          <th>ΔOI 10s</th>
+          <th>ΔOI 15s</th>
+          <th>ΔOI 30s</th>
+        </tr>
+      </thead>
+      <tbody id="chainBody">
+        <tr><td colspan="12" class="loading">Loading BANKNIFTY ATM ±300 option chain...</td></tr>
+      </tbody>
+    </table>
+  </main>
+
+  <section class="spread-section">
+    <div class="table-header-note">
+      <span><strong>All Call &amp; Put Spreads (ATM −300 to ATM +300)</strong></span>
+      <span id="spreadCount">—</span>
+    </div>
+    <div class="spread-tabs">
+      <button class="tab-btn active" data-tab="bull_call">Bull Call Spread (Buy Low CE / Sell High CE)</button>
+      <button class="tab-btn" data-tab="bear_call">Bear Call Spread (Sell Low CE / Buy High CE)</button>
+      <button class="tab-btn" data-tab="bull_put">Bull Put Spread (Sell High PE / Buy Low PE)</button>
+      <button class="tab-btn" data-tab="bear_put">Bear Put Spread (Buy High PE / Sell Low PE)</button>
+    </div>
+    <table class="oi-table spread-table">
+      <thead>
+        <tr>
+          <th>Buy Leg</th>
+          <th>Sell Leg</th>
+          <th>Width</th>
+          <th>Type</th>
+          <th>Net Prem (₹/pt)</th>
+          <th>Max Profit (₹/lot)</th>
+          <th>Max Loss (₹/lot)</th>
+          <th>Breakeven</th>
+          <th>Risk:Reward</th>
+        </tr>
+      </thead>
+      <tbody id="spreadBody">
+        <tr><td colspan="9" class="loading">Loading spreads...</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <div id="authModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>Connect Kotak Neo Trade API v2</h2>
+        <button id="closeModalBtn" class="btn-close">&times;</button>
+      </div>
+      <p class="modal-sub">Strict read-only connection — paste your Kotak token or use TOTP + MPIN.</p>
+      <div style="display:flex;gap:8px;margin-bottom:12px;">
+        <button id="tabTokenBtn" class="btn btn-primary" type="button">Direct Token</button>
+        <button id="tabTotpBtn" class="btn btn-secondary" type="button">TOTP + MPIN</button>
+      </div>
+      <div id="panelToken" class="form-grid">
+        <label>Consumer Key / Token <input id="inpAuthToken" type="password" placeholder="Paste Kotak Neo Consumer Key / Token" /></label>
+        <label>Sid (optional) <input id="inpSid" type="text" placeholder="Session ID (if separate)" /></label>
+        <label>Consumer Key (if Auth differs) <input id="inpTokConsumerKey" type="password" placeholder="Leave blank if same as above" /></label>
+        <label>Base URL <input id="inpBaseUrl" type="text" value="https://mis.kotaksecurities.com" /></label>
+      </div>
+      <div id="panelTotp" class="form-grid" style="display:none;">
+        <label>Consumer Key <input id="inpConsumerKey" type="password" placeholder="Kotak Neo Consumer Key" /></label>
+        <label>Mobile Number <input id="inpMobile" type="text" placeholder="+919876543210" /></label>
+        <label>UCC <input id="inpUcc" type="text" placeholder="Unique Client Code" /></label>
+        <label>6-Digit TOTP <input id="inpTotp" type="text" placeholder="123456" /></label>
+        <label>6-Digit MPIN <input id="inpMpin" type="password" placeholder="123456" /></label>
+      </div>
+      <div id="authStatusMsg" class="auth-msg"></div>
+      <div class="modal-actions">
+        <button id="authSubmitBtn" class="btn btn-primary">Connect &amp; Go Live</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const chainBody = document.getElementById("chainBody");
+    const spreadBody = document.getElementById("spreadBody");
+    const sourceBadge = document.getElementById("sourceBadge");
+    const liveErrorBanner = document.getElementById("liveErrorBanner");
+    const lotInput = document.getElementById("lotInput");
+    const intervalSelect = document.getElementById("intervalSelect");
+    const countdownEl = document.getElementById("countdown");
+    const lastUpdatedEl = document.getElementById("lastUpdated");
+    const spreadCountEl = document.getElementById("spreadCount");
+
+    const API_BASE = window.location.protocol === "file:" ? "http://127.0.0.1:8011" : "";
+    let activeTab = "bull_call";
+    let latestData = null;
+    let pollMs = parseInt(intervalSelect.value, 10) || 10000;
+    let remainingSec = Math.round(pollMs / 1000);
+
+    const fmtNum = (n) => (n === null || n === undefined ? "—" : Number(n).toLocaleString("en-IN"));
+    const fmtDelta = (n) => {
+      const v = Number(n || 0);
+      if (v > 0) return `<span class="delta-pos">+${fmtNum(v)}</span>`;
+      if (v < 0) return `<span class="delta-neg">${fmtNum(v)}</span>`;
+      return `<span class="delta-zero">0</span>`;
+    };
+
+    async function fetchSpreadData() {
+      const lotSize = Math.max(1, parseInt(lotInput.value, 10) || 30);
+      const rangePts = parseInt(document.getElementById("rangeSelect").value, 10) || 300;
+      try {
+        const res = await fetch(`${API_BASE}/api/kotak-neo/option-chain/banknifty-spread?range_pts=${rangePts}&step=100&lot_size=${lotSize}`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        latestData = await res.json();
+        renderAll(latestData);
+      } catch (err) {
+        lastUpdatedEl.textContent = `Error: ${err.message}`;
+      }
+    }
+
+    function renderAll(data) {
+      if (data.source === "kotak_neo_live") {
+        sourceBadge.textContent = "LIVE: Kotak Neo Trade API v2";
+        sourceBadge.className = "badge badge-live";
+        liveErrorBanner.style.display = "none";
+      } else if (data.live_error) {
+        sourceBadge.textContent = "LIVE ERROR (Demo Fallback)";
+        sourceBadge.className = "badge badge-demo";
+        liveErrorBanner.textContent = `Kotak Neo Live Error: ${data.live_error}`;
+        liveErrorBanner.style.display = "block";
+      } else {
+        sourceBadge.textContent = "DEMO: Simulated Feed (Connect Kotak Neo)";
+        sourceBadge.className = "badge badge-demo";
+        liveErrorBanner.style.display = "none";
+      }
+
+      document.getElementById("kpiSpot").textContent = Number(data.spot_price).toFixed(2);
+      document.getElementById("kpiAtm").textContent = `${data.atm_strike} (${data.atm_strike - 300} – ${data.atm_strike + 300})`;
+      document.getElementById("kpiCeOi").textContent = fmtNum(data.summary.total_ce_oi);
+      document.getElementById("kpiPeOi").textContent = fmtNum(data.summary.total_pe_oi);
+      document.getElementById("kpiPcr").textContent = Number(data.summary.pcr).toFixed(3);
+      lastUpdatedEl.textContent = `Last updated: ${new Date(data.timestamp * 1000).toLocaleTimeString()}`;
+
+      chainBody.innerHTML = data.rows.map((r) => {
+        const isAtm = r.strike === data.atm_strike ? "atm-row" : "";
+        return `
+          <tr class="${isAtm}">
+            <td>${fmtDelta(r.ce_oi_chg_30s)}</td>
+            <td>${fmtDelta(r.ce_oi_chg_15s)}</td>
+            <td>${fmtDelta(r.ce_oi_chg_10s)}</td>
+            <td class="ce-text">${fmtNum(r.ce_oi)}</td>
+            <td>${Number(r.ce_ltp).toFixed(2)}</td>
+            <td class="strike-cell">${r.strike}${isAtm ? " (ATM)" : ""}</td>
+            <td>${Number(r.strike_pcr).toFixed(2)}</td>
+            <td>${Number(r.pe_ltp).toFixed(2)}</td>
+            <td class="pe-text">${fmtNum(r.pe_oi)}</td>
+            <td>${fmtDelta(r.pe_oi_chg_10s)}</td>
+            <td>${fmtDelta(r.pe_oi_chg_15s)}</td>
+            <td>${fmtDelta(r.pe_oi_chg_30s)}</td>
+          </tr>`;
+      }).join("");
+
+      renderSpreads();
+    }
+
+    function renderSpreads() {
+      if (!latestData || !latestData.spreads) return;
+      const widthFilter = parseInt(document.getElementById("widthSelect").value, 10) || 0;
+      const rawList = latestData.spreads[activeTab] || [];
+      const list = widthFilter > 0 ? rawList.filter((s) => s.width === widthFilter) : rawList;
+      const isCall = activeTab.includes("call");
+      const optType = isCall ? "CE" : "PE";
+      spreadCountEl.textContent = `${list.length} combinations (Lot size: ${latestData.lot_size})`;
+
+      spreadBody.innerHTML = list.map((s) => `
+        <tr>
+          <td>${s.buy_strike} ${optType}</td>
+          <td>${s.sell_strike} ${optType}</td>
+          <td>${s.width}</td>
+          <td class="${s.type === "DEBIT" ? "pill-debit" : "pill-credit"}">${s.type}</td>
+          <td>${Number(s.net_premium).toFixed(2)}</td>
+          <td class="delta-pos">₹${fmtNum(s.max_profit)}</td>
+          <td class="delta-neg">₹${fmtNum(s.max_loss)}</td>
+          <td>${Number(s.breakeven).toFixed(2)}</td>
+          <td>1 : ${Number(s.rr).toFixed(2)}</td>
+        </tr>
+      `).join("");
+    }
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeTab = btn.dataset.tab;
+        renderSpreads();
+      });
+    });
+
+    intervalSelect.addEventListener("change", () => {
+      pollMs = parseInt(intervalSelect.value, 10) || 10000;
+      remainingSec = Math.round(pollMs / 1000);
+      countdownEl.textContent = `Next: ${remainingSec}s`;
+    });
+
+    lotInput.addEventListener("change", fetchSpreadData);
+    document.getElementById("rangeSelect").addEventListener("change", fetchSpreadData);
+    document.getElementById("widthSelect").addEventListener("change", renderSpreads);
+    document.getElementById("refreshNowBtn").addEventListener("click", () => {
+      remainingSec = Math.round(pollMs / 1000);
+      fetchSpreadData();
+    });
+
+    const connectBtn = document.getElementById("connectBtn");
+    const authModal = document.getElementById("authModal");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+    const tabTokenBtn = document.getElementById("tabTokenBtn");
+    const tabTotpBtn = document.getElementById("tabTotpBtn");
+    const panelToken = document.getElementById("panelToken");
+    const panelTotp = document.getElementById("panelTotp");
+    const authSubmitBtn = document.getElementById("authSubmitBtn");
+    const authStatusMsg = document.getElementById("authStatusMsg");
+    let authMode = "token";
+
+    tabTokenBtn.addEventListener("click", () => {
+      authMode = "token";
+      tabTokenBtn.className = "btn btn-primary";
+      tabTotpBtn.className = "btn btn-secondary";
+      panelToken.style.display = "flex";
+      panelTotp.style.display = "none";
+    });
+    tabTotpBtn.addEventListener("click", () => {
+      authMode = "totp";
+      tabTotpBtn.className = "btn btn-primary";
+      tabTokenBtn.className = "btn btn-secondary";
+      panelTotp.style.display = "flex";
+      panelToken.style.display = "none";
+    });
+    connectBtn.addEventListener("click", () => authModal.classList.remove("hidden"));
+    closeModalBtn.addEventListener("click", () => authModal.classList.add("hidden"));
+
+    authSubmitBtn.addEventListener("click", async () => {
+      try {
+        if (authMode === "token") {
+          authStatusMsg.textContent = "Connecting with token...";
+          const res = await fetch(`${API_BASE}/api/kotak-neo/session/token-connect`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              auth_token: document.getElementById("inpAuthToken").value.trim(),
+              sid: document.getElementById("inpSid").value.trim(),
+              consumer_key: document.getElementById("inpTokConsumerKey").value.trim(),
+              base_url: document.getElementById("inpBaseUrl").value.trim(),
+            }),
+          });
+          if (!res.ok) throw new Error(await res.text());
+        } else {
+          authStatusMsg.textContent = "Authenticating TOTP...";
+          const loginRes = await fetch(`${API_BASE}/api/kotak-neo/session/totp-login`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              consumer_key: document.getElementById("inpConsumerKey").value.trim(),
+              mobile_number: document.getElementById("inpMobile").value.trim(),
+              ucc: document.getElementById("inpUcc").value.trim(),
+              totp: document.getElementById("inpTotp").value.trim(),
+            }),
+          });
+          if (!loginRes.ok) throw new Error(await loginRes.text());
+          authStatusMsg.textContent = "Validating MPIN...";
+          const valRes = await fetch(`${API_BASE}/api/kotak-neo/session/mpin-validate`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ mpin: document.getElementById("inpMpin").value.trim() }),
+          });
+          if (!valRes.ok) throw new Error(await valRes.text());
+        }
+        authStatusMsg.textContent = "Connected to Kotak Neo Live!";
+        authModal.classList.add("hidden");
+        fetchSpreadData();
+      } catch (err) {
+        authStatusMsg.textContent = `Auth failed: ${err.message}`;
+      }
+    });
+
+    setInterval(() => {
+      remainingSec -= 1;
+      if (remainingSec <= 0) {
+        remainingSec = Math.round(pollMs / 1000);
+        fetchSpreadData();
+      }
+      countdownEl.textContent = `Next: ${remainingSec}s`;
+    }, 1000);
+
+    fetchSpreadData();
+  </script>
+</body>
+</html>

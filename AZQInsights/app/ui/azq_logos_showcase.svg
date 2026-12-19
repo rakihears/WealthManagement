@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 1280" width="1280" height="1280" font-family="Inter, Segoe UI, system-ui, sans-serif">
+  <rect width="1280" height="1280" fill="#0b0f17" />
+  <text x="640" y="54" text-anchor="middle" fill="#e6edf7" font-size="28" font-weight="700">AnalyticsZoneQ (AZQ) — 16 Designer Logo &amp; Color Concepts</text>
+  <text x="640" y="84" text-anchor="middle" fill="#8b9bb4" font-size="15">Pick a number (#01 – #16) to apply it across AnalyticsZoneQ</text>
+
+  <defs>
+    <linearGradient id="g01" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#6366f1"/></linearGradient>
+    <linearGradient id="g02" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#10b981"/><stop offset="100%" stop-color="#6ee7b7"/></linearGradient>
+    <linearGradient id="g03" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#fde047"/></linearGradient>
+    <linearGradient id="g04" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ef4444"/><stop offset="100%" stop-color="#f97316"/></linearGradient>
+    <linearGradient id="g05" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#a855f7"/><stop offset="100%" stop-color="#ec4899"/></linearGradient>
+    <linearGradient id="g06" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2563eb"/><stop offset="100%" stop-color="#93c5fd"/></linearGradient>
+    <linearGradient id="g07" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#14b8a6"/><stop offset="100%" stop-color="#84cc16"/></linearGradient>
+    <linearGradient id="g08" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fb7185"/><stop offset="100%" stop-color="#fbbf24"/></linearGradient>
+    <linearGradient id="g09" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0ea5e9"/><stop offset="100%" stop-color="#e0f2fe"/></linearGradient>
+    <linearGradient id="g10" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#059669"/><stop offset="100%" stop-color="#34d399"/></linearGradient>
+    <linearGradient id="g11" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ea580c"/><stop offset="100%" stop-color="#fdba74"/></linearGradient>
+    <linearGradient id="g12" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f43f5e"/><stop offset="100%" stop-color="#8b5cf6"/></linearGradient>
+    <linearGradient id="g13" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#06b6d4"/><stop offset="100%" stop-color="#3b82f6"/></linearGradient>
+    <linearGradient id="g14" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f97316"/><stop offset="100%" stop-color="#facc15"/></linearGradient>
+    <linearGradient id="g15" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e2e8f0"/><stop offset="100%" stop-color="#38bdf8"/></linearGradient>
+    <linearGradient id="g16" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#34d399"/><stop offset="50%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#a855f7"/></linearGradient>
+  </defs>
+
+  <!-- Row 1 -->
+  <!-- #01 -->
+  <g transform="translate(40,120)">
+    <rect width="275" height="260" rx="16" fill="#121826" stroke="#243047" />
+    <polygon points="137,35 207,75 207,155 137,195 67,155 67,75" fill="#0f172a" stroke="url(#g01)" stroke-width="5"/>
+    <path d="M98 148 L128 82 L146 122 L176 82" fill="none" stroke="url(#g01)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M150 135 L182 167" stroke="#38bdf8" stroke-width="8" stroke-linecap="round"/>
+    <text x="137" y="228" text-anchor="middle" fill="#e6edf7" font-size="15" font-weight="700">#01 Cyan-Indigo Hex</text>
+  </g>
+  <!-- #02 -->
+  <g transform="translate(345,120)">
+    <rect width="275" height="260" rx="16" fill="#121826" stroke="#243047" />
+    <circle cx="137" cy="115" r="76" fill="#06281e" stroke="url(#g02)" stroke-width="5"/>
+    <polyline points="82,135 110,95 132,120 164,74 190,104" fill="none" stroke="url(#g02)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="164" cy="74" r="7" fill="#6ee7b7"/>
+    <text x="137" y="228" text-anchor="middle" fill="#e6edf7" font-size="15" font-weight="700">#02 Emerald Quant Pulse</text>
+  </g>
+  <!-- #03 -->
+  <g transform="translate(650,120)">
+    <rect width="275" height="260" rx="16" fill="#121826" stroke="#243047" />
+    <path d="M137 36 L202 64 V120 C202 162 170 186 137 196 C104 186 72 162 72 120 V64 Z" fill="#1a1408" stroke="url(#g03)" stroke-width="5"/>
+    <text x="137" y="132" text-anchor="middle" fill="url(#g03)" font-size="44" font-weight="800" letter-spacing="2">AZQ</text>
+    <text x="137" y="228" text-anchor="middle" fill="#e6edf7" font-size="15" font-weight="700">#03 Royal Gold Shield</text>
+  </g>
+  <!-- #04 -->
+  <g transform="translate(955,120)">
+    <rect width="275" height="260" rx="16" fill="#121826" stroke="#243047" />
+    <rect x="65" y="43" width="144" height="144" rx="34" fill="#1f0d10" stroke="url(#g04)" stroke-width="5"/>
+    <path d="M92 145 L137 70 L182 145" fill="none" stroke="#f97316" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M108 122 H166" stroke="#ef4444" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="170" cy="152" r="8" fill="#fbbf24"/>
+    <text x="137" y="228" text-anchor="middle" fill="#e6edf7" font-size="15" font-weight="700">#04 Crimson-Amber Apex</text>
+  </g>
+
+  <!-- Row 2 -->
+  <!-- #05 -->
+  <g transform="translate(40,405)">
+    <rect width="275" height="260" rx="16" fill="#121826" stroke="#243047" />
+    <circle cx="137" cy="115" r="74" fill="#1c0d2b" stroke="url(#g05)" stroke-width="6" stroke-dasharray="360 55" stroke-linecap="round"/>
+    <path d="M102 92 H172 L102 140 H172" fill="none" stroke="url(#g05)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M158 148 L194 182" stroke="#ec4899" stroke-width="8" stroke-linecap="round"/>
+    <text x="137" y="228" text-anchor="middle" fill="#e6edf7" font-size="15" font-weight="700">#05 Neon Violet-Magenta</text>
+  </g>
+  <!-- #06 -->
+  <g transform="translate(345,405)">
+    <rect width="275" height="260" rx="16" fill="#121826" stroke="#243047" />
+    <rect x="65" y="43" width="144" height="144" rx="72" fill="#0b1a36" stroke="url(#g06)" stroke-width="5"/>
+    <ellipse cx="137" cy="115" rx="64" ry="26" transform="rotate(-25 137 115)" fill="none" stroke="#93c5fd" stroke-width="4"/>
+    <text x="137" y="128" text-anchor="middle" fill="#e2e8f0" font-size="38" font-weight="800">AZQ</text>
+    <text x="137" y="228" text-anchor="middle" fill="#e6edf7" font-size="15" font-weight="700">#06 Cobalt-Silver Orbit</text>
+  </g>
+  <!-- #07 -->
+  <g transform="translate(650,405)">
+    <rect width="275" height="260" rx="16" fill="#121826" stroke="#243047" />
+    <polygon points="137,38 214,178 60,178" fill="#0a2420" stroke="url(#g07)" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M96 150 Q137 92 178 150" fill="none" stroke="#84cc16" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="137" cy="96" r="8" fill="#14b8a6"/>
+    <text x="137" y="228" text-anchor="middle" fill="#e6edf7" font-size="15" font-weight="700">#07 Teal-Lime Delta</text>
+  </g>
+  <!-- #08 -->
+  <g transform="translate(955,405)">
+    <rect width="275" height="260" rx="16" fill="#121826" stroke="#243047" />
+    <rect x="65" y="43" width="144" height="144" rx="26" fill="url(#g08)" />
+    <rect x="75" y="53" width="124" height="124" rx="20" fill="#17101c" />
+    <text x="137" y="129" text-anchor="middle" fill="url(#g08)" font-size="40" font-weight="900">AZQ</text>
+    <text x="137" y="228" text-anchor="middle" fill="#e6edf7" font-size="15" font-weight="700">#08 Sunset Coral-Gold</text>
+  </g>
+
+  <!-- Row 3 -->
+  <!-- #09 -->
+  <g transform="translate(40,690)">
+    <rect width="275" height="260" rx="16" fill="#121826" stroke="#243047" />
+    <polygon points="137,35 215,115 137,195 59,115" fill="#081c2e" stroke="url(#g09)" stroke-width="5"/>
+    <path d="M106 135 L137 78 L168 135" fill="none" stroke="#e0f2fe" stroke-width="7" stroke-linecap="round"/>
+    <path d="M124 148 L150 148" stroke="#0ea5e9" stroke-width="7" stroke-linecap="round"/>
+    <text x="137" y="228" text-anchor="middle" fill="#e6edf7" font-size="15" font-weight="700">#09 Sapphire Diamond</text>
+  </g>
+  <!-- #10 -->
+  <g transform="translate(345,690)">
+    <rect width="275" height="260" rx="16" fill="#121826" stroke="#243047" />
+    <rect x="65" y="43" width="144" height="144" rx="28" fill="#052118" stroke="url(#g10)" stroke-width="5"/>
+    <rect x="92" y="110" width="18" height="46" rx="4" fill="#34d399"/>
+    <rect x="128" y="80" width="18" height="76" rx="4" fill="#10b981"/>
+    <rect x="164" y="96" width="18" height="60" rx="4" fill="#6ee7b7"/>
+    <text x="137" y="228" text-anchor="middle" fill="#e6edf7" font-size="15" font-weight="700">#10 Jade Candlesticks</text>
+  </g>
+  <!-- #11 -->
+  <g transform="translate(650,690)">
+    <rect width="275" height="260" rx="16" fill="#121826" stroke="#243047" />
+    <circle cx="137" cy="115" r="72" fill="#21120a" stroke="url(#g11)" stroke-width="6" stroke-dasharray="22 10"/>
+    <circle cx="137" cy="115" r="48" fill="none" stroke="#fdba74" stroke-width="4"/>
+    <text x="137" y="128" text-anchor="middle" fill="url(#g11)" font-size="34" font-weight="800">AZQ</text>
+    <text x="137" y="228" text-anchor="middle" fill="#e6edf7" font-size="15" font-weight="700">#11 Copper Precision-Q</text>
+  </g>
+  <!-- #12 -->
+  <g transform="translate(955,690)">
+    <rect width="275" height="260" rx="16" fill="#121826" stroke="#243047" />
+    <rect x="65" y="43" width="144" height="144" rx="36" fill="#1d0c1f" stroke="url(#g12)" stroke-width="5"/>
+    <path d="M92 142 C110 70, 164 160, 182 88" fill="none" stroke="url(#g12)" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="92" cy="142" r="7" fill="#f43f5e"/>
+    <circle cx="182" cy="88" r="7" fill="#8b5cf6"/>
+    <text x="137" y="228" text-anchor="middle" fill="#e6edf7" font-size="15" font-weight="700">#12 Rose-Violet Ribbon</text>
+  </g>
+
+  <!-- Row 4 -->
+  <!-- #13 -->
+  <g transform="translate(40,975)">
+    <rect width="275" height="260" rx="16" fill="#121826" stroke="#243047" />
+    <circle cx="137" cy="115" r="74" fill="#071929" stroke="url(#g13)" stroke-width="5"/>
+    <path d="M92 115 C92 85, 130 85, 137 115 C144 145, 182 145, 182 115 C182 85, 144 85, 137 115 C130 145, 92 145, 92 115 Z" fill="none" stroke="url(#g13)" stroke-width="7"/>
+    <text x="137" y="228" text-anchor="middle" fill="#e6edf7" font-size="15" font-weight="700">#13 Turquoise Infinity</text>
+  </g>
+  <!-- #14 -->
+  <g transform="translate(345,975)">
+    <rect width="275" height="260" rx="16" fill="#121826" stroke="#243047" />
+    <rect x="65" y="43" width="144" height="144" rx="28" fill="#1f1508" stroke="url(#g14)" stroke-width="5"/>
+    <path d="M88 152 Q128 148 148 106 T188 74" fill="none" stroke="url(#g14)" stroke-width="8" stroke-linecap="round"/>
+    <text x="110" y="95" fill="#facc15" font-size="24" font-weight="800">AZQ</text>
+    <text x="137" y="228" text-anchor="middle" fill="#e6edf7" font-size="15" font-weight="700">#14 Tangerine Curve</text>
+  </g>
+  <!-- #15 -->
+  <g transform="translate(650,975)">
+    <rect width="275" height="260" rx="16" fill="#121826" stroke="#243047" />
+    <circle cx="137" cy="115" r="72" fill="#0f172a" stroke="url(#g15)" stroke-width="8"/>
+    <text x="137" y="130" text-anchor="middle" fill="#f8fafc" font-size="42" font-weight="900" letter-spacing="-1">AZQ</text>
+    <text x="137" y="228" text-anchor="middle" fill="#e6edf7" font-size="15" font-weight="700">#15 Platinum Minimalist</text>
+  </g>
+  <!-- #16 -->
+  <g transform="translate(955,975)">
+    <rect width="275" height="260" rx="16" fill="#121826" stroke="#243047" />
+    <rect x="65" y="43" width="144" height="144" rx="34" fill="url(#g16)" />
+    <rect x="73" y="51" width="128" height="128" rx="28" fill="#0b0f17" />
+    <path d="M98 145 L122 86 L142 128 L174 82" fill="none" stroke="url(#g16)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M150 138 L178 164" stroke="#a855f7" stroke-width="8" stroke-linecap="round"/>
+    <text x="137" y="228" text-anchor="middle" fill="#e6edf7" font-size="15" font-weight="700">#16 Aurora Tri-Gradient</text>
+  </g>
+</svg>

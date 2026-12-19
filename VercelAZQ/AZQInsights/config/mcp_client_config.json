@@ -1,0 +1,25 @@
+{
+  "mcpServers": {
+    "kotak-neo-remote": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote",
+        "https://neo.kotaksecurities.com/mcp-server/mcp"
+      ]
+    },
+    "kotak-neo-local-readonly": {
+      "command": "WealthMgmt\\wealth_tracker\\venv\\Scripts\\python.exe",
+      "args": [
+        "-m",
+        "AZQInsights.mcp_server"
+      ],
+      "env": {
+        "KOTAK_CONSUMER_KEY": "${KOTAK_CONSUMER_KEY}",
+        "KOTAK_MOBILE_NUMBER": "${KOTAK_MOBILE_NUMBER}",
+        "KOTAK_UCC": "${KOTAK_UCC}",
+        "KOTAK_BASE_URL": "${KOTAK_BASE_URL}"
+      }
+    }
+  }
+}

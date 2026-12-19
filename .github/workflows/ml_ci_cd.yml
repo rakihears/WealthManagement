@@ -1,0 +1,42 @@
+name: Astrological ML & RAG CI/CD Pipeline
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  evaluate-astrological-suite:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install Core Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Generate Continuous Learning SFT Dataset
+        run: |
+          python -m jyotisha_system.ml_pipeline.dataset_generator
+
+      - name: Run 8GB GPU LoRA Dry-Run Validation
+        run: |
+          python -m jyotisha_system.ml_pipeline.lora_finetune --dry-run
+
+      - name: Execute Astrological & RAG CI/CD Quality Gate
+        env:
+          TRANSFORMERS_NO_TF: "1"
+          USE_TF: "0"
+          USE_TORCH: "1"
+        run: |
+          python -m jyotisha_system.ml_pipeline.eval_runner
+

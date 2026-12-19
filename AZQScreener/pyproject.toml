@@ -1,0 +1,11 @@
+[tool.ruff]
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "B", "S"]
+ignore = ["E501", "E701", "E702", "S110", "S112"]
+
+[tool.ruff.lint.per-file-ignores]
+"AZQScreener/tests/*" = ["S101"]
+"AZQScreener/lib/indicator_studio.py" = ["S102"]
+"AZQScreener/scripts/harness.py" = ["S603"]

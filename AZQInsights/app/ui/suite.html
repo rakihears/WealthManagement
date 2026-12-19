@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AZQ Insights — AnalyticsZoneQ Options &amp; Derivatives Suite (View-Only)</title>
+  <link rel="icon" type="image/jpeg" href="/static/azq_rocket_logo.jpg" />
+  <link rel="stylesheet" href="/static/style.css" />
+  <script src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
+  <style>
+    .nav-tabs { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .nav-btn {
+      padding: 6px 11px; border-radius: 6px; font-size: 12px; font-weight: 600;
+      cursor: pointer; border: 1px solid var(--border); background: var(--surface-2); color: var(--muted);
+    }
+    .nav-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .dropdown { position: relative; display: inline-block; }
+    .dropdown-menu {
+      display: none; position: absolute; top: 100%; left: 0; min-width: 220px; z-index: 40;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+      padding: 8px; box-shadow: 0 10px 28px rgba(0,0,0,0.55);
+    }
+    .dropdown:hover .dropdown-menu { display: block; }
+    .dd-item {
+      display: block; width: 100%; text-align: left; padding: 6px 10px; border: none;
+      background: transparent; color: var(--text); font-size: 12px; border-radius: 5px; cursor: pointer;
+    }
+    .dd-item:hover { background: var(--surface-2); color: #93c5fd; }
+    .dd-hdr { font-size: 10px; color: var(--muted); text-transform: uppercase; padding: 6px 10px 2px; }
+    .view-panel { display: none; padding: 0 20px 28px; }
+    .view-panel.active { display: block; }
+    .subbar {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+      gap: 10px; margin-bottom: 10px; padding: 10px 14px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+    }
+    .pill-bull { background: rgba(16,185,129,0.16); color: #34d399; padding: 2px 8px; border-radius: 4px; font-weight: 600; font-size: 11px; }
+    .pill-bear { background: rgba(239,68,68,0.16); color: #f87171; padding: 2px 8px; border-radius: 4px; font-weight: 600; font-size: 11px; }
+    .bar-wrap { display: flex; align-items: center; justify-content: center; height: 14px; }
+    .bar-pos { height: 10px; background: #10b981; border-radius: 2px; }
+    .bar-neg { height: 10px; background: #ef4444; border-radius: 2px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 980px) { .grid-2 { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px;
+    }
+    .card h3 { font-size: 14px; margin-bottom: 10px; color: #93c5fd; }
+    .ai-output {
+      white-space: pre-wrap; font-size: 13px; line-height: 1.55;
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px;
+      padding: 14px; min-height: 220px; color: var(--text);
+    }
+    .strat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-bottom: 12px; }
+    .strat-card {
+      padding: 10px; background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 8px; cursor: pointer; text-align: center; font-size: 12px; font-weight: 600;
+    }
+    .strat-card:hover, .strat-card.active { border-color: var(--accent); color: #93c5fd; }
+    .sim-steps { display: flex; gap: 6px; flex-wrap: wrap; }
+    .scroll-table-wrap { max-height: 520px; overflow: auto; border: 1px solid var(--border); border-radius: 8px; position: relative; }
+    .scroll-table-wrap thead th { position: sticky; top: 0; z-index: 6; }
+    #peCeGroupRow th, #ocGroupRow th { position: sticky; top: 0; z-index: 9; height: 28px; box-sizing: border-box; }
+    #peCeHeadRow th, #ocHeadRow th { position: sticky; top: 28px; z-index: 8; background: #0f172a; }
+    @keyframes pulse-green { 0%,100% { box-shadow: 0 0 0 0 rgba(16,185,129,0.55); } 50% { box-shadow: 0 0 12px 2px rgba(16,185,129,0.75); } }
+    @keyframes blink-amber { 0%,100% { opacity: 1; } 50% { opacity: 0.45; } }
+    @keyframes blink-red { 0%,100% { opacity: 1; box-shadow: 0 0 10px 1px rgba(239,68,68,0.65); } 50% { opacity: 0.45; box-shadow: none; } }
+    .state-btn { font-weight: 700; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 12px; border: 1px solid; }
+    .state-running { background: rgba(16,185,129,0.18); color: #34d399; border-color: #10b981; animation: pulse-green 1.6s infinite; }
+    .state-paused { background: rgba(245,158,11,0.22); color: #fbbf24; border-color: #f59e0b; animation: blink-amber 1s infinite; }
+    .state-stopped { background: rgba(239,68,68,0.25); color: #fca5a5; border-color: #ef4444; animation: blink-red 0.9s infinite; }
+    @keyframes spin { 100% { transform: rotate(360deg); } }
+    @keyframes progressSlide { 0% { transform: translateX(-100%); } 100% { transform: translateX(300%); } }
+    #globalLoader { position: fixed; top: 0; left: 0; right: 0; z-index: 9999; pointer-events: none; display: none; }
+    #globalLoader .bar-track { height: 3px; background: rgba(56,189,248,0.18); overflow: hidden; }
+    #globalLoader .bar-fill { width: 35%; height: 100%; background: linear-gradient(90deg,#38bdf8,#10b981,#38bdf8); animation: progressSlide 1s infinite linear; }
+    #globalLoader .load-pill { position: fixed; top: 10px; right: 16px; background: rgba(15,23,42,0.92); border: 1px solid #38bdf8; color: #bae6fd; padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 4px 14px rgba(0,0,0,0.45); }
+    #globalLoader .spinner { display: inline-block; width: 12px; height: 12px; border: 2px solid #38bdf8; border-top-color: transparent; border-radius: 50%; animation: spin 0.7s linear infinite; }
+    .brand-link { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; padding: 3px 8px 3px 3px; border-radius: 10px; transition: transform .2s, background .2s; }
+    .brand-link:hover { transform: scale(1.03); background: rgba(56,189,248,0.08); }
+    .brand-logo-main { width: 72px; height: 42px; border-radius: 8px; object-fit: cover; border: 1px solid #22c55e; box-shadow: 0 0 12px rgba(34,197,94,0.35); background: #070b11; }
+    .emblem-btn { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; padding: 3px 8px; border-radius: 8px; border: 1px solid transparent; transition: transform .2s, border-color .2s; }
+    .emblem-btn:hover { transform: scale(1.04); border-color: #38bdf8; background: rgba(56,189,248,0.08); }
+    .emblem-img { width: 34px; height: 34px; border-radius: 8px; object-fit: cover; border: 1.5px solid #38bdf8; box-shadow: 0 0 10px rgba(56,189,248,0.4); }
+    .emblem-cap { font-size: 9px; font-weight: 700; color: #93c5fd; letter-spacing: 0.04em; white-space: nowrap; }
+    @keyframes azqTitleGlow { 0% { opacity: 0; transform: translateY(10px) scale(0.95); } 40% { opacity: 1; transform: translateY(0) scale(1.03); } 100% { opacity: 1; transform: scale(1); } }
+    #azqSplash { position: fixed; inset: 0; z-index: 10000; background: rgba(8,12,20,0.92); backdrop-filter: blur(8px); display: none; flex-direction: column; align-items: center; justify-content: center; gap: 16px; }
+    #azqSplash img { width: 118px; height: 118px; border-radius: 22px; object-fit: cover; border: 2px solid #38bdf8; box-shadow: 0 0 36px rgba(16,185,129,0.55); transition: opacity .18s, transform .25s; }
+    #azqSplash .splash-title { font-size: 28px; font-weight: 800; letter-spacing: 0.04em; background: linear-gradient(90deg,#38bdf8,#10b981,#eab308); -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: azqTitleGlow 0.9s ease-out; }
+    #azqSplash .splash-sub { font-size: 12px; color: #94a3b8; letter-spacing: 0.18em; text-transform: uppercase; }
+  </style>
+</head>
+<body>
+  <div id="azqSplash">
+    <img id="azqSplashImg" src="/static/azq_logo.jpg" alt="AZQ Emblem" />
+    <div class="splash-title">AnalyticsZoneQ · AZQ</div>
+    <div class="splash-sub">Question · Queue · Quant</div>
+  </div>
+  <div id="globalLoader"><div class="bar-track"><div class="bar-fill"></div></div><div class="load-pill"><span class="spinner"></span><span id="globalLoaderText">Loading live data...</span></div></div>
+  <header class="topbar">
+    <div class="brand">
+      <div id="azqLogoBtn" class="brand-link" title="Click to view AZQ Logo">
+        <img src="/static/azq_rocket_logo.jpg" alt="AZQ Logo" class="brand-logo-main" />
+        <h1 style="font-size:18px;margin:0;">AZQ <span style="font-size:13px;font-weight:800;color:#4ade80;letter-spacing:0.06em;">Insights</span></h1>
+      </div>
+      <span class="pill-ro">VIEW-ONLY • ZERO ORDERS</span>
+    </div>
+    <div class="nav-tabs">
+      <select id="symbolSelect">
+        <optgroup label="NSE Indices">
+          <option value="BANKNIFTY" selected>BANKNIFTY</option>
+          <option value="NIFTY">NIFTY</option>
+          <option value="FINNIFTY">FINNIFTY</option>
+          <option value="MIDCPNIFTY">MIDCPNIFTY</option>
+          <option value="NIFTYNXT50">NIFTYNXT50</option>
+        </optgroup>
+        <optgroup label="MCX Commodities">
+          <option value="GOLD">GOLD (MCX)</option>
+          <option value="SILVER">SILVER (MCX)</option>
+          <option value="CRUDEOIL">CRUDEOIL (MCX)</option>
+          <option value="NATURALGAS">NATURALGAS (MCX)</option>
+          <option value="COPPER">COPPER (MCX)</option>
+        </optgroup>
+      </select>
+      <select id="expirySelect" title="Select Expiry"></select>
+      <select id="strikesSelect" title="Strike Range (± around ATM)">
+        <option value="0">± Range: All</option>
+        <option value="3">±1 (3 strikes)</option>
+        <option value="5">±2 (5 strikes)</option>
+        <option value="7">±3 (7 strikes)</option>
+        <option value="9">±4 (9 strikes)</option>
+        <option value="11">±5 (11 strikes)</option>
+        <option value="13">±6 (13 strikes)</option>
+        <option value="15">±7 (15 strikes)</option>
+        <option value="17">±8 (17 strikes)</option>
+        <option value="19">±9 (19 strikes)</option>
+        <option value="21">±10 (21 strikes)</option>
+        <option value="23">±11 (23 strikes)</option>
+        <option value="25">±12 (25 strikes)</option>
+        <option value="27">±13 (27 strikes)</option>
+        <option value="29">±14 (29 strikes)</option>
+        <option value="31" selected>±15 (31 strikes)</option>
+        <option value="33">±16 (33 strikes)</option>
+        <option value="35">±17 (35 strikes)</option>
+        <option value="37">±18 (37 strikes)</option>
+        <option value="39">±19 (39 strikes)</option>
+        <option value="41">±20 (41 strikes)</option>
+      </select>
+      <button class="nav-btn active" data-view="pe-ce">PE-CE Difference</button>
+      <button class="nav-btn" data-view="option-chain">Option Chain</button>
+      <button class="nav-btn" data-view="chart-studio">Chart Studio</button>
+      <a href="/screener" class="nav-btn" style="text-decoration:none;">📊 Stock Screener</a>
+      <button class="nav-btn" data-view="strategy">Strategy Builder</button>
+      <button class="nav-btn" data-view="simulator">Simulator</button>
+      <div class="dropdown">
+        <button class="nav-btn">Options Lab ▾</button>
+        <div class="dropdown-menu">
+          <div class="dd-hdr">OI Tools</div>
+          <button class="dd-item" data-lab="open_interest">Open Interest</button>
+          <button class="dd-item" data-lab="multi_oi_volume">Multi OI &amp; Volume</button>
+          <button class="dd-item" data-lab="pcr">Put-Call Ratio</button>
+          <button class="dd-item" data-lab="max_pain">Max Pain</button>
+          <button class="dd-item" data-lab="gamma_exposure">Gamma Exposure (GEX)</button>
+          <div class="dd-hdr">Popular &amp; Greeks</div>
+          <button class="dd-item" data-lab="smart_oi">Smart OI</button>
+          <button class="dd-item" data-lab="vega_analysis">Vega Analysis</button>
+          <button class="dd-item" data-lab="atm_straddle">ATM Straddle Chart</button>
+          <button class="dd-item" data-lab="premium_decay">Premium Decay</button>
+          <div class="dd-hdr">IV &amp; Screeners</div>
+          <button class="dd-item" data-lab="volatility_skew">Volatility Skew</button>
+          <button class="dd-item" data-lab="iv_hv_ivp">IV / HV / IVP</button>
+          <button class="dd-item" data-lab="oi_crossover">OI Crossover Screener</button>
+          <button class="dd-item" data-lab="intraday_booster">Intraday Booster</button>
+          <button class="dd-item" data-lab="option_triggers">Option Triggers</button>
+        </div>
+      </div>
+      <div class="dropdown">
+        <button class="nav-btn">Future Lab ▾</button>
+        <div class="dropdown-menu">
+          <button class="dd-item" data-fut="future_dashboard">Future Dashboard</button>
+          <button class="dd-item" data-fut="market_movers">Market Movers</button>
+          <button class="dd-item" data-fut="future_heatmap">Future Heatmap</button>
+          <button class="dd-item" data-fut="future_intraday">Future Intraday</button>
+          <button class="dd-item" data-fut="future_price_vs_oi">Price vs OI</button>
+          <button class="dd-item" data-fut="future_sentiment_cycle">Future Sentiment Cycle</button>
+        </div>
+      </div>
+      <div class="dropdown">
+        <button class="nav-btn">Analyse ▾</button>
+        <div class="dropdown-menu">
+          <button class="dd-item" data-ana="fii_dii_summary">FII / DII Summary</button>
+          <button class="dd-item" data-ana="index_contributors">Index Contributors</button>
+          <button class="dd-item" data-ana="advance_decline">Advance / Decline</button>
+          <button class="dd-item" data-ana="sector_rotation">Sector Rotation</button>
+        </div>
+      </div>
+      <button class="nav-btn" data-view="portfolio">Portfolio &amp; Orders</button>
+      <button class="nav-btn" data-view="ai-analyst">AI Analyst</button>
+      <button class="nav-btn" data-view="monitor">API Monitor</button>
+    </div>
+    <div class="controls">
+      <span id="sourceBadge" class="badge badge-demo">DEMO: Simulated</span>
+      <select id="intervalSelect">
+        <option value="5000">5s</option>
+        <option value="10000">10s</option>
+        <option value="15000">15s</option>
+        <option value="30000" selected>30s</option>
+      </select>
+      <span id="countdown" class="countdown">Next: 30s</span>
+      <button id="stateBtn" class="state-btn state-running" title="Click to Pause/Resume">● RUNNING</button>
+      <button id="stopBtn" class="btn btn-secondary" style="color:#f87171;border-color:#7f1d1d;">■ Stop</button>
+      <button id="refreshNowBtn" class="btn btn-secondary">Refresh</button>
+      <button id="siteTzBtn" class="btn btn-secondary" title="Website &amp; Stock Timezone Settings">🌐 TZ: IST</button>
+      <button id="connectBtn" class="btn btn-primary">Connect Market Feed</button>
+      <div id="azqEmblemBtn" class="emblem-btn" title="Click to play AnalyticsZoneQ Emblem Showcase">
+        <img src="/static/azq_logo.jpg" alt="AnalyticsZoneQ Emblem" class="emblem-img" />
+        <span class="emblem-cap">AnalyticsZoneQ · AZQ</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="kpi-strip">
+    <div class="kpi"><span class="kpi-label">Spot / Synthetic Fut</span><span id="kpiSpot" class="kpi-val">—</span></div>
+    <div class="kpi"><span class="kpi-label">ATM / Max Pain</span><span id="kpiAtm" class="kpi-val">—</span></div>
+    <div class="kpi"><span class="kpi-label">Total CE OI</span><span id="kpiCeOi" class="kpi-val ce-text">—</span></div>
+    <div class="kpi"><span class="kpi-label">Total PE OI</span><span id="kpiPeOi" class="kpi-val pe-text">—</span></div>
+    <div class="kpi"><span class="kpi-label">PCR / ATM Straddle</span><span id="kpiPcr" class="kpi-val">—</span></div>
+  </section>
+
+  <!-- 1. PE-CE DIFFERENCE -->
+  <section id="view-pe-ce" class="view-panel active">
+    <div class="subbar" style="gap:8px;flex-wrap:wrap;">
+      <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+        <strong>PE - CE Difference</strong>
+        <div id="peCeTfPills" style="display:inline-flex;gap:3px;background:#0b0f17;padding:2px;border-radius:6px;border:1px solid var(--border);">
+          <button class="btn btn-primary pece-tf-btn" data-tf="0" style="padding:3px 8px;font-size:11px;">Live</button>
+          <button class="btn btn-secondary pece-tf-btn" data-tf="1" style="padding:3px 8px;font-size:11px;">1m</button>
+          <button class="btn btn-secondary pece-tf-btn" data-tf="2" style="padding:3px 8px;font-size:11px;">2m</button>
+          <button class="btn btn-secondary pece-tf-btn" data-tf="3" style="padding:3px 8px;font-size:11px;">3m</button>
+          <button class="btn btn-secondary pece-tf-btn" data-tf="5" style="padding:3px 8px;font-size:11px;">5m</button>
+          <button class="btn btn-secondary pece-tf-btn" data-tf="15" style="padding:3px 8px;font-size:11px;">15m</button>
+          <button class="btn btn-secondary pece-tf-btn" data-tf="60" style="padding:3px 8px;font-size:11px;">1h</button>
+        </div>
+        <div style="display:inline-flex;gap:3px;background:#0b0f17;padding:2px;border-radius:6px;border:1px solid var(--border);">
+          <button class="btn btn-primary pece-view-btn" data-mode="table" style="padding:3px 8px;font-size:11px;" title="Table Only">⊞ Table</button>
+          <button class="btn btn-secondary pece-view-btn" data-mode="chart" style="padding:3px 8px;font-size:11px;" title="Chart Only">📈 Chart</button>
+          <button class="btn btn-secondary pece-view-btn" data-mode="both" style="padding:3px 8px;font-size:11px;" title="Table + Chart">⊞+📈 Both</button>
+        </div>
+        <div style="display:inline-flex;gap:3px;background:#0b0f17;padding:2px;border-radius:6px;border:1px solid var(--border);">
+          <button id="peCeLiveModeBtn" class="btn btn-primary" style="padding:3px 8px;font-size:11px;">Live</button>
+          <button id="peCeHistModeBtn" class="btn btn-secondary" style="padding:3px 8px;font-size:11px;">Historical</button>
+        </div>
+        <span id="peCeClusterBadge" class="badge badge-demo" style="display:none;"></span>
+      </div>
+      <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+        <button id="oiModeTotalBtn" class="btn btn-primary" style="padding:4px 9px;font-size:11px;">Total OI</button>
+        <button id="oiModeDayBtn" class="btn btn-secondary" style="padding:4px 9px;font-size:11px;">OI Change (Day)</button>
+        <button id="oiModeAllBtn" class="btn btn-secondary" style="padding:4px 9px;font-size:11px;">All</button>
+        <button id="numFmtBtn" class="btn btn-secondary" style="padding:4px 9px;font-size:11px;" title="Toggle Short (Cr/L/K) vs Original Numbers">Cr / L / K</button>
+        <button id="freezeColsBtn" class="btn btn-primary" style="padding:4px 9px;font-size:11px;" title="Freeze Time, Sentiment, PE-CE Chg, Put OI, Call OI while scrolling">❄ Freeze: ON</button>
+        <button id="colsBtn" class="btn btn-secondary" style="padding:4px 9px;font-size:11px;">⚙ Settings / Cols</button>
+        <span id="lastUpdated" style="font-size:11px;color:var(--muted);">—</span>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:6px 10px;background:var(--surface);border:1px solid var(--border);border-radius:6px;margin-bottom:8px;font-size:12px;">
+      <div style="display:inline-flex;gap:3px;">
+        <button id="strikeModeRangeBtn" class="btn btn-primary" style="padding:3px 8px;font-size:11px;">Range</button>
+        <button id="strikeModeCustomBtn" class="btn btn-secondary" style="padding:3px 8px;font-size:11px;">Custom</button>
+      </div>
+      <span id="rangeModeInfo" style="color:var(--muted);display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;">
+        <span>Mode:</span>
+        <button id="atmModeAutoBtn" class="btn btn-primary" style="padding:2px 8px;font-size:11px;">Auto ATM</button>
+        <button id="atmModeFixedBtn" class="btn btn-secondary" style="padding:2px 8px;font-size:11px;">Selected ATM</button>
+        <select id="fixedAtmSelect" style="display:none;padding:2px 6px;font-size:11px;" title="Select fixed center ATM strike"></select>
+        <span id="strikeBandText">—</span>
+      </span>
+      <div id="customStrikesBox" style="display:none;gap:6px;align-items:center;flex-wrap:wrap;">
+        <select id="customStrikeAdd" style="padding:3px 6px;font-size:11px;"><option value="">+ Add Strike...</option></select>
+        <div id="customStrikeChips" style="display:inline-flex;gap:4px;flex-wrap:wrap;"></div>
+      </div>
+    </div>
+    <div id="colsDrawer" class="card hidden" style="margin-bottom:10px;display:none;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+        <h3 style="margin:0;">Views &amp; Columns <span style="font-size:11px;color:var(--muted);font-weight:400;">(Drag &amp; drop table headers to reorder columns)</span></h3>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button id="colsShowAllBtn" class="btn btn-primary" style="padding:4px 9px;font-size:11px;">Enable All</button>
+          <button id="colsCoreOnlyBtn" class="btn btn-secondary" style="padding:4px 9px;font-size:11px;">Core Only</button>
+          <button id="colsResetBtn" class="btn btn-secondary" style="padding:4px 9px;font-size:11px;">Reset Order</button>
+          <label style="font-size:12px;margin-left:6px;"><input type="checkbox" id="colFullNums" /> Full OI Numbers</label>
+        </div>
+      </div>
+      <div id="colsChecklist" style="display:flex;gap:12px;flex-wrap:wrap;font-size:12px;"></div>
+    </div>
+    <div id="peCeTableWrap" class="scroll-table-wrap">
+      <table id="peCeTable" class="oi-table">
+        <thead>
+          <tr id="peCeGroupRow"></tr>
+          <tr id="peCeHeadRow"></tr>
+        </thead>
+        <tbody id="peCeBody"></tbody>
+      </table>
+    </div>
+    <div id="peCeChartWrap" class="card" style="display:none;margin-top:10px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:12px;">
+        <div>
+          <span style="color:#ef4444;font-weight:700;">● Put Total</span> &nbsp;
+          <span style="color:#10b981;font-weight:700;">● Call Total</span> &nbsp;
+          <span style="color:#a855f7;font-weight:700;">● PE-CE Total</span> &nbsp;
+          <span style="color:#cbd5e1;font-weight:700;">┅ Future LTP</span>
+          <span id="peCeTzBadge" class="badge badge-demo" style="margin-left:8px;">Timeline: IST (Asia/Kolkata)</span>
+        </div>
+        <span id="peCeChartHud" style="color:var(--muted);">Hover chart for values...</span>
+      </div>
+      <div id="peCeChartEl" style="height:320px;background:#0b0f17;"></div>
+    </div>
+  </section>
+
+  <!-- 2. OPTION CHAIN -->
+  <section id="view-option-chain" class="view-panel">
+    <div class="subbar"><strong>Live Option Chain (IV, Delta, Volume, OI, LTP Chg%, Buildup &amp; Max Pain)</strong></div>
+    <div class="scroll-table-wrap">
+      <table id="ocTable" class="oi-table">
+        <thead>
+          <tr id="ocGroupRow">
+            <th colspan="8" style="background:linear-gradient(180deg,#2a1420,#190d16);color:#fda4af;border-top:2px solid #f43f5e;text-align:center;">Call</th>
+            <th colspan="2" style="background:linear-gradient(180deg,#0f172a,#0b1120);color:#e2e8f0;border-top:2px solid #64748b;text-align:center;">Strike / IV</th>
+            <th colspan="8" style="background:linear-gradient(180deg,#0d2329,#0a1821);color:#5eead4;border-top:2px solid #14b8a6;text-align:center;">Put</th>
+          </tr>
+          <tr id="ocHeadRow">
+            <th>Buildup</th><th>Vol</th><th>OI Chg%</th><th>Δ30s</th><th>OI</th><th>Δ</th><th>LTP Chg%</th><th>LTP</th>
+            <th>STRIKE</th><th>IV %</th>
+            <th>LTP</th><th>LTP Chg%</th><th>Δ</th><th>OI</th><th>Δ30s</th><th>OI Chg%</th><th>Vol</th><th>Buildup</th>
+          </tr>
+        </thead>
+        <tbody id="ocBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 2B. TRADINGVIEW-GRADE CHART STUDIO -->
+  <section id="view-chart-studio" class="view-panel">
+    <div class="subbar" style="gap:8px;">
+      <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+        <strong>Chart Studio</strong>
+        <span id="csTzBadge" class="badge badge-demo" style="font-size:10px;">Timeline: IST (Asia/Kolkata)</span>
+        <select id="csSource" title="Chart Data Source">
+          <option value="primary_feed" selected>Source: Primary Feed</option>
+          <option value="historical_feed">Source: Historical Feed</option>
+          <option value="quote_feed">Source: Global Quote Feed</option>
+          <option value="secondary_feed">Source: Secondary Feed</option>
+        </select>
+        <select id="csTf" title="Timeframe">
+          <optgroup label="Seconds">
+            <option value="1s">1s</option><option value="5s">5s</option><option value="15s">15s</option><option value="30s">30s</option>
+          </optgroup>
+          <optgroup label="Minutes">
+            <option value="1m">1m</option><option value="3m">3m</option><option value="5m" selected>5m</option><option value="15m">15m</option><option value="30m">30m</option>
+          </optgroup>
+          <optgroup label="Hours">
+            <option value="1h">1h</option><option value="2h">2h</option><option value="4h">4h</option>
+          </optgroup>
+          <optgroup label="Days / Weeks / Months / Years">
+            <option value="1d">1D</option><option value="1w">1W</option><option value="1M">1M</option><option value="3M">3M</option><option value="6M">6M</option><option value="1Y">1Y</option><option value="5Y">5Y</option>
+          </optgroup>
+        </select>
+        <select id="csStyle">
+          <option value="candlestick" selected>Candles</option>
+          <option value="hollow">Hollow Candles</option>
+          <option value="heikin_ashi">Heikin-Ashi</option>
+          <option value="bar">OHLC Bars</option>
+          <option value="line">Line</option>
+          <option value="area">Area</option>
+        </select>
+        <select id="csScale">
+          <option value="normal" selected>Scale: Auto</option>
+          <option value="log">Scale: Log</option>
+          <option value="pct">Scale: %</option>
+        </select>
+        <select id="csSubpane">
+          <option value="rsi_ma" selected>Subpane: RSI (14)</option>
+          <option value="macd_12_26_9">Subpane: MACD (12,26,9)</option>
+          <option value="stoch_14_3">Subpane: Stoch (14,3)</option>
+          <option value="none">Subpane: Off</option>
+        </select>
+        <select id="csLayout" title="Multi-Chart Screen Layout">
+          <option value="1x1" selected>Layout: 1×1</option>
+          <option value="2x1">Layout: 2×1 Split</option>
+          <option value="2x2">Layout: 2×2 Quad</option>
+        </select>
+        <select id="csTickRate" title="Live Chart Ticker Update Rate">
+          <option value="0">Tick: Off</option>
+          <option value="1000">Tick: 1s</option>
+          <option value="2000" selected>Tick: 2s</option>
+          <option value="5000">Tick: 5s</option>
+          <option value="10000">Tick: 10s</option>
+          <option value="30000">Tick: 30s</option>
+        </select>
+        <span id="csTickBadge" style="font-size:11px;font-weight:700;color:#34d399;padding:3px 7px;border:1px solid #10b981;border-radius:999px;">● TICK 2s</span>
+      </div>
+      <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+        <button class="btn btn-secondary cs-ov-btn" data-ov="intraday_5_8_13_21">5/8/13/21 Intraday</button>
+        <button class="btn btn-secondary cs-ov-btn" data-ov="swing_21_34_55_89_200">21/34/55/89/200 Swing</button>
+        <button class="btn btn-secondary cs-ov-btn" data-ov="ema20">EMA 20</button>
+        <button class="btn btn-secondary cs-ov-btn" data-ov="ema50">EMA 50</button>
+        <button class="btn btn-secondary cs-ov-btn" data-ov="ema200">EMA 200</button>
+        <button class="btn btn-secondary cs-ov-btn" data-ov="vwap_line">VWAP</button>
+        <button class="btn btn-secondary cs-ov-btn" data-ov="smc_order_blocks">SMC OB</button>
+        <button class="btn btn-secondary cs-ov-btn" data-ov="supertrend_10_3">SuperTrend</button>
+        <button class="btn btn-secondary cs-ov-btn" data-ov="atr_channel">ATR Band</button>
+        <button class="btn btn-secondary cs-ov-btn" data-ov="pivots">Pivots</button>
+        <button class="btn btn-secondary" id="csToggleSubBtn" title="Hide bottom RSI/Oscillator pane and expand main chart (or double-click chart)">⤢ Hide RSI / Expand</button>
+        <button class="btn btn-secondary" id="csFullscreenBtn" title="Toggle Full Screen">⛶ Full Screen</button>
+        <button class="btn btn-secondary" id="csOpenStudioBtn">ƒx Pine Editor</button>
+        <button class="btn btn-secondary" id="csFitBtn">⌖ Fit</button>
+      </div>
+    </div>
+    <div id="csDerivativesBar" style="display:flex;gap:12px;flex-wrap:wrap;padding:6px 10px;margin-bottom:8px;background:var(--surface);border:1px solid var(--border);border-radius:6px;font-size:12px;color:var(--muted);">
+      Loading Options, Futures, OI, Spread &amp; Intrinsic Value...
+    </div>
+    <div id="csMultiGrid" style="display:none;gap:10px;margin-bottom:10px;"></div>
+    <div id="csSingleWrap" style="display:flex;gap:10px;align-items:stretch;">
+      <div class="card" style="width:46px;padding:8px 4px;display:flex;flex-direction:column;gap:8px;align-items:center;">
+        <button class="btn btn-primary cs-draw-btn" data-draw="cursor" title="Cursor">↖</button>
+        <button class="btn btn-secondary cs-draw-btn" data-draw="hline" title="Horizontal S/R Line (1 click)">―</button>
+        <button class="btn btn-secondary cs-draw-btn" data-draw="trendline" title="Trendline (2 clicks)">╱</button>
+        <button class="btn btn-secondary cs-draw-btn" data-draw="fib" title="Fib Retracement (2 clicks)">≡</button>
+        <button class="btn btn-secondary" id="csClearDrawBtn" title="Clear Drawings" style="color:#f87171;">✕</button>
+      </div>
+      <div style="flex:1;min-width:0;">
+        <div id="csHud" style="font-size:12px;color:var(--muted);padding:4px 8px;background:var(--surface);border:1px solid var(--border);border-radius:6px 6px 0 0;">
+          Hover chart for OHLCV...
+        </div>
+        <div id="csMainChart" style="height:430px;background:#0b0f17;border:1px solid var(--border);border-top:none;"></div>
+        <div id="csSubChart" style="height:150px;background:#0b0f17;border:1px solid var(--border);border-top:none;border-radius:0 0 6px 6px;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CUSTOM INDICATOR STUDIO MODAL (PINE-STYLE IDE) -->
+  <div id="csIndModal" class="modal hidden">
+    <div class="modal-card" style="width:760px;max-width:96vw;">
+      <div class="modal-head">
+        <h2>ƒx CommonChartKit — Pine Script Studio</h2>
+        <button id="csCloseIndBtn" class="btn-close">&times;</button>
+      </div>
+      <p class="modal-sub">Sandboxed <code>ta.*</code> Pine-style engine (ema, sma, rsi, macd, atr, supertrend, vwap, ichimoku, stoch). Press <code>Ctrl+Enter</code> to Run.</p>
+      <div style="display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap;" id="csPresetChips"></div>
+      <div style="display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap;align-items:center;">
+        <span style="font-size:11px;color:var(--muted);">Snippets:</span>
+        <button type="button" class="btn btn-secondary cs-snip-btn" style="padding:3px 7px;font-size:11px;" data-snip="plot(ta.ema(close, 9), title='EMA 9', color='#22d3ee', overlay=True)">ta.ema</button>
+        <button type="button" class="btn btn-secondary cs-snip-btn" style="padding:3px 7px;font-size:11px;" data-snip="plot(ta.sma(close, 20), title='SMA 20', color='#f59e0b', overlay=True)">ta.sma</button>
+        <button type="button" class="btn btn-secondary cs-snip-btn" style="padding:3px 7px;font-size:11px;" data-snip="plot(ta.rsi(close, 14), title='RSI 14', color='#a855f7', overlay=False)">ta.rsi</button>
+        <button type="button" class="btn btn-secondary cs-snip-btn" style="padding:3px 7px;font-size:11px;" data-snip="st, d = ta.supertrend(10, 3.0)&#10;plot(st, title='SuperTrend', color='#10b981', overlay=True)">ta.supertrend</button>
+        <button type="button" class="btn btn-secondary cs-snip-btn" style="padding:3px 7px;font-size:11px;" data-snip="plot(ta.vwap(), title='VWAP', color='#fbbf24', overlay=True)">ta.vwap</button>
+        <button type="button" class="btn btn-secondary cs-snip-btn" style="padding:3px 7px;font-size:11px;" data-snip="m, s, h = ta.macd(close, 12, 26, 9)&#10;plot(m, title='MACD', color='#38bdf8', overlay=False)&#10;plot(s, title='Signal', color='#f59e0b', overlay=False)">ta.macd</button>
+        <button type="button" class="btn btn-secondary cs-snip-btn" style="padding:3px 7px;font-size:11px;" data-snip="hline(70, name='OB', color='#ef4444')&#10;hline(30, name='OS', color='#10b981')">hline(70/30)</button>
+      </div>
+      <div class="form-grid">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <label>Indicator ID <input id="csIndId" type="text" value="custom_ema_cross" /></label>
+          <label>Name <input id="csIndName" type="text" value="Custom EMA Cross (9/21)" /></label>
+        </div>
+        <label>Pine-Style Indicator Code
+          <div style="display:flex;border:1px solid var(--border);border-radius:6px;overflow:hidden;background:#080c14;margin-top:4px;">
+            <pre id="csLineNums" style="margin:0;padding:10px 8px;background:#0d1320;color:#64748b;font-family:Consolas,monospace;font-size:12px;line-height:1.5;text-align:right;user-select:none;min-width:34px;border-right:1px solid #1e293b;">1&#10;2</pre>
+            <textarea id="csIndCode" rows="9" spellcheck="false" style="flex:1;background:transparent;color:#e2e8f0;border:none;outline:none;padding:10px;font-family:Consolas,monospace;font-size:12px;line-height:1.5;resize:vertical;">plot(ta.ema(close, 9), title='EMA 9', color='#22d3ee', overlay=True)
+plot(ta.ema(close, 21), title='EMA 21', color='#f59e0b', overlay=True)</textarea>
+          </div>
+        </label>
+      </div>
+      <div id="csIndMsg" class="auth-msg" style="margin-top:8px;"></div>
+      <div class="modal-actions" style="gap:8px;">
+        <button id="csRunIndBtn" class="btn btn-secondary">▶ Run on Chart</button>
+        <button id="csSaveIndBtn" class="btn btn-primary">💾 Save &amp; Apply</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. STRATEGY BUILDER -->
+  <section id="view-strategy" class="view-panel">
+    <div class="subbar"><strong>Strategy Builder (Simulation-Only — No Live Orders)</strong></div>
+    <div class="strat-grid" id="stratPresets">
+      <div class="strat-card active" data-preset="short_straddle">Short Straddle</div>
+      <div class="strat-card" data-preset="short_strangle">Short Strangle</div>
+      <div class="strat-card" data-preset="iron_condor">Short Iron Condor</div>
+      <div class="strat-card" data-preset="iron_butterfly">Short Iron Butterfly</div>
+      <div class="strat-card" data-preset="bull_call">Bull Call Spread</div>
+      <div class="strat-card" data-preset="bear_put">Bear Put Spread</div>
+      <div class="strat-card" data-preset="jade_lizard">Jade Lizard</div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Payoff &amp; Net Greeks</h3>
+        <div id="stratMetrics" style="font-size:13px;line-height:1.7;"></div>
+        <svg id="payoffSvg" viewBox="0 0 500 220" style="width:100%;height:220px;margin-top:10px;background:#0b0f17;border-radius:6px;"></svg>
+      </div>
+      <div class="card">
+        <h3>Strategy Legs</h3>
+        <table class="oi-table">
+          <thead><tr><th>Action</th><th>Strike</th><th>Type</th><th>Lots</th><th>LTP</th></tr></thead>
+          <tbody id="stratLegsBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. SIMULATOR -->
+  <section id="view-simulator" class="view-panel">
+    <div class="subbar">
+      <strong>Option Simulator (Time-Step Replay)</strong>
+      <div class="sim-steps">
+        <button class="btn btn-secondary sim-btn" data-dte="-1">−1d</button>
+        <button class="btn btn-secondary sim-btn" data-dte="-0.25">−6h</button>
+        <button class="btn btn-secondary sim-btn" data-dte="-0.05">−1h</button>
+        <button class="btn btn-secondary sim-btn" data-dte="0.05">+1h</button>
+        <button class="btn btn-secondary sim-btn" data-dte="0.25">+6h</button>
+        <button class="btn btn-secondary sim-btn" data-dte="1">+1d</button>
+      </div>
+      <span id="simDteLabel" style="font-size:12px;color:#93c5fd;">Sim DTE: 6.0d</span>
+    </div>
+    <div class="card">
+      <h3>Simulated T+N Payoff vs Expiry</h3>
+      <div id="simMetrics" style="font-size:13px;margin-bottom:8px;"></div>
+      <svg id="simSvg" viewBox="0 0 600 220" style="width:100%;height:220px;background:#0b0f17;border-radius:6px;"></svg>
+    </div>
+  </section>
+
+  <!-- 5. OPTIONS LAB / FUTURE LAB / ANALYSE -->
+  <section id="view-lab" class="view-panel">
+    <div class="subbar"><strong id="labTitle">Options Lab</strong></div>
+    <div class="card" id="labContent"></div>
+  </section>
+
+  <!-- 6. PORTFOLIO & OPEN ORDERS (VIEW-ONLY) -->
+  <section id="view-portfolio" class="view-panel">
+    <div class="subbar">
+      <strong>Market Portfolio &amp; Open Orders (Strict View-Only)</strong>
+      <button id="loadPortfolioBtn" class="btn btn-primary">Fetch Holdings, Positions &amp; Open Orders</button>
+    </div>
+    <div id="portfolioOut" class="card">Click "Fetch Holdings, Positions &amp; Open Orders" after connecting your live Market Feed session.</div>
+  </section>
+
+  <!-- 7. AI ANALYST -->
+  <section id="view-ai-analyst" class="view-panel">
+    <div class="subbar"><strong>AI Derivatives Analyst (Local Model &amp; Provider API-Key)</strong></div>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Model Configuration</h3>
+        <div class="form-grid">
+          <label>Provider
+            <select id="aiProvider">
+              <option value="ollama">Local — Ollama (127.0.0.1:11434)</option>
+              <option value="local_openai">Local — OpenAI-Compatible (LM Studio / llama.cpp)</option>
+              <option value="openai">API Key — OpenAI</option>
+              <option value="gemini">API Key — Google Gemini</option>
+              <option value="anthropic">API Key — Anthropic Claude</option>
+              <option value="groq">API Key — Groq</option>
+              <option value="openrouter">API Key — OpenRouter</option>
+            </select>
+          </label>
+          <label>Model Name <input id="aiModel" type="text" placeholder="e.g. llama3.2, gpt-4o-mini, gemini-2.5-flash" /></label>
+          <label>API Key (for cloud providers; kept in memory only) <input id="aiApiKey" type="password" placeholder="Leave blank for local Ollama or env var" /></label>
+          <label>Local Endpoint URL (optional) <input id="aiLocalUrl" type="text" placeholder="http://127.0.0.1:11434" /></label>
+          <label>Focus Question <input id="aiQuestion" type="text" placeholder="e.g. Analyze BANKNIFTY ATM OI walls & PCR bias" /></label>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:12px;">
+          <button id="discoverOllamaBtn" class="btn btn-secondary">Detect Local Models</button>
+          <button id="runAiBtn" class="btn btn-primary">Run Live AI Analysis</button>
+        </div>
+        <div id="ollamaStatus" style="font-size:12px;color:var(--muted);margin-top:8px;"></div>
+      </div>
+      <div class="card">
+        <h3>AI Market Brief (Read-Only)</h3>
+        <div id="aiOutput" class="ai-output">Select a Local or API-Key model and click "Run Live AI Analysis".</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. SYSTEM & API MONITOR -->
+  <section id="view-monitor" class="view-panel">
+    <div class="subbar">
+      <strong>System, Market API Telemetry &amp; Source Switcher</strong>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <label style="font-size:12px;color:var(--muted);">Active Source:
+          <select id="sourceToggleSelect">
+            <option value="primary_feed">Primary Feed (REST/MCP)</option>
+            <option value="secondary_feed">Secondary Feed (MCP)</option>
+          </select>
+        </label>
+        <button id="saveSourceBtn" class="btn btn-secondary">Switch Source</button>
+        <button id="refreshMonitorBtn" class="btn btn-primary">Refresh Logs</button>
+      </div>
+    </div>
+    <div class="kpi-strip" style="padding:0 0 12px 0;">
+      <div class="kpi"><span class="kpi-label">Total Logged Calls</span><span id="monTotal" class="kpi-val">—</span></div>
+      <div class="kpi"><span class="kpi-label">Success / Errors</span><span id="monOkErr" class="kpi-val">—</span></div>
+      <div class="kpi"><span class="kpi-label">Avg Latency</span><span id="monLatency" class="kpi-val">—</span></div>
+      <div class="kpi"><span class="kpi-label">Config Source / Version</span><span id="monSource" class="kpi-val" style="font-size:14px;">—</span></div>
+    </div>
+    <table class="oi-table">
+      <thead>
+        <tr><th>Timestamp</th><th>Source</th><th>Method</th><th>Target URL</th><th>Status</th><th>Latency</th><th>Caller</th><th>Error</th></tr>
+      </thead>
+      <tbody id="monitorBody">
+        <tr><td colspan="8" class="loading">Click Refresh Logs or open this tab to view live API telemetry.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- AUTH MODAL -->
+  <div id="authModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>Connect Market Feed Neo Trade API v2</h2>
+        <button id="closeModalBtn" class="btn-close">&times;</button>
+      </div>
+      <p class="modal-sub">Strict view-only connection — zero live order execution.</p>
+      <div style="display:flex;gap:8px;margin-bottom:12px;">
+        <button id="tabTokenBtn" class="btn btn-primary" type="button">Direct Token</button>
+        <button id="tabTotpBtn" class="btn btn-secondary" type="button">TOTP + MPIN</button>
+      </div>
+      <div id="panelToken" class="form-grid">
+        <label>Consumer Key / Token <input id="inpAuthToken" type="password" placeholder="Paste Market Feed Token" /></label>
+        <label>Sid (optional) <input id="inpSid" type="text" placeholder="Session ID" /></label>
+        <label>Base URL <input id="inpBaseUrl" type="text" value="https://mis.kotaksecurities.com" /></label>
+      </div>
+      <div id="panelTotp" class="form-grid" style="display:none;">
+        <label>Consumer Key <input id="inpConsumerKey" type="password" /></label>
+        <label>Mobile <input id="inpMobile" type="text" placeholder="+91..." /></label>
+        <label>UCC <input id="inpUcc" type="text" /></label>
+        <label>TOTP <input id="inpTotp" type="text" /></label>
+        <label>MPIN <input id="inpMpin" type="password" /></label>
+      </div>
+      <div id="authStatusMsg" class="auth-msg"></div>
+      <div class="modal-actions"><button id="authSubmitBtn" class="btn btn-primary">Connect</button></div>
+    </div>
+  </div>
+
+  <!-- COMMON WEBSITE TIMEZONE & SETTINGS MODAL -->
+  <div id="siteSettingsModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>Website &amp; Chart Settings (Timezone)</h2>
+        <button id="closeSiteSettingsBtn" class="btn-close">&times;</button>
+      </div>
+      <p class="modal-sub">Default timeline is <strong>IST (Asia/Kolkata, UTC+05:30)</strong>. Set a global website timezone or override per stock/symbol.</p>
+      <div class="form-grid">
+        <label>Website Default Timezone
+          <select id="siteDefaultTzSelect">
+            <option value="Asia/Kolkata" selected>IST · India (Asia/Kolkata, UTC+05:30)</option>
+            <option value="UTC">UTC · Coordinated Universal Time (+00:00)</option>
+            <option value="America/New_York">EST/EDT · US Markets (America/New_York)</option>
+            <option value="Europe/London">GMT/BST · London (Europe/London)</option>
+            <option value="Asia/Singapore">SGT · Singapore (Asia/Singapore, +08:00)</option>
+            <option value="Asia/Tokyo">JST · Tokyo (Asia/Tokyo, +09:00)</option>
+          </select>
+        </label>
+      </div>
+      <hr style="border-color:var(--border);margin:12px 0;" />
+      <div style="font-size:12px;font-weight:700;margin-bottom:6px;">Stock / Symbol-Specific Timezone Override</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px;">
+        <input id="symTzSymbol" type="text" placeholder="Symbol (e.g. BANKNIFTY, AAPL)" style="padding:5px 8px;font-size:12px;flex:1;min-width:130px;background:#0b0f17;color:var(--text);border:1px solid var(--border);border-radius:6px;" />
+        <select id="symTzSelect" style="padding:5px 8px;font-size:12px;">
+          <option value="Asia/Kolkata">IST (Asia/Kolkata)</option>
+          <option value="UTC">UTC (+00:00)</option>
+          <option value="America/New_York">New York (EST/EDT)</option>
+          <option value="Europe/London">London (GMT/BST)</option>
+          <option value="Asia/Singapore">Singapore (SGT)</option>
+          <option value="Asia/Tokyo">Tokyo (JST)</option>
+        </select>
+        <button id="symTzSaveBtn" class="btn btn-primary" type="button" style="padding:5px 10px;font-size:12px;">Save Override</button>
+      </div>
+      <div id="symTzList" style="display:flex;gap:6px;flex-wrap:wrap;font-size:12px;min-height:24px;"></div>
+    </div>
+  </div>
+
+  <!-- AZQ LOGO LIGHTBOX MODAL -->
+  <div id="azqLogoModal" class="modal hidden" style="z-index:10001;">
+    <div class="modal-card" style="max-width:560px;text-align:center;">
+      <div class="modal-head">
+        <h2>AZQ Insights · AnalyticsZoneQ</h2>
+        <button id="closeAzqLogoBtn" class="btn-close">&times;</button>
+      </div>
+      <img src="/static/azq_rocket_logo.jpg" alt="AZQ Rocket Logo" style="width:100%;max-height:340px;object-fit:contain;border-radius:12px;border:1px solid #22c55e;background:#070b11;margin:8px 0;" />
+      <p style="font-size:12px;color:var(--muted);margin:4px 0 0 0;">AZQ Insights — Options, Derivatives &amp; Realtime OI Analytics</p>
+    </div>
+  </div>
+
+  <script src="/static/suite.js?v=16"></script>
+  <script src="/static/chart_studio.js?v=7"></script>
+</body>
+</html>

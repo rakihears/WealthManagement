@@ -1,0 +1,6355 @@
+{
+  "stocks": [
+    {
+      "name": "Abbott India",
+      "ticker": "ABBOTINDIA",
+      "sector": "Pharmaceuticals & Healthcare"
+    },
+    {
+      "name": "Accelya Solutions India",
+      "ticker": "ACCELYA",
+      "sector": "Information Technology"
+    },
+    {
+      "name": "Advanced Enzymes",
+      "ticker": "ADVENZYMES",
+      "sector": "Pharmaceuticals & Healthcare"
+    },
+    {
+      "name": "Albert David",
+      "ticker": "ALBERTDAVD",
+      "sector": "Pharmaceuticals & Healthcare"
+    },
+    {
+      "name": "Alicon Castalloy",
+      "ticker": "ALICON",
+      "sector": "Automobile & Auto Components"
+    },
+    {
+      "name": "Ambika Cotton",
+      "ticker": "AMBIKCO",
+      "sector": "Textiles & Apparel"
+    },
+    {
+      "name": "Andhra Paper",
+      "ticker": "ANDHRAPAP",
+      "sector": "Paper & Packaging"
+    },
+    {
+      "name": "Andhra Sugars",
+      "ticker": "ANDHRSUGAR",
+      "sector": "Chemicals"
+    },
+    {
+      "name": "Anuh Pharma",
+      "ticker": "ANUHPHR",
+      "sector": "Pharmaceuticals & Healthcare"
+    },
+    {
+      "name": "Asahi India Glass",
+      "ticker": "ASAHIINDIA",
+      "sector": "Automobile & Auto Components"
+    },
+    {
+      "name": "Asian Paints",
+      "ticker": "ASIANPAINT",
+      "sector": "Consumer Durables"
+    },
+    {
+      "name": "Automotive Axles",
+      "ticker": "AUTOAXLES",
+      "sector": "Automobile & Auto Components"
+    },
+    {
+      "name": "Bajaj Finance",
+      "ticker": "BAJFINANCE",
+      "sector": "Financial Services"
+    },
+    {
+      "name": "Balmer Lawrie",
+      "ticker": "BALMLAWRIE",
+      "sector": "Diversified"
+    },
+    {
+      "name": "Balmer Lawrie Investments",
+      "ticker": "BLIL",
+      "sector": "Financial Services"
+    },
+    {
+      "name": "Bank of Maharashtra",
+      "ticker": "MAHABANK",
+      "sector": "Banking"
+    },
+    {
+      "name": "Bayer CropScience",
+      "ticker": "BAYERCROP",
+      "sector": "Fertilizers & Agrochemicals"
+    },
+    {
+      "name": "BSE",
+      "ticker": "BSE",
+      "sector": "Financial Services"
+    },
+    {
+      "name": "Bharti Airtel",
+      "ticker": "BHARTIARTL",
+      "sector": "Telecommunication"
+    },
+    {
+      "name": "Birlasoft",
+      "ticker": "BIRLASOFT",
+      "sector": "Information Technology"
+    },
+    {
+      "name": "Blue Dart Express",
+      "ticker": "BLUEDART",
+      "sector": "Logistics & Transportation"
+    },
+    {
+      "name": "Bosch",
+      "ticker": "BOSCHLTD",
+      "sector": "Automobile & Auto Components"
+    },
+    {
+      "name": "Britannia Industries",
+      "ticker": "BRITANNIA",
+      "sector": "FMCG"
+    },
+    {
+      "name": "Canara Bank",
+      "ticker": "CANBK",
+      "sector": "Banking"
+    },
+    {
+      "name": "Caplin Point Laboratories",
+      "ticker": "CAPLIPOINT",
+      "sector": "Pharmaceuticals & Healthcare"
+    },
+    {
+      "name": "CEAT",
+      "ticker": "CEATLTD",
+      "sector": "Automobile & Auto Components"
+    },
+    {
+      "name": "Central Depository Services",
+      "ticker": "CDSL",
+      "sector": "Financial Services"
+    },
+    {
+      "name": "Coal India",
+      "ticker": "COALINDIA",
+      "sector": "Metals & Mining"
+    },
+    {
+      "name": "Craftsman Automation",
+      "ticker": "CRAFTSMAN",
+      "sector": "Automobile & Auto Components"
+    },
+    {
+      "name": "Cyient",
+      "ticker": "CYIENT",
+      "sector": "Information Technology"
+    },
+    {
+      "name": "D-Link India",
+      "ticker": "DLINKINDIA",
+      "sector": "Information Technology"
+    },
+    {
+      "name": "DCM Shriram",
+      "ticker": "DCMSHRIRAM",
+      "sector": "Diversified"
+    },
+    {
+      "name": "Dr. Reddy's Laboratories",
+      "ticker": "DRREDDY",
+      "sector": "Pharmaceuticals & Healthcare"
+    },
+    {
+      "name": "EIH",
+      "ticker": "EIHOTEL",
+      "sector": "Hospitality & Tourism"
+    },
+    {
+      "name": "EIH Associated Hotels",
+      "ticker": "EIHAHOTELS",
+      "sector": "Hospitality & Tourism"
+    },
+    {
+      "name": "Elpro International",
+      "ticker": "ELPROINTL",
+      "sector": "Capital Goods & Engineering"
+    },
+    {
+      "name": "EPL",
+      "ticker": "EPL",
+      "sector": "Paper & Packaging"
+    },
+    {
+      "name": "Eris Lifesciences",
+      "ticker": "ERIS",
+      "sector": "Pharmaceuticals & Healthcare"
+    },
+    {
+      "name": "Escorts",
+      "ticker": "ESCORTS",
+      "sector": "Automobile & Auto Components"
+    },
+    {
+      "name": "Expleo Solutions",
+      "ticker": "EXPLEOSOL",
+      "sector": "Information Technology"
+    },
+    {
+      "name": "Fine Organic Industries",
+      "ticker": "FINEORG",
+      "sector": "Chemicals"
+    },
+    {
+      "name": "GE Shipping",
+      "ticker": "GESHIP",
+      "sector": "Logistics & Transportation"
+    },
+    {
+      "name": "Gufic Biosciences",
+      "ticker": "GUFICBIO",
+      "sector": "Pharmaceuticals & Healthcare"
+    },
+    {
+      "name": "Gujarat Narmada Valley Fertilizers",
+      "ticker": "GNFC",
+      "sector": "Fertilizers & Agrochemicals"
+    },
+    {
+      "name": "Gujarat Pipavav Port",
+      "ticker": "GPPL",
+      "sector": "Logistics & Transportation"
+    },
+    {
+      "name": "HCL Technologies",
+      "ticker": "HCLTECH",
+      "sector": "Information Technology"
+    },
+    {
+      "name": "HDFC Life Insurance",
+      "ticker": "HDFCLIFE",
+      "sector": "Financial Services"
+    },
+    {
+      "name": "Harrison Malayalam",
+      "ticker": "HARRMALAYA",
+      "sector": "FMCG"
+    },
+    {
+      "name": "Hathway Cable",
+      "ticker": "HATHWAY",
+      "sector": "Media & Entertainment"
+    },
+    {
+      "name": "Hindalco Industries",
+      "ticker": "HINDALCO",
+      "sector": "Metals & Mining"
+    },
+    {
+      "name": "Hindustan Unilever",
+      "ticker": "HINDUNILVR",
+      "sector": "FMCG"
+    },
+    {
+      "name": "Honeywell Automation India",
+      "ticker": "HONAUT",
+      "sector": "Capital Goods & Engineering"
+    },
+    {
+      "name": "Huhtamaki India",
+      "ticker": "HUHTAMAKI",
+      "sector": "Paper & Packaging"
+    },
+    {
+      "name": "Hindustan Zinc",
+      "ticker": "HINDZINC",
+      "sector": "Metals & Mining"
+    },
+    {
+      "name": "ICICI Bank",
+      "ticker": "ICICIBANK",
+      "sector": "Banking"
+    },
+    {
+      "name": "IFGL Refractories",
+      "ticker": "IFGLEXPOR",
+      "sector": "Capital Goods & Engineering"
+    },
+    {
+      "name": "India Cements",
+      "ticker": "INDIACEM",
+      "sector": "Construction Materials"
+    },
+    {
+      "name": "India Glycols",
+      "ticker": "INDIAGLYCO",
+      "sector": "Chemicals"
+    },
+    {
+      "name": "Indian Bank",
+      "ticker": "INDIANB",
+      "sector": "Banking"
+    },
+    {
+      "name": "Infosys",
+      "ticker": "INFY",
+      "sector": "Information Technology"
+    },
+    {
+      "name": "Innova Captab",
+      "ticker": "INNOVACAP",
+      "sector": "Pharmaceuticals & Healthcare"
+    },
+    {
+      "name": "InterGlobe Aviation",
+      "ticker": "INDIGO",
+      "sector": "Logistics & Transportation"
+    },
+    {
+      "name": "ITC",
+      "ticker": "ITC",
+      "sector": "FMCG"
+    },
+    {
+      "name": "ITC Hotels",
+      "ticker": "ITCHOTELS",
+      "sector": "Hospitality & Tourism"
+    },
+    {
+      "name": "Jai Corp",
+      "ticker": "JAICORPLTD",
+      "sector": "Diversified"
+    },
+    {
+      "name": "JK Lakshmi Cement",
+      "ticker": "JKLAKSHMI",
+      "sector": "Construction Materials"
+    },
+    {
+      "name": "JK Paper",
+      "ticker": "JKPAPER",
+      "sector": "Paper & Packaging"
+    },
+    {
+      "name": "JK Tyre & Industries",
+      "ticker": "JKTYRE",
+      "sector": "Automobile & Auto Components"
+    },
+    {
+      "name": "Jyothy Labs",
+      "ticker": "JYOTHYLAB",
+      "sector": "FMCG"
+    },
+    {
+      "name": "KCP",
+      "ticker": "KCP",
+      "sector": "Construction Materials"
+    },
+    {
+      "name": "KEC International",
+      "ticker": "KEC",
+      "sector": "Construction & Infrastructure"
+    },
+    {
+      "name": "Karur Vysya Bank",
+      "ticker": "KARURVYSYA",
+      "sector": "Banking"
+    },
+    {
+      "name": "Kirloskar Oil Engines",
+      "ticker": "KIRLOSENG",
+      "sector": "Capital Goods & Engineering"
+    },
+    {
+      "name": "Kirloskar Pneumatic",
+      "ticker": "KIRLPNU",
+      "sector": "Capital Goods & Engineering"
+    },
+    {
+      "name": "Kotak Mahindra Bank",
+      "ticker": "KOTAKBANK",
+      "sector": "Banking"
+    },
+    {
+      "name": "Kovai Medical Center",
+      "ticker": "KOVAI",
+      "sector": "Pharmaceuticals & Healthcare"
+    },
+    {
+      "name": "L.G. Balakrishnan & Bros",
+      "ticker": "LGBROS",
+      "sector": "Automobile & Auto Components"
+    },
+    {
+      "name": "Lupin",
+      "ticker": "LUPIN",
+      "sector": "Pharmaceuticals & Healthcare"
+    },
+    {
+      "name": "Mahindra & Mahindra",
+      "ticker": "M&M",
+      "sector": "Automobile & Auto Components"
+    },
+    {
+      "name": "Mangalam Organics",
+      "ticker": "MANORG",
+      "sector": "Chemicals"
+    },
+    {
+      "name": "Maruti Suzuki",
+      "ticker": "MARUTI",
+      "sector": "Automobile & Auto Components"
+    },
+    {
+      "name": "Matrimonydotcom",
+      "ticker": "MATRIMONY",
+      "sector": "Retail & E-Commerce"
+    },
+    {
+      "name": "Mindteck",
+      "ticker": "MINDTECK",
+      "sector": "Information Technology"
+    },
+    {
+      "name": "MRF",
+      "ticker": "MRF",
+      "sector": "Automobile & Auto Components"
+    },
+    {
+      "name": "MSTC",
+      "ticker": "MSTCLTD",
+      "sector": "Services"
+    },
+    {
+      "name": "Munjal Showa",
+      "ticker": "MUNJALSHOW",
+      "sector": "Automobile & Auto Components"
+    },
+    {
+      "name": "Navkar Corporation",
+      "ticker": "NAVKARCORP",
+      "sector": "Logistics & Transportation"
+    },
+    {
+      "name": "Nestle India",
+      "ticker": "NESTLEIND",
+      "sector": "FMCG"
+    },
+    {
+      "name": "Nippon Life India AMC",
+      "ticker": "NAM-INDIA",
+      "sector": "Financial Services"
+    },
+    {
+      "name": "Nirlon",
+      "ticker": "NIRLON",
+      "sector": "Real Estate"
+    },
+    {
+      "name": "Oracle Financial Services Software",
+      "ticker": "OFSS",
+      "sector": "Information Technology"
+    },
+    {
+      "name": "Oil India",
+      "ticker": "OIL",
+      "sector": "Oil, Gas & Energy"
+    },
+    {
+      "name": "Oberoi Realty",
+      "ticker": "OBEROIRLTY",
+      "sector": "Real Estate"
+    },
+    {
+      "name": "Oriental Hotels",
+      "ticker": "ORIENTHOT",
+      "sector": "Hospitality & Tourism"
+    },
+    {
+      "name": "PNB Housing Finance",
+      "ticker": "PNBHOUSING",
+      "sector": "Financial Services"
+    },
+    {
+      "name": "Pfizer",
+      "ticker": "PFIZER",
+      "sector": "Pharmaceuticals & Healthcare"
+    },
+    {
+      "name": "Phillips Carbon Black (PCBL)",
+      "ticker": "PCBL",
+      "sector": "Chemicals"
+    },
+    {
+      "name": "Poonawalla Fincorp",
+      "ticker": "POONAWALLA",
+      "sector": "Financial Services"
+    },
+    {
+      "name": "Praj Industries",
+      "ticker": "PRAJIND",
+      "sector": "Capital Goods & Engineering"
+    },
+    {
+      "name": "Punjab National Bank",
+      "ticker": "PNB",
+      "sector": "Banking"
+    },
+    {
+      "name": "Ramco Industries",
+      "ticker": "RAMCOIND",
+      "sector": "Construction Materials"
+    },
+    {
+      "name": "Redington",
+      "ticker": "REDINGTON",
+      "sector": "Information Technology"
+    },
+    {
+      "name": "Sagar Cements",
+      "ticker": "SAGCEM",
+      "sector": "Construction Materials"
+    },
+    {
+      "name": "Sanofi India",
+      "ticker": "SANOFI",
+      "sector": "Pharmaceuticals & Healthcare"
+    },
+    {
+      "name": "Sasken Technologies",
+      "ticker": "SASKEN",
+      "sector": "Information Technology"
+    },
+    {
+      "name": "Savita Oil Technologies",
+      "ticker": "SOTL",
+      "sector": "Oil, Gas & Energy"
+    },
+    {
+      "name": "Schneider Electric Infrastructure",
+      "ticker": "SCHNEIDER",
+      "sector": "Capital Goods & Engineering"
+    },
+    {
+      "name": "Sequent Scientific",
+      "ticker": "SEQUENT",
+      "sector": "Pharmaceuticals & Healthcare"
+    },
+    {
+      "name": "Seshasayee Paper & Boards",
+      "ticker": "SESHAPAPER",
+      "sector": "Paper & Packaging"
+    },
+    {
+      "name": "SBI Cards",
+      "ticker": "SBICARD",
+      "sector": "Financial Services"
+    },
+    {
+      "name": "State Bank of India",
+      "ticker": "SBIN",
+      "sector": "Banking"
+    },
+    {
+      "name": "Sterling Tools",
+      "ticker": "STERTOOLS",
+      "sector": "Automobile & Auto Components"
+    },
+    {
+      "name": "SSWL",
+      "ticker": "SSWL",
+      "sector": "Automobile & Auto Components"
+    },
+    {
+      "name": "Sundaram Finance",
+      "ticker": "SUNDARMFIN",
+      "sector": "Financial Services"
+    },
+    {
+      "name": "Sundaram Clayton",
+      "ticker": "TVSHLTD",
+      "sector": "Automobile & Auto Components"
+    },
+    {
+      "name": "Swelect Energy Systems",
+      "ticker": "SWELECTES",
+      "sector": "Power & Utilities"
+    },
+    {
+      "name": "Swaraj Engines",
+      "ticker": "SWARAJENG",
+      "sector": "Automobile & Auto Components"
+    },
+    {
+      "name": "Syngene International",
+      "ticker": "SYNGENE",
+      "sector": "Pharmaceuticals & Healthcare"
+    },
+    {
+      "name": "Taj GVK Hotels",
+      "ticker": "TAJGVK",
+      "sector": "Hospitality & Tourism"
+    },
+    {
+      "name": "Tamilnadu Petroproducts",
+      "ticker": "TNPETRO",
+      "sector": "Chemicals"
+    },
+    {
+      "name": "Tata Investment Corporation",
+      "ticker": "TATAINVEST",
+      "sector": "Financial Services"
+    },
+    {
+      "name": "Tata Power",
+      "ticker": "TATAPOWER",
+      "sector": "Power & Utilities"
+    },
+    {
+      "name": "Tata Steel",
+      "ticker": "TATASTEEL",
+      "sector": "Metals & Mining"
+    },
+    {
+      "name": "Tasty Bite Eatables",
+      "ticker": "TASTYBITE",
+      "sector": "FMCG"
+    },
+    {
+      "name": "TCPL Packaging",
+      "ticker": "TCPLPACK",
+      "sector": "Paper & Packaging"
+    },
+    {
+      "name": "Titan Company",
+      "ticker": "TITAN",
+      "sector": "Consumer Durables"
+    },
+    {
+      "name": "TTK Healthcare",
+      "ticker": "TTKHLTCARE",
+      "sector": "Pharmaceuticals & Healthcare"
+    },
+    {
+      "name": "TTK Prestige",
+      "ticker": "TTKPRESTIG",
+      "sector": "Consumer Durables"
+    },
+    {
+      "name": "Transport Corporation of India",
+      "ticker": "TCI",
+      "sector": "Logistics & Transportation"
+    },
+    {
+      "name": "Ultramarine & Pigments",
+      "ticker": "ULTRAMAR",
+      "sector": "Chemicals"
+    },
+    {
+      "name": "Unichem Laboratories",
+      "ticker": "UNICHEMLAB",
+      "sector": "Pharmaceuticals & Healthcare"
+    },
+    {
+      "name": "Uniparts India",
+      "ticker": "UNIPARTS",
+      "sector": "Automobile & Auto Components"
+    },
+    {
+      "name": "United Spirits",
+      "ticker": "UNITDSPR",
+      "sector": "FMCG"
+    },
+    {
+      "name": "Vindhya Telelinks",
+      "ticker": "VINDHYATEL",
+      "sector": "Telecommunication"
+    },
+    {
+      "name": "Wendt India",
+      "ticker": "WENDT",
+      "sector": "Capital Goods & Engineering"
+    },
+    {
+      "name": "Whirlpool of India",
+      "ticker": "WHIRLPOOL",
+      "sector": "Consumer Durables"
+    },
+    {
+      "name": "Wipro",
+      "ticker": "WIPRO",
+      "sector": "Information Technology"
+    },
+    {
+      "name": "Zensar Technologies",
+      "ticker": "ZENSARTECH",
+      "sector": "Information Technology"
+    },
+    {
+      "name": "Zydus Lifesciences",
+      "ticker": "ZYDUSLIFE",
+      "sector": "Pharmaceuticals & Healthcare"
+    },
+    {
+      "name": "360 ONE WAM Ltd.",
+      "ticker": "360ONE",
+      "sector": "Financial Services"
+    },
+    {
+      "name": "ABB India Ltd.",
+      "ticker": "ABB",
+      "sector": "Capital Goods & Engineering"
+    },
+    {
+      "name": "ACC Ltd.",
+      "ticker": "ACC",
+      "sector": "Construction Materials"
+    },
+    {
+      "name": "ACME Solar Holdings Ltd.",
+      "ticker": "ACMESOLAR",
+      "sector": "Power & Utilities"
+    },
+    {
+      "name": "AIA Engineering Ltd.",
+      "ticker": "AIAENG",
+      "sector": "Capital Goods & Engineering"
+    },
+    {
+      "name": "APL Apollo Tubes Ltd.",
+      "ticker": "APLAPOLLO",
+      "sector": "Metals & Mining"
+    },
+    {
+      "name": "AU Small Finance Bank Ltd.",
+      "ticker": "AUBANK",
+      "sector": "Banking"
+    },
+    {
+      "name": "AWL Agri Business Ltd.",
+      "ticker": "AWL",
+      "sector": "FMCG"
+    },
+    {
+      "name": "Aadhar Housing Finance Ltd.",
+      "ticker": "AADHARHFC",
+      "sector": "Financial Services"
+    },
+    {
+      "name": "Aarti Industries Ltd.",
+      "ticker": "AARTIIND",
+      "sector": "Chemicals"
+    },
+    {
+      "name": "Aavas Financiers Ltd.",
+      "ticker": "AAVAS",
+      "sector": "Financial Services"
+    },
+    {
+      "name": "Action Construction Equipment Ltd.",
+      "ticker": "ACE",
+      "sector": "Capital Goods & Engineering"
+    },
+    {
+      "name": "Acutaas Chemicals Ltd.",
+      "ticker": "ACUTAAS",
+      "sector": "Chemicals"
+    },
+    {
+      "name": "Adani Energy Solutions Ltd.",
+      "ticker": "ADANIENSOL",
+      "sector": "Power & Utilities"
+    },
+    {
+      "name": "Adani Enterprises Ltd.",
+      "ticker": "ADANIENT",
+      "sector": "Metals & Mining"
+    },
+    {
+      "name": "Adani Green Energy Ltd.",
+      "ticker": "ADANIGREEN",
+      "sector": "Power & Utilities"
+    },
+    {
+      "name": "Adani Ports and Special Economic Zone Ltd.",
+      "ticker": "ADANIPORTS",
+      "sector": "Logistics & Transportation"
+    },
+    {
+      "name": "Adani Power Ltd.",
+      "ticker": "ADANIPOWER",
+      "sector": "Power & Utilities"
+    },
+    {
+      "name": "Adani Total Gas Ltd.",
+      "ticker": "ATGL",
+      "sector": "Oil, Gas & Energy"
+    },
+    {
+      "name": "Aditya Birla Capital Ltd.",
+      "ticker": "ABCAPITAL",
+      "sector": "Financial Services"
+    },
+    {
+      "name": "Aditya Birla Real Estate Ltd.",
+      "ticker": "ABREL",
+      "sector": "Real Estate"
+    },
+    {
+      "name": "Aditya Birla Sun Life AMC Ltd.",
+      "ticker": "ABSLAMC",
+      "sector": "Financial Services"
+    },
+    {
+      "name": "Aditya Infotech Ltd.",
+      "ticker": "CPPLUS",
+      "sector": "Consumer Durables"
+    },
+    {
+      "name": "Aegis Logistics Ltd.",
+      "ticker": "AEGISLOG",
+      "sector": "Oil, Gas & Energy"
+    },
+    {
+      "name": "Aegis Vopak Terminals Ltd.",
+      "ticker": "AEGISVOPAK",
+      "sector": "Oil, Gas & Energy"
+    },
+    {
+      "name": "Aether Industries Ltd.",
+      "ticker": "AETHER",
+      "sector": "Chemicals"
+    },
+    {
+      "name": "Afcons Infrastructure Ltd.",
+      "ticker": "AFCONS",
+      "sector": "Construction & Infrastructure"
+    },
+    {
+      "name": "Affle 3i Ltd.",
+      "ticker": "AFFLE",
+      "sector": "Information Technology"
+    },
+    {
+      "name": "Ajanta Pharmaceuticals Ltd.",
+      "ticker": "AJANTPHARM",
+      "sector": "Pharmaceuticals & Healthcare"
+    },
+    {
+      "name": "Alkem Laboratories Ltd.",
+      "ticker": "ALKEM",
+      "sector": "Pharmaceuticals & Healthcare"
+    },
+    {
+      "name": "Allied Blenders and Distillers Ltd.",
+      "ticker": "ABDL",
+      "sector": "FMCG"
+    },
+    {
+      "name": "Amara Raja Energy & Mobility Ltd.",
+      "ticker": "ARE&M",
+      "sector": "Automobile & Auto Components"
+    },
+    {
+      "name": "Amber Enterprises India Ltd.",
+      "ticker": "AMBER",
+      "sector": "Consumer Durables"
+    },
+    {
+      "name": "Ambuja Cements Ltd.",
+      "ticker": "AMBUJACEM",
+      "sector": "Construction Materials"
+    },
+    {
+      "name": "Anand Rathi Wealth Ltd.",
+      "ticker": "ANANDRATHI",
+      "sector": "Financial Services"
+    },
+    {
+      "name": "Anant Raj Ltd.",
+      "ticker": "ANANTRAJ",
+      "sector": "Real Estate"
+    },
+    {
+      "name": "Angel One Ltd.",
+      "ticker": "ANGELONE",
+      "sector": "Financial Services"
+    },
+    {
+      "name": "Anthem Biosciences Ltd.",
+      "ticker": "ANTHEM",
+      "sector": "Pharmaceuticals & Healthcare"
+    },
+    {
+      "name": "Anupam Rasayan India Ltd.",
+      "ticker": "ANURAS",
+      "sector": "Chemicals"
+    },
+    {
+      "name": "Apar Industries Ltd.",
+      "ticker": "APARINDS",
+      "sector": "Capital Goods & Engineering"
+    },
+    {
+      "name": "Apollo Hospitals Enterprise Ltd.",
+      "ticker": "APOLLOHOSP",
+      "sector": "Pharmaceuticals & Healthcare"
+    },
+    {
+      "name": "Apollo Tyres Ltd.",
+      "ticker": "APOLLOTYRE",
+      "sector": "Automobile & Auto Components"
+    },
+    {
+      "name": "Aptus Value Housing Finance India Ltd.",
+      "ticker": "APTUS",
+      "sector": "Financial Services"
+    },
+    {
+      "name": "Ashok Leyland Ltd.",
+      "ticker": "ASHOKLEY",
+      "sector": "Automobile & Auto Components"
+    },
+    {
+      "name": "Aster DM Quality Care Ltd.",
+      "ticker": "ASTERDM",
+      "sector": "Pharmaceuticals & Healthcare"
+    },
+    {
+      "name": "Astral Ltd.",
+      "ticker": "ASTRAL",
+      "sector": "Consumer Durables"
+    },
+    {
+      "name": "Ather Energy Ltd.",
+      "ticker": "ATHERENERG",
+      "sector": "Automobile & Auto Components"
+    },
+    {
+      "name": "Atul Ltd.",
+      "ticker": "ATUL",
+      "sector": "Chemicals"
+    },
+    {
+      "name": "Aurobindo Pharma Ltd.",
+      "ticker": "AUROPHARMA",
+      "sector": "Pharmaceuticals & Healthcare"
+    },
+    {
+      "name": "Authum Investment & Infrastructure Ltd.",
+      "ticker": "AIIL",
+      "sector": "Financial Services"
+    },
+    {
+      "name": "Avanti Feeds Ltd.",
+      "ticker": "AVANTIFEED",
+      "sector": "FMCG"
+    },
+    {
+      "name": "Avenue Supermarts Ltd.",
+      "ticker": "DMART",
+      "sector": "Retail & E-Commerce"
+    },
+    {
+      "name": "Axis Bank Ltd.",
+      "ticker": "AXISBANK",
+      "sector": "Banking"
+    },
+    {
+      "name": "Azad Engineering Ltd.",
+      "ticker": "AZAD",
+      "sector": "Capital Goods & Engineering"
+    },
+    {
+      "name": "BEML Ltd.",
+      "ticker": "BEML",
+      "sector": "Capital Goods & Engineering"
+    },
+    {
+      "name": "BLS International Services Ltd.",
+      "ticker": "BLS",
+      "sector": "Services"
+    },
+    {
+      "name": "Bagmane Prime Office REIT",
+      "ticker": "BAGMANE",
+      "sector": "Real Estate"
+    },
+    {
+      "name": "Bajaj Auto Ltd.",
+      "ticker": "BAJAJ-AUTO",
+      "sector": "Automobile & Auto Components"
+    },
+    {
+      "name": "Bajaj Finserv Ltd.",
+      "ticker": "BAJAJFINSV",
+      "sector": "Financial Services"
+    },
+    {
+      "name": "Bajaj Holdings & Investment Ltd.",
+      "ticker": "BAJAJHLDNG",
+      "sector": "Financial Services"
+    },
+    {
+      "name": "Bajaj Housing Finance Ltd.",
+      "ticker": "BAJAJHFL",
+      "sector": "Financial Services"
+    },
+    {
+      "name": "Balkrishna Industries Ltd.",
+      "ticker": "BALKRISIND",
+      "sector": "Automobile & Auto Components"
+    },
+    {
+      "name": "Balrampur Chini Mills Ltd.",
+      "ticker": "BALRAMCHIN",
+      "sector": "FMCG"
+    },
+    {
+      "name": "Bandhan Bank Ltd.",
+      "ticker": "BANDHANBNK",
+      "sector": "Banking"
+    },
+    {
+      "name": "Bank of Baroda",
+      "ticker": "BANKBARODA",
+      "sector": "Banking"
+    },
+    {
+      "name": "Bank of India",
+      "ticker": "BANKINDIA",
+      "sector": "Banking"
+    },
+    {
+      "name": "Bata India Ltd.",
+      "ticker": "BATAINDIA",
+      "sector": "Consumer Durables"
+    },
+    {
+      "name": "Belrise Industries Ltd.",
+      "ticker": "BELRISE",
+      "sector": "Automobile & Auto Components"
+    },
+    {
+      "name": "Berger Paints India Ltd.",
+      "ticker": "BERGEPAINT",
+      "sector": "Consumer Durables"
+    },
+    {
+      "name": "Bharat Coking Coal Ltd.",
+      "ticker": "BHARATCOAL",
+      "sector": "Metals & Mining"
+    },
+    {
+      "name": "Bharat Dynamics Ltd.",
+      "ticker": "BDL",
+      "sector": "Defence & Aerospace"
+    },
+    {
+      "name": "Bharat Electronics Ltd.",
+      "ticker": "BEL",
+      "sector": "Defence & Aerospace"
+    },
+    {
+      "name": "Bharat Forge Ltd.",
+      "ticker": "BHARATFORG",
+      "sector": "Automobile & Auto Components"
+    },
+    {
+      "name": "Bharat Heavy Electricals Ltd.",
+      "ticker": "BHEL",
+      "sector": "Capital Goods & Engineering"
+    },
+    {
+      "name": "Bharat Petroleum Corporation Ltd.",
+      "ticker": "BPCL",
+      "sector": "Oil, Gas & Energy"
+    },
+    {
+      "name": "Bharti Hexacom Ltd.",
+      "ticker": "BHARTIHEXA",
+      "sector": "Telecommunication"
+    },
+    {
+      "name": "Billionbrains Garage Ventures Ltd.",
+      "ticker": "GROWW",
+      "sector": "Financial Services"
+    },
+    {
+      "name": "Biocon Ltd.",
+      "ticker": "BIOCON",
+      "sector": "Pharmaceuticals & Healthcare"
+    },
+    {
+      "name": "Birlasoft Ltd.",
+      "ticker": "BSOFT",
+      "sector": "Information Technology"
+    },
+    {
+      "name": "Black Box Ltd.",
+      "ticker": "BBOX",
+      "sector": "Information Technology"
+    },
+    {
+      "name": "Blue Star Ltd.",
+      "ticker": "BLUESTARCO",
+      "sector": "Consumer Durables"
+    },
+    {
+      "name": "Brainbees Solutions Ltd.",
+      "ticker": "FIRSTCRY",
+      "sector": "Retail & E-Commerce"
+    },
+    {
+      "name": "Brigade Enterprises Ltd.",
+      "ticker": "BRIGADE",
+      "sector": "Real Estate"
+    },
+    {
+      "name": "Brookfield India Real Estate Trust",
+      "ticker": "BIRET",
+      "sector": "Real Estate"
+    },
+    {
+      "name": "CCL Products (I) Ltd.",
+      "ticker": "CCL",
+      "sector": "FMCG"
+    },
+    {
+      "name": "CESC Ltd.",
+      "ticker": "CESC",
+      "sector": "Power & Utilities"
+    },
+    {
+      "name": "CG Power and Industrial Solutions Ltd.",
+      "ticker": "CGPOWER",
+      "sector": "Capital Goods & Engineering"
+    },
+    {
+      "name": "CIE Automotive India Ltd.",
+      "ticker": "CIEINDIA",
+      "sector": "Automobile & Auto Components"
+    },
+    {
+      "name": "CRISIL Ltd.",
+      "ticker": "CRISIL",
+      "sector": "Financial Services"
+    },
+    {
+      "name": "Can Fin Homes Ltd.",
+      "ticker": "CANFINHOME",
+      "sector": "Financial Services"
+    },
+    {
+      "name": "Canara HSBC Life Insurance Company Ltd.",
+      "ticker": "CANHLIFE",
+      "sector": "Financial Services"
+    },
+    {
+      "name": "Capri Global Capital Ltd.",
+      "ticker": "CGCL",
+      "sector": "Financial Services"
+    },
+    {
+      "name": "Carborundum Universal Ltd.",
+      "ticker": "CARBORUNIV",
+      "sector": "Capital Goods & Engineering"
+    },
+    {
+      "name": "Cartrade Tech Ltd.",
+      "ticker": "CARTRADE",
+      "sector": "Retail & E-Commerce"
+    },
+    {
+      "name": "Castrol India Ltd.",
+      "ticker": "CASTROLIND",
+      "sector": "Oil, Gas & Energy"
+    },
+    {
+      "name": "Cemindia Projects Ltd.",
+      "ticker": "CEMPRO",
+      "sector": "Construction & Infrastructure"
+    },
+    {
+      "name": "Central Bank of India",
+      "ticker": "CENTRALBK",
+      "sector": "Banking"
+    },
+    {
+      "name": "Central Mine Planning & Design Institute Ltd.",
+      "ticker": "CMPDI",
+      "sector": "Metals & Mining"
+    },
+    {
+      "name": "Chambal Fertilizers & Chemicals Ltd.",
+      "ticker": "CHAMBLFERT",
+      "sector": "Fertilizers & Agrochemicals"
+    },
+    {
+      "name": "Chennai Petroleum Corporation Ltd.",
+      "ticker": "CHENNPETRO",
+      "sector": "Oil, Gas & Energy"
+    },
+    {
+      "name": "Choice International Ltd.",
+      "ticker": "CHOICEIN",
+      "sector": "Financial Services"
+    },
+    {
+      "name": "Cholamandalam Financial Holdings Ltd.",
+      "ticker": "CHOLAHLDNG",
+      "sector": "Financial Services"
+    },
+    {
+      "name": "Cholamandalam Investment and Finance Company Ltd.",
+      "ticker": "CHOLAFIN",
+      "sector": "Financial Services"
+    },
+    {
+      "name": "Cipla Ltd.",
+      "ticker": "CIPLA",
+      "sector": "Pharmaceuticals & Healthcare"
+    },
+    {
+      "name": "City Union Bank Ltd.",
+      "ticker": "CUB",
+      "sector": "Banking"
+    },
+    {
+      "name": "Clean Max Enviro Energy Solutions Ltd.",
+      "ticker": "CLEANMAX",
+      "sector": "Power & Utilities"
+    },
+    {
+      "name": "Clean Science and Technology Ltd.",
+      "ticker": "CLEAN",
+      "sector": "Chemicals"
+    },
+    {
+      "name": "Cochin Shipyard Ltd.",
+      "ticker": "COCHINSHIP",
+      "sector": "Defence & Aerospace"
+    },
+    {
+      "name": "Coforge Ltd.",
+      "ticker": "COFORGE",
+      "sector": "Information Technology"
+    },
+    {
+      "name": "Cohance Lifesciences Ltd.",
+      "ticker": "COHANCE",
+      "sector": "Pharmaceuticals & Healthcare"
+    },
+    {
+      "name": "Colgate Palmolive (India) Ltd.",
+      "ticker": "COLPAL",
+      "sector": "FMCG"
+    },
+    {
+      "name": "Computer Age Management Services Ltd.",
+      "ticker": "CAMS",
+      "sector": "Financial Services"
+    },
+    {
+      "name": "Concord Biotech Ltd.",
+      "ticker": "CONCORDBIO",
+      "sector": "Pharmaceuticals & Healthcare"
+    },
+    {
+      "name": "Container Corporation of India Ltd.",
+      "ticker": "CONCOR",
+      "sector": "Logistics & Transportation"
+    },
+    {
+      "name": "Coromandel International Ltd.",
+      "ticker": "COROMANDEL",
+      "sector": "Fertilizers & Agrochemicals"
+    },
+    {
+      "name": "CreditAccess Grameen Ltd.",
+      "ticker": "CREDITACC",
+      "sector": "Financial Services"
+    },
+    {
+      "name": "Crompton Greaves Consumer Electricals Ltd.",
+      "ticker": "CROMPTON",
+      "sector": "Consumer Durables"
+    },
+    {
+      "name": "Cummins India Ltd.",
+      "ticker": "CUMMINSIND",
+      "sector": "Capital Goods & Engineering"
+    },
+    {
+      "name": "Cupid Ltd.",
+      "ticker": "CUPID",
+      "sector": "Pharmaceuticals & Healthcare"
+    },
+    {
+      "name": "DLF Ltd.",
+      "ticker": "DLF",
+      "sector": "Real Estate"
+    },
+    {
+      "name": "DOMS Industries Ltd.",
+      "ticker": "DOMS",
+      "sector": "Consumer Durables"
+    },
+    {
+      "name": "Dabur India Ltd.",
+      "ticker": "DABUR",
+      "sector": "FMCG"
+    },
+    {
+      "name": "Dalmia Bharat Ltd.",
+      "ticker": "DALBHARAT",
+      "sector": "Construction Materials"
+    },
+    {
+      "name": "Data Patterns (India) Ltd.",
+      "ticker": "DATAPATTNS",
+      "sector": "Defence & Aerospace"
+    },
+    {
+      "name": "Deepak Fertilisers & Petrochemicals Corp. Ltd.",
+      "ticker": "DEEPAKFERT",
+      "sector": "Fertilizers & Agrochemicals"
+    },
+    {
+      "name": "Deepak Nitrite Ltd.",
+      "ticker": "DEEPAKNTR",
+      "sector": "Chemicals"
+    },
+    {
+      "name": "Delhivery Ltd.",
+      "ticker": "DELHIVERY",
+      "sector": "Logistics & Transportation"
+    },
+    {
+      "name": "Devyani International Ltd.",
+      "ticker": "DEVYANI",
+      "sector": "Hospitality & Tourism"
+    },
+    {
+      "name": "Divi's Laboratories Ltd.",
+      "ticker": "DIVISLAB",
+      "sector": "Pharmaceuticals & Healthcare"
+    },
+    {
+      "name": "Dixon Technologies (India) Ltd.",
+      "ticker": "DIXON",
+      "sector": "Consumer Durables"
+    },
+    {
+      "name": "Dr. Lal Path Labs Ltd.",
+      "ticker": "LALPATHLAB",
+      "sector": "Pharmaceuticals & Healthcare"
+    },
+    {
+      "name": "E.I.D. Parry (India) Ltd.",
+      "ticker": "EIDPARRY",
+      "sector": "FMCG"
+    },
+    {
+      "name": "EMBASSY OFFICE PARKS REIT",
+      "ticker": "EMBASSY",
+      "sector": "Real Estate"
+    },
+    {
+      "name": "Eicher Motors Ltd.",
+      "ticker": "EICHERMOT",
+      "sector": "Automobile & Auto Components"
+    },
+    {
+      "name": "Elecon Engineering Co. Ltd.",
+      "ticker": "ELECON",
+      "sector": "Capital Goods & Engineering"
+    },
+    {
+      "name": "Elgi Equipments Ltd.",
+      "ticker": "ELGIEQUIP",
+      "sector": "Capital Goods & Engineering"
+    },
+    {
+      "name": "Emami Ltd.",
+      "ticker": "EMAMILTD",
+      "sector": "FMCG"
+    },
+    {
+      "name": "Emcure Pharmaceuticals Ltd.",
+      "ticker": "EMCURE",
+      "sector": "Pharmaceuticals & Healthcare"
+    },
+    {
+      "name": "Emmvee Photovoltaic Power Ltd.",
+      "ticker": "EMMVEE",
+      "sector": "Power & Utilities"
+    },
+    {
+      "name": "Endurance Technologies Ltd.",
+      "ticker": "ENDURANCE",
+      "sector": "Automobile & Auto Components"
+    },
+    {
+      "name": "Engineers India Ltd.",
+      "ticker": "ENGINERSIN",
+      "sector": "Construction & Infrastructure"
+    },
+    {
+      "name": "Eternal Ltd.",
+      "ticker": "ETERNAL",
+      "sector": "Retail & E-Commerce"
+    },
+    {
+      "name": "Exide Industries Ltd.",
+      "ticker": "EXIDEIND",
+      "sector": "Automobile & Auto Components"
+    },
+    {
+      "name": "FSN E-Commerce Ventures Ltd.",
+      "ticker": "NYKAA",
+      "sector": "Retail & E-Commerce"
+    },
+    {
+      "name": "Federal Bank Ltd.",
+      "ticker": "FEDERALBNK",
+      "sector": "Banking"
+    },
+    {
+      "name": "Fertilisers and Chemicals Travancore Ltd.",
+      "ticker": "FACT",
+      "sector": "Fertilizers & Agrochemicals"
+    },
+    {
+      "name": "Finolex Cables Ltd.",
+      "ticker": "FINCABLES",
+      "sector": "Capital Goods & Engineering"
+    },
+    {
+      "name": "Firstsource Solutions Ltd.",
+      "ticker": "FSL",
+      "sector": "Information Technology"
+    },
+    {
+      "name": "Five-Star Business Finance Ltd.",
+      "ticker": "FIVESTAR",
+      "sector": "Financial Services"
+    },
+    {
+      "name": "Force Motors Ltd.",
+      "ticker": "FORCEMOT",
+      "sector": "Automobile & Auto Components"
+    },
+    {
+      "name": "Fortis Healthcare Ltd.",
+      "ticker": "FORTIS",
+      "sector": "Pharmaceuticals & Healthcare"
+    },
+    {
+      "name": "Fractal Analytics Ltd.",
+      "ticker": "FRACTAL",
+      "sector": "Information Technology"
+    },
+    {
+      "name": "GAIL (India) Ltd.",
+      "ticker": "GAIL",
+      "sector": "Oil, Gas & Energy"
+    },
+    {
+      "name": "GE Vernova T&D India Ltd.",
+      "ticker": "GVT&D",
+      "sector": "Capital Goods & Engineering"
+    },
+    {
+      "name": "GMR Airports Ltd.",
+      "ticker": "GMRAIRPORT",
+      "sector": "Logistics & Transportation"
+    },
+    {
+      "name": "Gabriel India Ltd.",
+      "ticker": "GABRIEL",
+      "sector": "Automobile & Auto Components"
+    },
+    {
+      "name": "Gallantt Ispat Ltd.",
+      "ticker": "GALLANTT",
+      "sector": "Metals & Mining"
+    },
+    {
+      "name": "Garden Reach Shipbuilders & Engineers Ltd.",
+      "ticker": "GRSE",
+      "sector": "Defence & Aerospace"
+    },
+    {
+      "name": "General Insurance Corporation of India",
+      "ticker": "GICRE",
+      "sector": "Financial Services"
+    },
+    {
+      "name": "Gland Pharma Ltd.",
+      "ticker": "GLAND",
+      "sector": "Pharmaceuticals & Healthcare"
+    },
+    {
+      "name": "Glaxosmithkline Pharmaceuticals Ltd.",
+      "ticker": "GLAXO",
+      "sector": "Pharmaceuticals & Healthcare"
+    },
+    {
+      "name": "Glenmark Pharmaceuticals Ltd.",
+      "ticker": "GLENMARK",
+      "sector": "Pharmaceuticals & Healthcare"
+    },
+    {
+      "name": "Global Health Ltd.",
+      "ticker": "MEDANTA",
+      "sector": "Pharmaceuticals & Healthcare"
+    },
+    {
+      "name": "Godawari Power & Ispat Ltd.",
+      "ticker": "GPIL",
+      "sector": "Metals & Mining"
+    },
+    {
+      "name": "Godfrey Phillips India Ltd.",
+      "ticker": "GODFRYPHLP",
+      "sector": "FMCG"
+    },
+    {
+      "name": "Godrej Consumer Products Ltd.",
+      "ticker": "GODREJCP",
+      "sector": "FMCG"
+    },
+    {
+      "name": "Godrej Industries Ltd.",
+      "ticker": "GODREJIND",
+      "sector": "Diversified"
+    },
+    {
+      "name": "Godrej Properties Ltd.",
+      "ticker": "GODREJPROP",
+      "sector": "Real Estate"
+    },
+    {
+      "name": "Granules India Ltd.",
+      "ticker": "GRANULES",
+      "sector": "Pharmaceuticals & Healthcare"
+    },
+    {
+      "name": "Graphite India Ltd.",
+      "ticker": "GRAPHITE",
+      "sector": "Capital Goods & Engineering"
+    },
+    {
+      "name": "Grasim Industries Ltd.",
+      "ticker": "GRASIM",
+      "sector": "Diversified"
+    },
+    {
+      "name": "Gravita India Ltd.",
+      "ticker": "GRAVITA",
+      "sector": "Metals & Mining"
+    },
+    {
+      "name": "Gujarat Fluorochemicals Ltd.",
+      "ticker": "FLUOROCHEM",
+      "sector": "Chemicals"
+    },
+    {
+      "name": "Gujarat Mineral Development Corporation Ltd.",
+      "ticker": "GMDCLTD",
+      "sector": "Metals & Mining"
+    },
+    {
+      "name": "HBL Engineering Ltd.",
+      "ticker": "HBLENGINE",
+      "sector": "Capital Goods & Engineering"
+    },
+    {
+      "name": "HDB Financial Services Ltd.",
+      "ticker": "HDBFS",
+      "sector": "Financial Services"
+    },
+    {
+      "name": "HDFC Asset Management Company Ltd.",
+      "ticker": "HDFCAMC",
+      "sector": "Financial Services"
+    },
+    {
+      "name": "HDFC Bank Ltd.",
+      "ticker": "HDFCBANK",
+      "sector": "Banking"
+    },
+    {
+      "name": "HEG Advanced Materials Ltd.",
+      "ticker": "HEGAM",
+      "sector": "Capital Goods & Engineering"
+    },
+    {
+      "name": "HFCL Ltd.",
+      "ticker": "HFCL",
+      "sector": "Telecommunication"
+    },
+    {
+      "name": "Havells India Ltd.",
+      "ticker": "HAVELLS",
+      "sector": "Consumer Durables"
+    },
+    {
+      "name": "Hero MotoCorp Ltd.",
+      "ticker": "HEROMOTOCO",
+      "sector": "Automobile & Auto Components"
+    },
+    {
+      "name": "Hexaware Technologies Ltd.",
+      "ticker": "HEXT",
+      "sector": "Information Technology"
+    },
+    {
+      "name": "Himadri Speciality Chemical Ltd.",
+      "ticker": "HSCL",
+      "sector": "Chemicals"
+    },
+    {
+      "name": "Hindustan Aeronautics Ltd.",
+      "ticker": "HAL",
+      "sector": "Defence & Aerospace"
+    },
+    {
+      "name": "Hindustan Copper Ltd.",
+      "ticker": "HINDCOPPER",
+      "sector": "Metals & Mining"
+    },
+    {
+      "name": "Hindustan Petroleum Corporation Ltd.",
+      "ticker": "HINDPETRO",
+      "sector": "Oil, Gas & Energy"
+    },
+    {
+      "name": "Hitachi Energy India Ltd.",
+      "ticker": "POWERINDIA",
+      "sector": "Capital Goods & Engineering"
+    },
+    {
+      "name": "Home First Finance Company India Ltd.",
+      "ticker": "HOMEFIRST",
+      "sector": "Financial Services"
+    },
+    {
+      "name": "Honasa Consumer Ltd.",
+      "ticker": "HONASA",
+      "sector": "FMCG"
+    },
+    {
+      "name": "Housing & Urban Development Corporation Ltd.",
+      "ticker": "HUDCO",
+      "sector": "Financial Services"
+    },
+    {
+      "name": "Hyundai Motor India Ltd.",
+      "ticker": "HYUNDAI",
+      "sector": "Automobile & Auto Components"
+    },
+    {
+      "name": "ICICI Life Insurance Ltd.",
+      "ticker": "ICICILIFE",
+      "sector": "Financial Services"
+    },
+    {
+      "name": "ICICI Lombard General Insurance Company Ltd.",
+      "ticker": "ICICIGI",
+      "sector": "Financial Services"
+    },
+    {
+      "name": "ICICI Prudential Asset Management Company Ltd.",
+      "ticker": "ICICIAMC",
+      "sector": "Financial Services"
+    },
+    {
+      "name": "IDBI Bank Ltd.",
+      "ticker": "IDBI",
+      "sector": "Banking"
+    },
+    {
+      "name": "IDFC First Bank Ltd.",
+      "ticker": "IDFCFIRSTB",
+      "sector": "Banking"
+    },
+    {
+      "name": "IFCI Ltd.",
+      "ticker": "IFCI",
+      "sector": "Financial Services"
+    },
+    {
+      "name": "IIFL Finance Ltd.",
+      "ticker": "IIFL",
+      "sector": "Financial Services"
+    },
+    {
+      "name": "INOX India Ltd.",
+      "ticker": "INOXINDIA",
+      "sector": "Capital Goods & Engineering"
+    },
+    {
+      "name": "IRB Infrastructure Developers Ltd.",
+      "ticker": "IRB",
+      "sector": "Construction & Infrastructure"
+    },
+    {
+      "name": "IRCON International Ltd.",
+      "ticker": "IRCON",
+      "sector": "Construction & Infrastructure"
+    },
+    {
+      "name": "ITI Ltd.",
+      "ticker": "ITI",
+      "sector": "Telecommunication"
+    },
+    {
+      "name": "Indiamart Intermesh Ltd.",
+      "ticker": "INDIAMART",
+      "sector": "Retail & E-Commerce"
+    },
+    {
+      "name": "Indian Energy Exchange Ltd.",
+      "ticker": "IEX",
+      "sector": "Financial Services"
+    },
+    {
+      "name": "Indian Hotels Co. Ltd.",
+      "ticker": "INDHOTEL",
+      "sector": "Hospitality & Tourism"
+    },
+    {
+      "name": "Indian Oil Corporation Ltd.",
+      "ticker": "IOC",
+      "sector": "Oil, Gas & Energy"
+    },
+    {
+      "name": "Indian Overseas Bank",
+      "ticker": "IOB",
+      "sector": "Banking"
+    },
+    {
+      "name": "Indian Railway Catering And Tourism Corporation Ltd.",
+      "ticker": "IRCTC",
+      "sector": "Hospitality & Tourism"
+    },
+    {
+      "name": "Indian Railway Finance Corporation Ltd.",
+      "ticker": "IRFC",
+      "sector": "Financial Services"
+    },
+    {
+      "name": "Indian Renewable Energy Development Agency Ltd.",
+      "ticker": "IREDA",
+      "sector": "Financial Services"
+    },
+    {
+      "name": "Indraprastha Gas Ltd.",
+      "ticker": "IGL",
+      "sector": "Oil, Gas & Energy"
+    },
+    {
+      "name": "Indus Towers Ltd.",
+      "ticker": "INDUSTOWER",
+      "sector": "Telecommunication"
+    },
+    {
+      "name": "IndusInd Bank Ltd.",
+      "ticker": "INDUSINDBK",
+      "sector": "Banking"
+    },
+    {
+      "name": "Info Edge (India) Ltd.",
+      "ticker": "NAUKRI",
+      "sector": "Information Technology"
+    },
+    {
+      "name": "Inox Wind Ltd.",
+      "ticker": "INOXWIND",
+      "sector": "Power & Utilities"
+    },
+    {
+      "name": "Intellect Design Arena Ltd.",
+      "ticker": "INTELLECT",
+      "sector": "Information Technology"
+    },
+    {
+      "name": "International Gemological Institute Ltd.",
+      "ticker": "IGIL",
+      "sector": "Services"
+    },
+    {
+      "name": "Inventurus Knowledge Solutions Ltd.",
+      "ticker": "IKS",
+      "sector": "Information Technology"
+    },
+    {
+      "name": "Ipca Laboratories Ltd.",
+      "ticker": "IPCALAB",
+      "sector": "Pharmaceuticals & Healthcare"
+    },
+    {
+      "name": "J.K. Cement Ltd.",
+      "ticker": "JKCEMENT",
+      "sector": "Construction Materials"
+    },
+    {
+      "name": "JBM Auto Ltd.",
+      "ticker": "JBMA",
+      "sector": "Automobile & Auto Components"
+    },
+    {
+      "name": "JM Financial Ltd.",
+      "ticker": "JMFINANCIL",
+      "sector": "Financial Services"
+    },
+    {
+      "name": "JSW Cement Ltd.",
+      "ticker": "JSWCEMENT",
+      "sector": "Construction Materials"
+    },
+    {
+      "name": "JSW Energy Ltd.",
+      "ticker": "JSWENERGY",
+      "sector": "Power & Utilities"
+    },
+    {
+      "name": "JSW Infrastructure Ltd.",
+      "ticker": "JSWINFRA",
+      "sector": "Logistics & Transportation"
+    },
+    {
+      "name": "JSW Steel Ltd.",
+      "ticker": "JSWSTEEL",
+      "sector": "Metals & Mining"
+    },
+    {
+      "name": "Jain Resource Recycling Ltd.",
+      "ticker": "JAINREC",
+      "sector": "Metals & Mining"
+    },
+    {
+      "name": "Jaiprakash Power Ventures Ltd.",
+      "ticker": "JPPOWER",
+      "sector": "Power & Utilities"
+    },
+    {
+      "name": "Jammu & Kashmir Bank Ltd.",
+      "ticker": "J&KBANK",
+      "sector": "Banking"
+    },
+    {
+      "name": "Jindal Saw Ltd.",
+      "ticker": "JINDALSAW",
+      "sector": "Metals & Mining"
+    },
+    {
+      "name": "Jindal Stainless Ltd.",
+      "ticker": "JSL",
+      "sector": "Metals & Mining"
+    },
+    {
+      "name": "Jindal Steel Ltd.",
+      "ticker": "JINDALSTEL",
+      "sector": "Metals & Mining"
+    },
+    {
+      "name": "Jio Financial Services Ltd.",
+      "ticker": "JIOFIN",
+      "sector": "Financial Services"
+    },
+    {
+      "name": "Jubilant Foodworks Ltd.",
+      "ticker": "JUBLFOOD",
+      "sector": "Hospitality & Tourism"
+    },
+    {
+      "name": "Jubilant Ingrevia Ltd.",
+      "ticker": "JUBLINGREA",
+      "sector": "Chemicals"
+    },
+    {
+      "name": "Jupiter Wagons Ltd.",
+      "ticker": "JWL",
+      "sector": "Capital Goods & Engineering"
+    },
+    {
+      "name": "Jyoti CNC Automation Ltd.",
+      "ticker": "JYOTICNC",
+      "sector": "Capital Goods & Engineering"
+    },
+    {
+      "name": "K.P.R. Mill Ltd.",
+      "ticker": "KPRMILL",
+      "sector": "Textiles & Apparel"
+    },
+    {
+      "name": "KEI Industries Ltd.",
+      "ticker": "KEI",
+      "sector": "Capital Goods & Engineering"
+    },
+    {
+      "name": "KPIT Technologies Ltd.",
+      "ticker": "KPITTECH",
+      "sector": "Information Technology"
+    },
+    {
+      "name": "KSB Ltd.",
+      "ticker": "KSB",
+      "sector": "Capital Goods & Engineering"
+    },
+    {
+      "name": "Kajaria Ceramics Ltd.",
+      "ticker": "KAJARIACER",
+      "sector": "Construction Materials"
+    },
+    {
+      "name": "Kalpataru Projects International Ltd.",
+      "ticker": "KPIL",
+      "sector": "Construction & Infrastructure"
+    },
+    {
+      "name": "Kalyan Jewellers India Ltd.",
+      "ticker": "KALYANKJIL",
+      "sector": "Consumer Durables"
+    },
+    {
+      "name": "Kaynes Technology India Ltd.",
+      "ticker": "KAYNES",
+      "sector": "Capital Goods & Engineering"
+    },
+    {
+      "name": "Kfin Technologies Ltd.",
+      "ticker": "KFINTECH",
+      "sector": "Financial Services"
+    },
+    {
+      "name": "Kirloskar Brothers Ltd.",
+      "ticker": "KIRLOSBROS",
+      "sector": "Capital Goods & Engineering"
+    },
+    {
+      "name": "Krishna Institute of Medical Sciences Ltd.",
+      "ticker": "KIMS",
+      "sector": "Pharmaceuticals & Healthcare"
+    },
+    {
+      "name": "L&T Finance Ltd.",
+      "ticker": "LTF",
+      "sector": "Financial Services"
+    },
+    {
+      "name": "L&T Technology Services Ltd.",
+      "ticker": "LTTS",
+      "sector": "Information Technology"
+    },
+    {
+      "name": "LG Electronics India Ltd.",
+      "ticker": "LGEINDIA",
+      "sector": "Consumer Durables"
+    },
+    {
+      "name": "LIC Housing Finance Ltd.",
+      "ticker": "LICHSGFIN",
+      "sector": "Financial Services"
+    },
+    {
+      "name": "LT Foods Ltd.",
+      "ticker": "LTFOODS",
+      "sector": "FMCG"
+    },
+    {
+      "name": "LTM Ltd.",
+      "ticker": "LTM",
+      "sector": "Information Technology"
+    },
+    {
+      "name": "Larsen & Toubro Ltd.",
+      "ticker": "LT",
+      "sector": "Construction & Infrastructure"
+    },
+    {
+      "name": "Laurus Labs Ltd.",
+      "ticker": "LAURUSLABS",
+      "sector": "Pharmaceuticals & Healthcare"
+    },
+    {
+      "name": "Lemon Tree Hotels Ltd.",
+      "ticker": "LEMONTREE",
+      "sector": "Hospitality & Tourism"
+    },
+    {
+      "name": "Lenskart Solutions Ltd.",
+      "ticker": "LENSKART",
+      "sector": "Retail & E-Commerce"
+    },
+    {
+      "name": "Life Insurance Corporation of India",
+      "ticker": "LICI",
+      "sector": "Financial Services"
+    },
+    {
+      "name": "Linde India Ltd.",
+      "ticker": "LINDEINDIA",
+      "sector": "Chemicals"
+    },
+    {
+      "name": "Lloyds Metals And Energy Ltd.",
+      "ticker": "LLOYDSME",
+      "sector": "Metals & Mining"
+    },
+    {
+      "name": "Lodha Developers Ltd.",
+      "ticker": "LODHA",
+      "sector": "Real Estate"
+    },
+    {
+      "name": "MMTC Ltd.",
+      "ticker": "MMTC",
+      "sector": "Metals & Mining"
+    },
+    {
+      "name": "MTAR Technologies Ltd.",
+      "ticker": "MTARTECH",
+      "sector": "Defence & Aerospace"
+    },
+    {
+      "name": "Mahanagar Gas Ltd.",
+      "ticker": "MGL",
+      "sector": "Oil, Gas & Energy"
+    },
+    {
+      "name": "Mahindra & Mahindra Financial Services Ltd.",
+      "ticker": "M&MFIN",
+      "sector": "Financial Services"
+    },
+    {
+      "name": "Manappuram Finance Ltd.",
+      "ticker": "MANAPPURAM",
+      "sector": "Financial Services"
+    },
+    {
+      "name": "Mangalore Refinery & Petrochemicals Ltd.",
+      "ticker": "MRPL",
+      "sector": "Oil, Gas & Energy"
+    },
+    {
+      "name": "Mankind Pharma Ltd.",
+      "ticker": "MANKIND",
+      "sector": "Pharmaceuticals & Healthcare"
+    },
+    {
+      "name": "Marico Ltd.",
+      "ticker": "MARICO",
+      "sector": "FMCG"
+    },
+    {
+      "name": "Max Financial Services Ltd.",
+      "ticker": "MFSL",
+      "sector": "Financial Services"
+    },
+    {
+      "name": "Max Healthcare Institute Ltd.",
+      "ticker": "MAXHEALTH",
+      "sector": "Pharmaceuticals & Healthcare"
+    },
+    {
+      "name": "Mazagoan Dock Shipbuilders Ltd.",
+      "ticker": "MAZDOCK",
+      "sector": "Defence & Aerospace"
+    },
+    {
+      "name": "Meesho Ltd.",
+      "ticker": "MEESHO",
+      "sector": "Retail & E-Commerce"
+    },
+    {
+      "name": "Minda Corporation Ltd.",
+      "ticker": "MINDACORP",
+      "sector": "Automobile & Auto Components"
+    },
+    {
+      "name": "Motherson Sumi Wiring India Ltd.",
+      "ticker": "MSUMI",
+      "sector": "Automobile & Auto Components"
+    },
+    {
+      "name": "Motilal Oswal Financial Services Ltd.",
+      "ticker": "MOTILALOFS",
+      "sector": "Financial Services"
+    },
+    {
+      "name": "MphasiS Ltd.",
+      "ticker": "MPHASIS",
+      "sector": "Information Technology"
+    },
+    {
+      "name": "Multi Commodity Exchange of India Ltd.",
+      "ticker": "MCX",
+      "sector": "Financial Services"
+    },
+    {
+      "name": "Muthoot Finance Ltd.",
+      "ticker": "MUTHOOTFIN",
+      "sector": "Financial Services"
+    },
+    {
+      "name": "NATCO Pharma Ltd.",
+      "ticker": "NATCOPHARM",
+      "sector": "Pharmaceuticals & Healthcare"
+    },
+    {
+      "name": "NBCC (India) Ltd.",
+      "ticker": "NBCC",
+      "sector": "Construction & Infrastructure"
+    },
+    {
+      "name": "NCC Ltd.",
+      "ticker": "NCC",
+      "sector": "Construction & Infrastructure"
+    },
+    {
+      "name": "NHPC Ltd.",
+      "ticker": "NHPC",
+      "sector": "Power & Utilities"
+    },
+    {
+      "name": "NLC India Ltd.",
+      "ticker": "NLCINDIA",
+      "sector": "Power & Utilities"
+    },
+    {
+      "name": "NMDC Ltd.",
+      "ticker": "NMDC",
+      "sector": "Metals & Mining"
+    },
+    {
+      "name": "NMDC Steel Ltd.",
+      "ticker": "NSLNISP",
+      "sector": "Metals & Mining"
+    },
+    {
+      "name": "NTPC Green Energy Ltd.",
+      "ticker": "NTPCGREEN",
+      "sector": "Power & Utilities"
+    },
+    {
+      "name": "NTPC Ltd.",
+      "ticker": "NTPC",
+      "sector": "Power & Utilities"
+    },
+    {
+      "name": "Narayana Hrudayalaya Ltd.",
+      "ticker": "NH",
+      "sector": "Pharmaceuticals & Healthcare"
+    },
+    {
+      "name": "National Aluminium Co. Ltd.",
+      "ticker": "NATIONALUM",
+      "sector": "Metals & Mining"
+    },
+    {
+      "name": "Nava Ltd.",
+      "ticker": "NAVA",
+      "sector": "Power & Utilities"
+    },
+    {
+      "name": "Navin Fluorine International Ltd.",
+      "ticker": "NAVINFLUOR",
+      "sector": "Chemicals"
+    },
+    {
+      "name": "Netweb Technologies India Ltd.",
+      "ticker": "NETWEB",
+      "sector": "Information Technology"
+    },
+    {
+      "name": "Neuland Laboratories Ltd.",
+      "ticker": "NEULANDLAB",
+      "sector": "Pharmaceuticals & Healthcare"
+    },
+    {
+      "name": "Nuvama Wealth Management Ltd.",
+      "ticker": "NUVAMA",
+      "sector": "Financial Services"
+    },
+    {
+      "name": "Nuvoco Vistas Corporation Ltd.",
+      "ticker": "NUVOCO",
+      "sector": "Construction Materials"
+    },
+    {
+      "name": "Oil & Natural Gas Corporation Ltd.",
+      "ticker": "ONGC",
+      "sector": "Oil, Gas & Energy"
+    },
+    {
+      "name": "Ola Electric Mobility Ltd.",
+      "ticker": "OLAELEC",
+      "sector": "Automobile & Auto Components"
+    },
+    {
+      "name": "Olectra Greentech Ltd.",
+      "ticker": "OLECTRA",
+      "sector": "Automobile & Auto Components"
+    },
+    {
+      "name": "One 97 Communications Ltd.",
+      "ticker": "PAYTM",
+      "sector": "Financial Services"
+    },
+    {
+      "name": "Onesource Specialty Pharma Ltd.",
+      "ticker": "ONESOURCE",
+      "sector": "Pharmaceuticals & Healthcare"
+    },
+    {
+      "name": "PB Fintech Ltd.",
+      "ticker": "POLICYBZR",
+      "sector": "Financial Services"
+    },
+    {
+      "name": "PG Electroplast Ltd.",
+      "ticker": "PGEL",
+      "sector": "Consumer Durables"
+    },
+    {
+      "name": "PI Industries Ltd.",
+      "ticker": "PIIND",
+      "sector": "Fertilizers & Agrochemicals"
+    },
+    {
+      "name": "PTC Industries Ltd.",
+      "ticker": "PTCIL",
+      "sector": "Capital Goods & Engineering"
+    },
+    {
+      "name": "PVR INOX Ltd.",
+      "ticker": "PVRINOX",
+      "sector": "Media & Entertainment"
+    },
+    {
+      "name": "Page Industries Ltd.",
+      "ticker": "PAGEIND",
+      "sector": "Textiles & Apparel"
+    },
+    {
+      "name": "Paradeep Phosphates Ltd.",
+      "ticker": "PARADEEP",
+      "sector": "Fertilizers & Agrochemicals"
+    },
+    {
+      "name": "Patanjali Foods Ltd.",
+      "ticker": "PATANJALI",
+      "sector": "FMCG"
+    },
+    {
+      "name": "Persistent Systems Ltd.",
+      "ticker": "PERSISTENT",
+      "sector": "Information Technology"
+    },
+    {
+      "name": "Petronet LNG Ltd.",
+      "ticker": "PETRONET",
+      "sector": "Oil, Gas & Energy"
+    },
+    {
+      "name": "Phoenix Mills Ltd.",
+      "ticker": "PHOENIXLTD",
+      "sector": "Real Estate"
+    },
+    {
+      "name": "Physicswallah Ltd.",
+      "ticker": "PWL",
+      "sector": "Services"
+    },
+    {
+      "name": "Pidilite Industries Ltd.",
+      "ticker": "PIDILITIND",
+      "sector": "Chemicals"
+    },
+    {
+      "name": "Pine Labs Ltd.",
+      "ticker": "PINELABS",
+      "sector": "Financial Services"
+    },
+    {
+      "name": "Piramal Finance Ltd.",
+      "ticker": "PIRAMALFIN",
+      "sector": "Financial Services"
+    },
+    {
+      "name": "Piramal Pharma Ltd.",
+      "ticker": "PPLPHARMA",
+      "sector": "Pharmaceuticals & Healthcare"
+    },
+    {
+      "name": "Poly Medicure Ltd.",
+      "ticker": "POLYMED",
+      "sector": "Pharmaceuticals & Healthcare"
+    },
+    {
+      "name": "Polycab India Ltd.",
+      "ticker": "POLYCAB",
+      "sector": "Capital Goods & Engineering"
+    },
+    {
+      "name": "Power Finance Corporation Ltd.",
+      "ticker": "PFC",
+      "sector": "Financial Services"
+    },
+    {
+      "name": "Power Grid Corporation of India Ltd.",
+      "ticker": "POWERGRID",
+      "sector": "Power & Utilities"
+    },
+    {
+      "name": "Premier Energies Ltd.",
+      "ticker": "PREMIERENE",
+      "sector": "Power & Utilities"
+    },
+    {
+      "name": "Prestige Estates Projects Ltd.",
+      "ticker": "PRESTIGE",
+      "sector": "Real Estate"
+    },
+    {
+      "name": "Prime Focus Ltd.",
+      "ticker": "PFOCUS",
+      "sector": "Media & Entertainment"
+    },
+    {
+      "name": "Privi Speciality Chemicals Ltd.",
+      "ticker": "PRIVISCL",
+      "sector": "Chemicals"
+    },
+    {
+      "name": "R R Kabel Ltd.",
+      "ticker": "RRKABEL",
+      "sector": "Capital Goods & Engineering"
+    },
+    {
+      "name": "RBL Bank Ltd.",
+      "ticker": "RBLBANK",
+      "sector": "Banking"
+    },
+    {
+      "name": "REC Ltd.",
+      "ticker": "RECLTD",
+      "sector": "Financial Services"
+    },
+    {
+      "name": "RHI MAGNESITA INDIA LTD.",
+      "ticker": "RHIM",
+      "sector": "Construction Materials"
+    },
+    {
+      "name": "RITES Ltd.",
+      "ticker": "RITES",
+      "sector": "Services"
+    },
+    {
+      "name": "Radico Khaitan Ltd",
+      "ticker": "RADICO",
+      "sector": "FMCG"
+    },
+    {
+      "name": "Rail Vikas Nigam Ltd.",
+      "ticker": "RVNL",
+      "sector": "Construction & Infrastructure"
+    },
+    {
+      "name": "Railtel Corporation Of India Ltd.",
+      "ticker": "RAILTEL",
+      "sector": "Telecommunication"
+    },
+    {
+      "name": "Rainbow Childrens Medicare Ltd.",
+      "ticker": "RAINBOW",
+      "sector": "Pharmaceuticals & Healthcare"
+    },
+    {
+      "name": "Ramkrishna Forgings Ltd.",
+      "ticker": "RKFORGE",
+      "sector": "Automobile & Auto Components"
+    },
+    {
+      "name": "Reliance Industries Ltd.",
+      "ticker": "RELIANCE",
+      "sector": "Oil, Gas & Energy"
+    },
+    {
+      "name": "Reliance Power Ltd.",
+      "ticker": "RPOWER",
+      "sector": "Power & Utilities"
+    },
+    {
+      "name": "Rubicon Research Ltd.",
+      "ticker": "RUBICON",
+      "sector": "Pharmaceuticals & Healthcare"
+    },
+    {
+      "name": "SBI Life Insurance Company Ltd.",
+      "ticker": "SBILIFE",
+      "sector": "Financial Services"
+    },
+    {
+      "name": "SJVN Ltd.",
+      "ticker": "SJVN",
+      "sector": "Power & Utilities"
+    },
+    {
+      "name": "SPR Auto Technologies Ltd.",
+      "ticker": "SHRIPISTON",
+      "sector": "Automobile & Auto Components"
+    },
+    {
+      "name": "SRF Ltd.",
+      "ticker": "SRF",
+      "sector": "Chemicals"
+    },
+    {
+      "name": "Sagility Ltd.",
+      "ticker": "SAGILITY",
+      "sector": "Information Technology"
+    },
+    {
+      "name": "Sai Life Sciences Ltd.",
+      "ticker": "SAILIFE",
+      "sector": "Pharmaceuticals & Healthcare"
+    },
+    {
+      "name": "Sammaan Capital Ltd.",
+      "ticker": "SAMMAANCAP",
+      "sector": "Financial Services"
+    },
+    {
+      "name": "Samvardhana Motherson International Ltd.",
+      "ticker": "MOTHERSON",
+      "sector": "Automobile & Auto Components"
+    },
+    {
+      "name": "Sansera Engineering Ltd.",
+      "ticker": "SANSERA",
+      "sector": "Automobile & Auto Components"
+    },
+    {
+      "name": "Sarda Energy and Minerals Ltd.",
+      "ticker": "SARDAEN",
+      "sector": "Metals & Mining"
+    },
+    {
+      "name": "Schaeffler India Ltd.",
+      "ticker": "SCHAEFFLER",
+      "sector": "Capital Goods & Engineering"
+    },
+    {
+      "name": "Shipping Corporation of India Ltd.",
+      "ticker": "SCI",
+      "sector": "Logistics & Transportation"
+    },
+    {
+      "name": "Shree Cement Ltd.",
+      "ticker": "SHREECEM",
+      "sector": "Construction Materials"
+    },
+    {
+      "name": "Shriram Finance Ltd.",
+      "ticker": "SHRIRAMFIN",
+      "sector": "Financial Services"
+    },
+    {
+      "name": "Shyam Metalics and Energy Ltd.",
+      "ticker": "SHYAMMETL",
+      "sector": "Metals & Mining"
+    },
+    {
+      "name": "Siemens Energy India Ltd.",
+      "ticker": "ENRIN",
+      "sector": "Capital Goods & Engineering"
+    },
+    {
+      "name": "Siemens Ltd.",
+      "ticker": "SIEMENS",
+      "sector": "Capital Goods & Engineering"
+    },
+    {
+      "name": "Signatureglobal (India) Ltd.",
+      "ticker": "SIGNATURE",
+      "sector": "Real Estate"
+    },
+    {
+      "name": "Sobha Ltd.",
+      "ticker": "SOBHA",
+      "sector": "Real Estate"
+    },
+    {
+      "name": "Solar Industries India Ltd.",
+      "ticker": "SOLARINDS",
+      "sector": "Defence & Aerospace"
+    },
+    {
+      "name": "Sona BLW Precision Forgings Ltd.",
+      "ticker": "SONACOMS",
+      "sector": "Automobile & Auto Components"
+    },
+    {
+      "name": "Star Health and Allied Insurance Company Ltd.",
+      "ticker": "STARHEALTH",
+      "sector": "Financial Services"
+    },
+    {
+      "name": "Steel Authority of India Ltd.",
+      "ticker": "SAIL",
+      "sector": "Metals & Mining"
+    },
+    {
+      "name": "Sterlite Technologies Ltd.",
+      "ticker": "STLTECH",
+      "sector": "Telecommunication"
+    },
+    {
+      "name": "Sumitomo Chemical India Ltd.",
+      "ticker": "SUMICHEM",
+      "sector": "Chemicals"
+    },
+    {
+      "name": "Sun Pharmaceutical Industries Ltd.",
+      "ticker": "SUNPHARMA",
+      "sector": "Pharmaceuticals & Healthcare"
+    },
+    {
+      "name": "Sun TV Network Ltd.",
+      "ticker": "SUNTV",
+      "sector": "Media & Entertainment"
+    },
+    {
+      "name": "Supreme Industries Ltd.",
+      "ticker": "SUPREMEIND",
+      "sector": "Capital Goods & Engineering"
+    },
+    {
+      "name": "Suzlon Energy Ltd.",
+      "ticker": "SUZLON",
+      "sector": "Power & Utilities"
+    },
+    {
+      "name": "Swan Corp Ltd.",
+      "ticker": "SWANCORP",
+      "sector": "Diversified"
+    },
+    {
+      "name": "Swiggy Ltd.",
+      "ticker": "SWIGGY",
+      "sector": "Retail & E-Commerce"
+    },
+    {
+      "name": "Syrma SGS Technology Ltd.",
+      "ticker": "SYRMA",
+      "sector": "Capital Goods & Engineering"
+    },
+    {
+      "name": "TBO Tek Ltd.",
+      "ticker": "TBOTEK",
+      "sector": "Retail & E-Commerce"
+    },
+    {
+      "name": "TD Power Systems Ltd.",
+      "ticker": "TDPOWERSYS",
+      "sector": "Capital Goods & Engineering"
+    },
+    {
+      "name": "TVS Motor Company Ltd.",
+      "ticker": "TVSMOTOR",
+      "sector": "Automobile & Auto Components"
+    },
+    {
+      "name": "Tata Capital Ltd.",
+      "ticker": "TATACAP",
+      "sector": "Financial Services"
+    },
+    {
+      "name": "Tata Chemicals Ltd.",
+      "ticker": "TATACHEM",
+      "sector": "Chemicals"
+    },
+    {
+      "name": "Tata Communications Ltd.",
+      "ticker": "TATACOMM",
+      "sector": "Telecommunication"
+    },
+    {
+      "name": "Tata Consultancy Services Ltd.",
+      "ticker": "TCS",
+      "sector": "Information Technology"
+    },
+    {
+      "name": "Tata Consumer Products Ltd.",
+      "ticker": "TATACONSUM",
+      "sector": "FMCG"
+    },
+    {
+      "name": "Tata Elxsi Ltd.",
+      "ticker": "TATAELXSI",
+      "sector": "Information Technology"
+    },
+    {
+      "name": "Tata Motors Ltd.",
+      "ticker": "TMCV",
+      "sector": "Automobile & Auto Components"
+    },
+    {
+      "name": "Tata Motors Passenger Vehicles Ltd.",
+      "ticker": "TMPV",
+      "sector": "Automobile & Auto Components"
+    },
+    {
+      "name": "Tata Technologies Ltd.",
+      "ticker": "TATATECH",
+      "sector": "Information Technology"
+    },
+    {
+      "name": "Tata Teleservices (Maharashtra) Ltd.",
+      "ticker": "TTML",
+      "sector": "Telecommunication"
+    },
+    {
+      "name": "Tech Mahindra Ltd.",
+      "ticker": "TECHM",
+      "sector": "Information Technology"
+    },
+    {
+      "name": "Techno Electric & Engineering Company Ltd.",
+      "ticker": "TECHNOE",
+      "sector": "Construction & Infrastructure"
+    },
+    {
+      "name": "Tega Industries Ltd.",
+      "ticker": "TEGA",
+      "sector": "Capital Goods & Engineering"
+    },
+    {
+      "name": "Tejas Networks Ltd.",
+      "ticker": "TEJASNET",
+      "sector": "Telecommunication"
+    },
+    {
+      "name": "Tenneco Clean Air India Ltd.",
+      "ticker": "TENNIND",
+      "sector": "Automobile & Auto Components"
+    },
+    {
+      "name": "Thangamayil Jewellery Ltd.",
+      "ticker": "THANGAMAYL",
+      "sector": "Consumer Durables"
+    },
+    {
+      "name": "The New India Assurance Company Ltd.",
+      "ticker": "NIACL",
+      "sector": "Financial Services"
+    },
+    {
+      "name": "The Ramco Cements Ltd.",
+      "ticker": "RAMCOCEM",
+      "sector": "Construction Materials"
+    },
+    {
+      "name": "Thermax Ltd.",
+      "ticker": "THERMAX",
+      "sector": "Capital Goods & Engineering"
+    },
+    {
+      "name": "Timken India Ltd.",
+      "ticker": "TIMKEN",
+      "sector": "Capital Goods & Engineering"
+    },
+    {
+      "name": "Titagarh Rail Systems Ltd.",
+      "ticker": "TITAGARH",
+      "sector": "Capital Goods & Engineering"
+    },
+    {
+      "name": "Torrent Pharmaceuticals Ltd.",
+      "ticker": "TORNTPHARM",
+      "sector": "Pharmaceuticals & Healthcare"
+    },
+    {
+      "name": "Torrent Power Ltd.",
+      "ticker": "TORNTPOWER",
+      "sector": "Power & Utilities"
+    },
+    {
+      "name": "Transformers And Rectifiers (India) Ltd.",
+      "ticker": "TARIL",
+      "sector": "Capital Goods & Engineering"
+    },
+    {
+      "name": "Trent Ltd.",
+      "ticker": "TRENT",
+      "sector": "Retail & E-Commerce"
+    },
+    {
+      "name": "Trident Ltd.",
+      "ticker": "TRIDENT",
+      "sector": "Textiles & Apparel"
+    },
+    {
+      "name": "Triveni Turbine Ltd.",
+      "ticker": "TRITURBINE",
+      "sector": "Capital Goods & Engineering"
+    },
+    {
+      "name": "Tube Investments of India Ltd.",
+      "ticker": "TIINDIA",
+      "sector": "Automobile & Auto Components"
+    },
+    {
+      "name": "UCO Bank",
+      "ticker": "UCOBANK",
+      "sector": "Banking"
+    },
+    {
+      "name": "UNO Minda Ltd.",
+      "ticker": "UNOMINDA",
+      "sector": "Automobile & Auto Components"
+    },
+    {
+      "name": "UPL Ltd.",
+      "ticker": "UPL",
+      "sector": "Fertilizers & Agrochemicals"
+    },
+    {
+      "name": "UTI Asset Management Company Ltd.",
+      "ticker": "UTIAMC",
+      "sector": "Financial Services"
+    },
+    {
+      "name": "UltraTech Cement Ltd.",
+      "ticker": "ULTRACEMCO",
+      "sector": "Construction Materials"
+    },
+    {
+      "name": "Union Bank of India",
+      "ticker": "UNIONBANK",
+      "sector": "Banking"
+    },
+    {
+      "name": "United Breweries Ltd.",
+      "ticker": "UBL",
+      "sector": "FMCG"
+    },
+    {
+      "name": "Urban Company Ltd.",
+      "ticker": "URBANCO",
+      "sector": "Services"
+    },
+    {
+      "name": "Usha Martin Ltd.",
+      "ticker": "USHAMART",
+      "sector": "Metals & Mining"
+    },
+    {
+      "name": "Vardhman Textiles Ltd.",
+      "ticker": "VTL",
+      "sector": "Textiles & Apparel"
+    },
+    {
+      "name": "Varun Beverages Ltd.",
+      "ticker": "VBL",
+      "sector": "FMCG"
+    },
+    {
+      "name": "Vedanta Aluminium Metal Ltd.",
+      "ticker": "VAML",
+      "sector": "Metals & Mining"
+    },
+    {
+      "name": "Vedanta Iron and Steel Ltd.",
+      "ticker": "VISL",
+      "sector": "Metals & Mining"
+    },
+    {
+      "name": "Vedanta Ltd.",
+      "ticker": "VEDL",
+      "sector": "Metals & Mining"
+    },
+    {
+      "name": "Vedanta Oil and Gas Ltd.",
+      "ticker": "VOGL",
+      "sector": "Oil, Gas & Energy"
+    },
+    {
+      "name": "Vedanta Power Ltd.",
+      "ticker": "VEDPOWER",
+      "sector": "Power & Utilities"
+    },
+    {
+      "name": "Vijaya Diagnostic Centre Ltd.",
+      "ticker": "VIJAYA",
+      "sector": "Pharmaceuticals & Healthcare"
+    },
+    {
+      "name": "Vishal Mega Mart Ltd.",
+      "ticker": "VMM",
+      "sector": "Retail & E-Commerce"
+    },
+    {
+      "name": "Vodafone Idea Ltd.",
+      "ticker": "IDEA",
+      "sector": "Telecommunication"
+    },
+    {
+      "name": "Voltas Ltd.",
+      "ticker": "VOLTAS",
+      "sector": "Consumer Durables"
+    },
+    {
+      "name": "Waaree Energies Ltd.",
+      "ticker": "WAAREEENER",
+      "sector": "Power & Utilities"
+    },
+    {
+      "name": "Welspun Corp Ltd.",
+      "ticker": "WELCORP",
+      "sector": "Metals & Mining"
+    },
+    {
+      "name": "Welspun Living Ltd.",
+      "ticker": "WELSPUNLIV",
+      "sector": "Textiles & Apparel"
+    },
+    {
+      "name": "Wockhardt Ltd.",
+      "ticker": "WOCKPHARMA",
+      "sector": "Pharmaceuticals & Healthcare"
+    },
+    {
+      "name": "Yes Bank Ltd.",
+      "ticker": "YESBANK",
+      "sector": "Banking"
+    },
+    {
+      "name": "ZF Commercial Vehicle Control Systems India Ltd.",
+      "ticker": "ZFCVINDIA",
+      "sector": "Automobile & Auto Components"
+    },
+    {
+      "name": "Zee Entertainment Enterprises Ltd.",
+      "ticker": "ZEEL",
+      "sector": "Media & Entertainment"
+    },
+    {
+      "name": "Zen Technologies Ltd.",
+      "ticker": "ZENTEC",
+      "sector": "Defence & Aerospace"
+    },
+    {
+      "name": "Zydus Wellness Ltd.",
+      "ticker": "ZYDUSWELL",
+      "sector": "FMCG"
+    },
+    {
+      "name": "eClerx Services Ltd.",
+      "ticker": "ECLERX",
+      "sector": "Information Technology"
+    },
+    {
+      "name": "Gillete Industries.",
+      "ticker": "GILLETE",
+      "sector": "Capital Goods & Engineering"
+    }
+  ],
+  "indices": [
+    {
+      "tv_symbol": "NIFTY",
+      "gf_symbol": "INDEXNSE:NIFTY_50",
+      "name": "NIFTY 50"
+    },
+    {
+      "tv_symbol": "BANKNIFTY",
+      "gf_symbol": "INDEXNSE:NIFTY_BANK",
+      "name": "Nifty Bank"
+    },
+    {
+      "tv_symbol": "CNX500",
+      "gf_symbol": "INDEXNSE:NIFTY_500",
+      "name": "NIFTY 500"
+    },
+    {
+      "tv_symbol": "INDIAVIX",
+      "gf_symbol": "INDEXNSE:INDIA_VIX",
+      "name": "Nifty VIX"
+    },
+    {
+      "tv_symbol": "CNXIT",
+      "gf_symbol": "INDEXNSE:NIFTY_IT",
+      "name": "Nifty IT"
+    },
+    {
+      "tv_symbol": "CNXAUTO",
+      "gf_symbol": "INDEXNSE:NIFTY_AUTO",
+      "name": "Nifty Auto"
+    },
+    {
+      "tv_symbol": "CNXFINANCE",
+      "gf_symbol": "INDEXNSE:NIFTY_FIN_SERVICE",
+      "name": "Nifty Financial Services"
+    },
+    {
+      "tv_symbol": "CNXPHARMA",
+      "gf_symbol": "INDEXNSE:NIFTY_PHARMA",
+      "name": "Nifty Pharma"
+    },
+    {
+      "tv_symbol": "CNXMETAL",
+      "gf_symbol": "INDEXNSE:NIFTY_METAL",
+      "name": "Nifty Metal"
+    },
+    {
+      "tv_symbol": "CNXFMCG",
+      "gf_symbol": "INDEXNSE:NIFTY_FMCG",
+      "name": "Nifty FMCG"
+    },
+    {
+      "tv_symbol": "CNXREALTY",
+      "gf_symbol": "INDEXNSE:NIFTY_REALTY",
+      "name": "Nifty Realty"
+    },
+    {
+      "tv_symbol": "CNXPSUBANK",
+      "gf_symbol": "INDEXNSE:NIFTY_PSU_BANK",
+      "name": "Nifty PSU Bank"
+    },
+    {
+      "tv_symbol": "CNXENERGY",
+      "gf_symbol": "INDEXNSE:NIFTY_ENERGY",
+      "name": "Nifty Energy"
+    },
+    {
+      "tv_symbol": "CNXINFRA",
+      "gf_symbol": "INDEXNSE:NIFTY_INFRA",
+      "name": "Nifty Infrastructure"
+    },
+    {
+      "tv_symbol": "NIFTYPVTBANK",
+      "gf_symbol": "INDEXNSE:NIFTY_PVT_BANK",
+      "name": "Nifty Private Bank"
+    },
+    {
+      "tv_symbol": "CNXPSE",
+      "gf_symbol": "INDEXNSE:NIFTY_PSE",
+      "name": "Nifty PSE"
+    },
+    {
+      "tv_symbol": "CNXCONSUMPTION",
+      "gf_symbol": "INDEXNSE:NIFTY_CONSUMPTION",
+      "name": "Nifty India Consumption"
+    },
+    {
+      "tv_symbol": "CNXMEDIA",
+      "gf_symbol": "INDEXNSE:NIFTY_MEDIA",
+      "name": "Nifty Media"
+    },
+    {
+      "tv_symbol": "NIFTYMIDCAP50",
+      "gf_symbol": "INDEXNSE:NIFTY_MIDCAP_50",
+      "name": "Nifty Midcap 50"
+    },
+    {
+      "tv_symbol": "CNXCOMMODITIES",
+      "gf_symbol": "INDEXNSE:NIFTY_COMMODITIES",
+      "name": "Nifty Commodities"
+    },
+    {
+      "tv_symbol": "CNXSERVICE",
+      "gf_symbol": "INDEXNSE:NIFTY_SERV_SECTOR",
+      "name": "Nifty Services Sector"
+    },
+    {
+      "tv_symbol": "CPSE",
+      "gf_symbol": "INDEXNSE:NIFTY_CPSE",
+      "name": "Nifty CPSE"
+    },
+    {
+      "tv_symbol": "CNXMNC",
+      "gf_symbol": "INDEXNSE:NIFTY_MNC",
+      "name": "Nifty MNC"
+    },
+    {
+      "tv_symbol": "CNX100",
+      "gf_symbol": "INDEXNSE:NIFTY_100",
+      "name": "Nifty 100"
+    },
+    {
+      "tv_symbol": "CNX200",
+      "gf_symbol": "INDEXNSE:NIFTY_200",
+      "name": "Nifty 200"
+    },
+    {
+      "tv_symbol": "BSE:SENSEX",
+      "gf_symbol": "INDEXBOM:SENSEX",
+      "name": "BSE Sensex"
+    },
+    {
+      "tv_symbol": "CNXSMALLCAP",
+      "gf_symbol": "INDEXNSE:NIFTY_SMLCAP_100",
+      "name": "Nifty Smallcap 100"
+    },
+    {
+      "tv_symbol": "NIFTYMIDSML400",
+      "gf_symbol": "INDEXNSE:NIFTY_MIDSML_400",
+      "name": "Nifty MidSmallcap 400"
+    },
+    {
+      "tv_symbol": "NIFTYSMLCAP250",
+      "gf_symbol": "INDEXNSE:NIFTY_SMLCAP_250",
+      "name": "Nifty Smallcap 250"
+    },
+    {
+      "tv_symbol": "NIFTY_MID_SELECT",
+      "gf_symbol": "INDEXNSE:NIFTY_MID_SELECT",
+      "name": "Nifty Midcap Select"
+    },
+    {
+      "tv_symbol": "CNXMIDCAP",
+      "gf_symbol": "INDEXNSE:NIFTY_MIDCAP_100",
+      "name": "Nifty Midcap 100"
+    },
+    {
+      "tv_symbol": "NIFTYMIDCAP150",
+      "gf_symbol": "INDEXNSE:NIFTY_MIDCAP_150",
+      "name": "Nifty Midcap 150"
+    },
+    {
+      "tv_symbol": "NIFTY_IND_DEFENCE",
+      "gf_symbol": "INDEXNSE:NIFTY_IND_DEFENCE",
+      "name": "Nifty India Defence"
+    },
+    {
+      "tv_symbol": "NIFTY_HEALTHCARE",
+      "gf_symbol": "INDEXNSE:NIFTY_HEALTHCARE",
+      "name": "Nifty Healthcare"
+    },
+    {
+      "tv_symbol": "NIFTY_OIL_AND_GAS",
+      "gf_symbol": "INDEXNSE:NIFTY_OIL_AND_GAS",
+      "name": "Nifty Oil & Gas"
+    },
+    {
+      "tv_symbol": "NIFTY_CONSR_DURBL",
+      "gf_symbol": "INDEXNSE:NIFTY_CONSR_DURBL",
+      "name": "Nifty Consumer Durables"
+    },
+    {
+      "tv_symbol": "NIFTYJR",
+      "gf_symbol": "INDEXNSE:NIFTY_NEXT_50",
+      "name": "Nifty Next 50"
+    },
+    {
+      "tv_symbol": "NIFTY_MICROCAP250",
+      "gf_symbol": "INDEXNSE:NIFTY_MICROCAP250",
+      "name": "Nifty Microcap 250"
+    },
+    {
+      "tv_symbol": "NIFTY_CAPITAL_MKT",
+      "gf_symbol": "INDEXNSE:NIFTY_CAPITAL_MKT",
+      "name": "Nifty Capital Markets"
+    },
+    {
+      "tv_symbol": "NIFTY_CHEMICALS",
+      "gf_symbol": "INDEXNSE:NIFTY_CHEMICALS",
+      "name": "Nifty Chemicals"
+    },
+    {
+      "tv_symbol": "NIFTY_IND_DIGITAL",
+      "gf_symbol": "INDEXNSE:NIFTY_IND_DIGITAL",
+      "name": "Nifty India Digital"
+    },
+    {
+      "tv_symbol": "NIFTY_IND_TOURISM",
+      "gf_symbol": "INDEXNSE:NIFTY_IND_TOURISM",
+      "name": "Nifty India Tourism"
+    },
+    {
+      "tv_symbol": "NIFTY_INDIA_MFG",
+      "gf_symbol": "INDEXNSE:NIFTY_INDIA_MFG",
+      "name": "Nifty India Manufacturing"
+    },
+    {
+      "tv_symbol": "NIFTY_INTERNET",
+      "gf_symbol": "INDEXNSE:NIFTY_INTERNET",
+      "name": "Nifty India Internet"
+    },
+    {
+      "tv_symbol": "NIFTY_TOTAL_MKT",
+      "gf_symbol": "INDEXNSE:NIFTY_TOTAL_MKT",
+      "name": "Nifty Total Market"
+    },
+    {
+      "tv_symbol": "NIFTY_CEMENT",
+      "gf_symbol": "INDEXNSE:NIFTY_CEMENT",
+      "name": "Nifty Cement"
+    },
+    {
+      "tv_symbol": "NIFTY_IPO",
+      "gf_symbol": "INDEXNSE:NIFTY_IPO",
+      "name": "Nifty IPO"
+    },
+    {
+      "tv_symbol": "NIFTYALPHA50",
+      "gf_symbol": "INDEXNSE:NIFTY_ALPHA_50",
+      "name": "Nifty Alpha 50"
+    },
+    {
+      "tv_symbol": "MCX:MCXGOLDEX",
+      "gf_symbol": "MCX:MCXGOLDEX",
+      "name": "MCX Gold Index"
+    },
+    {
+      "tv_symbol": "NIFTY_TRANS_LOGIS",
+      "gf_symbol": "INDEXNSE:NIFTY_TRANS_LOGIS",
+      "name": "Nifty Transport & Logistics"
+    }
+  ],
+  "us_stocks": [
+    {
+      "name": "Apple Inc.",
+      "ticker": "AAPL",
+      "sector": "Information Technology"
+    },
+    {
+      "name": "Microsoft Corp.",
+      "ticker": "MSFT",
+      "sector": "Information Technology"
+    },
+    {
+      "name": "NVIDIA Corp.",
+      "ticker": "NVDA",
+      "sector": "Information Technology"
+    },
+    {
+      "name": "Amazon.com Inc.",
+      "ticker": "AMZN",
+      "sector": "Consumer Discretionary"
+    },
+    {
+      "name": "Alphabet Inc. (Class A)",
+      "ticker": "GOOGL",
+      "sector": "Communication Services"
+    },
+    {
+      "name": "Alphabet Inc. (Class C)",
+      "ticker": "GOOG",
+      "sector": "Communication Services"
+    },
+    {
+      "name": "Meta Platforms Inc.",
+      "ticker": "META",
+      "sector": "Communication Services"
+    },
+    {
+      "name": "Tesla Inc.",
+      "ticker": "TSLA",
+      "sector": "Consumer Discretionary"
+    },
+    {
+      "name": "Berkshire Hathaway Inc.",
+      "ticker": "BRK-B",
+      "sector": "Financials"
+    },
+    {
+      "name": "Broadcom Inc.",
+      "ticker": "AVGO",
+      "sector": "Information Technology"
+    },
+    {
+      "name": "Eli Lilly and Co.",
+      "ticker": "LLY",
+      "sector": "Health Care"
+    },
+    {
+      "name": "JPMorgan Chase & Co.",
+      "ticker": "JPM",
+      "sector": "Financials"
+    },
+    {
+      "name": "Walmart Inc.",
+      "ticker": "WMT",
+      "sector": "Consumer Staples"
+    },
+    {
+      "name": "Visa Inc.",
+      "ticker": "V",
+      "sector": "Financials"
+    },
+    {
+      "name": "Mastercard Inc.",
+      "ticker": "MA",
+      "sector": "Financials"
+    },
+    {
+      "name": "UnitedHealth Group Inc.",
+      "ticker": "UNH",
+      "sector": "Health Care"
+    },
+    {
+      "name": "Exxon Mobil Corp.",
+      "ticker": "XOM",
+      "sector": "Energy"
+    },
+    {
+      "name": "Oracle Corp.",
+      "ticker": "ORCL",
+      "sector": "Information Technology"
+    },
+    {
+      "name": "Costco Wholesale Corp.",
+      "ticker": "COST",
+      "sector": "Consumer Staples"
+    },
+    {
+      "name": "Home Depot Inc.",
+      "ticker": "HD",
+      "sector": "Consumer Discretionary"
+    },
+    {
+      "name": "Procter & Gamble Co.",
+      "ticker": "PG",
+      "sector": "Consumer Staples"
+    },
+    {
+      "name": "Netflix Inc.",
+      "ticker": "NFLX",
+      "sector": "Communication Services"
+    },
+    {
+      "name": "Johnson & Johnson",
+      "ticker": "JNJ",
+      "sector": "Health Care"
+    },
+    {
+      "name": "Bank of America Corp.",
+      "ticker": "BAC",
+      "sector": "Financials"
+    },
+    {
+      "name": "Salesforce Inc.",
+      "ticker": "CRM",
+      "sector": "Information Technology"
+    },
+    {
+      "name": "AbbVie Inc.",
+      "ticker": "ABBV",
+      "sector": "Health Care"
+    },
+    {
+      "name": "Chevron Corp.",
+      "ticker": "CVX",
+      "sector": "Energy"
+    },
+    {
+      "name": "Coca-Cola Co.",
+      "ticker": "KO",
+      "sector": "Consumer Staples"
+    },
+    {
+      "name": "Merck & Co. Inc.",
+      "ticker": "MRK",
+      "sector": "Health Care"
+    },
+    {
+      "name": "T-Mobile US Inc.",
+      "ticker": "TMUS",
+      "sector": "Communication Services"
+    },
+    {
+      "name": "Advanced Micro Devices Inc.",
+      "ticker": "AMD",
+      "sector": "Information Technology"
+    },
+    {
+      "name": "PepsiCo Inc.",
+      "ticker": "PEP",
+      "sector": "Consumer Staples"
+    },
+    {
+      "name": "Accenture plc",
+      "ticker": "ACN",
+      "sector": "Information Technology"
+    },
+    {
+      "name": "Linde plc",
+      "ticker": "LIN",
+      "sector": "Materials"
+    },
+    {
+      "name": "Adobe Inc.",
+      "ticker": "ADBE",
+      "sector": "Information Technology"
+    },
+    {
+      "name": "Cisco Systems Inc.",
+      "ticker": "CSCO",
+      "sector": "Information Technology"
+    },
+    {
+      "name": "Wells Fargo & Co.",
+      "ticker": "WFC",
+      "sector": "Financials"
+    },
+    {
+      "name": "Thermo Fisher Scientific Inc.",
+      "ticker": "TMO",
+      "sector": "Health Care"
+    },
+    {
+      "name": "Abbott Laboratories",
+      "ticker": "ABT",
+      "sector": "Health Care"
+    },
+    {
+      "name": "McDonald's Corp.",
+      "ticker": "MCD",
+      "sector": "Consumer Discretionary"
+    },
+    {
+      "name": "Walt Disney Co.",
+      "ticker": "DIS",
+      "sector": "Communication Services"
+    },
+    {
+      "name": "Philip Morris International",
+      "ticker": "PM",
+      "sector": "Consumer Staples"
+    },
+    {
+      "name": "Texas Instruments Inc.",
+      "ticker": "TXN",
+      "sector": "Information Technology"
+    },
+    {
+      "name": "GE Aerospace",
+      "ticker": "GE",
+      "sector": "Industrials"
+    },
+    {
+      "name": "Qualcomm Inc.",
+      "ticker": "QCOM",
+      "sector": "Information Technology"
+    },
+    {
+      "name": "Intuit Inc.",
+      "ticker": "INTU",
+      "sector": "Information Technology"
+    },
+    {
+      "name": "Intuitive Surgical Inc.",
+      "ticker": "ISRG",
+      "sector": "Health Care"
+    },
+    {
+      "name": "International Business Machines",
+      "ticker": "IBM",
+      "sector": "Information Technology"
+    },
+    {
+      "name": "Verizon Communications Inc.",
+      "ticker": "VZ",
+      "sector": "Communication Services"
+    },
+    {
+      "name": "ServiceNow Inc.",
+      "ticker": "NOW",
+      "sector": "Information Technology"
+    },
+    {
+      "name": "Amgen Inc.",
+      "ticker": "AMGN",
+      "sector": "Health Care"
+    },
+    {
+      "name": "Caterpillar Inc.",
+      "ticker": "CAT",
+      "sector": "Industrials"
+    },
+    {
+      "name": "Danaher Corp.",
+      "ticker": "DHR",
+      "sector": "Health Care"
+    },
+    {
+      "name": "Goldman Sachs Group Inc.",
+      "ticker": "GS",
+      "sector": "Financials"
+    },
+    {
+      "name": "Booking Holdings Inc.",
+      "ticker": "BKNG",
+      "sector": "Consumer Discretionary"
+    },
+    {
+      "name": "S&P Global Inc.",
+      "ticker": "SPGI",
+      "sector": "Financials"
+    },
+    {
+      "name": "RTX Corp.",
+      "ticker": "RTX",
+      "sector": "Industrials"
+    },
+    {
+      "name": "AT&T Inc.",
+      "ticker": "T",
+      "sector": "Communication Services"
+    },
+    {
+      "name": "Morgan Stanley",
+      "ticker": "MS",
+      "sector": "Financials"
+    },
+    {
+      "name": "Pfizer Inc.",
+      "ticker": "PFE",
+      "sector": "Health Care"
+    },
+    {
+      "name": "BlackRock Inc.",
+      "ticker": "BLK",
+      "sector": "Financials"
+    },
+    {
+      "name": "American Express Co.",
+      "ticker": "AXP",
+      "sector": "Financials"
+    },
+    {
+      "name": "Honeywell International Inc.",
+      "ticker": "HON",
+      "sector": "Industrials"
+    },
+    {
+      "name": "NextEra Energy Inc.",
+      "ticker": "NEE",
+      "sector": "Utilities"
+    },
+    {
+      "name": "Lowe's Companies Inc.",
+      "ticker": "LOW",
+      "sector": "Consumer Discretionary"
+    },
+    {
+      "name": "Union Pacific Corp.",
+      "ticker": "UNP",
+      "sector": "Industrials"
+    },
+    {
+      "name": "Applied Materials Inc.",
+      "ticker": "AMAT",
+      "sector": "Information Technology"
+    },
+    {
+      "name": "Stryker Corp.",
+      "ticker": "SYK",
+      "sector": "Health Care"
+    },
+    {
+      "name": "Eaton Corp. plc",
+      "ticker": "ETN",
+      "sector": "Industrials"
+    },
+    {
+      "name": "Progressive Corp.",
+      "ticker": "PGR",
+      "sector": "Financials"
+    },
+    {
+      "name": "TJX Companies Inc.",
+      "ticker": "TJX",
+      "sector": "Consumer Discretionary"
+    },
+    {
+      "name": "ConocoPhillips",
+      "ticker": "COP",
+      "sector": "Energy"
+    },
+    {
+      "name": "Boston Scientific Corp.",
+      "ticker": "BSX",
+      "sector": "Health Care"
+    },
+    {
+      "name": "Citigroup Inc.",
+      "ticker": "C",
+      "sector": "Financials"
+    },
+    {
+      "name": "Vertex Pharmaceuticals Inc.",
+      "ticker": "VRTX",
+      "sector": "Health Care"
+    },
+    {
+      "name": "Blackstone Inc.",
+      "ticker": "BX",
+      "sector": "Financials"
+    },
+    {
+      "name": "Charles Schwab Corp.",
+      "ticker": "SCHW",
+      "sector": "Financials"
+    },
+    {
+      "name": "Palo Alto Networks Inc.",
+      "ticker": "PANW",
+      "sector": "Information Technology"
+    },
+    {
+      "name": "Boeing Co.",
+      "ticker": "BA",
+      "sector": "Industrials"
+    },
+    {
+      "name": "Automatic Data Processing",
+      "ticker": "ADP",
+      "sector": "Industrials"
+    },
+    {
+      "name": "Lockheed Martin Corp.",
+      "ticker": "LMT",
+      "sector": "Industrials"
+    },
+    {
+      "name": "Gilead Sciences Inc.",
+      "ticker": "GILD",
+      "sector": "Health Care"
+    },
+    {
+      "name": "Fiserv Inc.",
+      "ticker": "FI",
+      "sector": "Financials"
+    },
+    {
+      "name": "Deere & Co.",
+      "ticker": "DE",
+      "sector": "Industrials"
+    },
+    {
+      "name": "Bristol-Myers Squibb Co.",
+      "ticker": "BMY",
+      "sector": "Health Care"
+    },
+    {
+      "name": "Medtronic plc",
+      "ticker": "MDT",
+      "sector": "Health Care"
+    },
+    {
+      "name": "Chubb Ltd.",
+      "ticker": "CB",
+      "sector": "Financials"
+    },
+    {
+      "name": "Micron Technology Inc.",
+      "ticker": "MU",
+      "sector": "Information Technology"
+    },
+    {
+      "name": "Marsh & McLennan Cos.",
+      "ticker": "MMC",
+      "sector": "Financials"
+    },
+    {
+      "name": "Lam Research Corp.",
+      "ticker": "LRCX",
+      "sector": "Information Technology"
+    },
+    {
+      "name": "Starbucks Corp.",
+      "ticker": "SBUX",
+      "sector": "Consumer Discretionary"
+    },
+    {
+      "name": "Prologis Inc.",
+      "ticker": "PLD",
+      "sector": "Real Estate"
+    },
+    {
+      "name": "Analog Devices Inc.",
+      "ticker": "ADI",
+      "sector": "Information Technology"
+    },
+    {
+      "name": "American Tower Corp.",
+      "ticker": "AMT",
+      "sector": "Real Estate"
+    },
+    {
+      "name": "Elevance Health Inc.",
+      "ticker": "ELV",
+      "sector": "Health Care"
+    },
+    {
+      "name": "Southern Co.",
+      "ticker": "SO",
+      "sector": "Utilities"
+    },
+    {
+      "name": "KLA Corp.",
+      "ticker": "KLAC",
+      "sector": "Information Technology"
+    },
+    {
+      "name": "Regeneron Pharmaceuticals",
+      "ticker": "REGN",
+      "sector": "Health Care"
+    },
+    {
+      "name": "Intercontinental Exchange",
+      "ticker": "ICE",
+      "sector": "Financials"
+    },
+    {
+      "name": "Duke Energy Corp.",
+      "ticker": "DUK",
+      "sector": "Utilities"
+    },
+    {
+      "name": "PLTR",
+      "ticker": "PLTR",
+      "sector": "US Equities"
+    },
+    {
+      "name": "APP",
+      "ticker": "APP",
+      "sector": "US Equities"
+    },
+    {
+      "name": "MSTR",
+      "ticker": "MSTR",
+      "sector": "US Equities"
+    },
+    {
+      "name": "COIN",
+      "ticker": "COIN",
+      "sector": "US Equities"
+    },
+    {
+      "name": "ARM",
+      "ticker": "ARM",
+      "sector": "US Equities"
+    },
+    {
+      "name": "SMCI",
+      "ticker": "SMCI",
+      "sector": "US Equities"
+    },
+    {
+      "name": "CRWD",
+      "ticker": "CRWD",
+      "sector": "US Equities"
+    },
+    {
+      "name": "SNPS",
+      "ticker": "SNPS",
+      "sector": "US Equities"
+    },
+    {
+      "name": "CDNS",
+      "ticker": "CDNS",
+      "sector": "US Equities"
+    },
+    {
+      "name": "MELI",
+      "ticker": "MELI",
+      "sector": "US Equities"
+    },
+    {
+      "name": "ABNB",
+      "ticker": "ABNB",
+      "sector": "US Equities"
+    },
+    {
+      "name": "PYPL",
+      "ticker": "PYPL",
+      "sector": "US Equities"
+    },
+    {
+      "name": "UBER",
+      "ticker": "UBER",
+      "sector": "US Equities"
+    },
+    {
+      "name": "DASH",
+      "ticker": "DASH",
+      "sector": "US Equities"
+    },
+    {
+      "name": "SNOW",
+      "ticker": "SNOW",
+      "sector": "US Equities"
+    },
+    {
+      "name": "WDAY",
+      "ticker": "WDAY",
+      "sector": "US Equities"
+    },
+    {
+      "name": "ADSK",
+      "ticker": "ADSK",
+      "sector": "US Equities"
+    },
+    {
+      "name": "TEAM",
+      "ticker": "TEAM",
+      "sector": "US Equities"
+    },
+    {
+      "name": "DDOG",
+      "ticker": "DDOG",
+      "sector": "US Equities"
+    },
+    {
+      "name": "ZS",
+      "ticker": "ZS",
+      "sector": "US Equities"
+    },
+    {
+      "name": "FTNT",
+      "ticker": "FTNT",
+      "sector": "US Equities"
+    },
+    {
+      "name": "NXPI",
+      "ticker": "NXPI",
+      "sector": "US Equities"
+    },
+    {
+      "name": "MRVL",
+      "ticker": "MRVL",
+      "sector": "US Equities"
+    },
+    {
+      "name": "MCHP",
+      "ticker": "MCHP",
+      "sector": "US Equities"
+    },
+    {
+      "name": "ON",
+      "ticker": "ON",
+      "sector": "US Equities"
+    },
+    {
+      "name": "INTC",
+      "ticker": "INTC",
+      "sector": "US Equities"
+    },
+    {
+      "name": "CSX",
+      "ticker": "CSX",
+      "sector": "US Equities"
+    },
+    {
+      "name": "NSC",
+      "ticker": "NSC",
+      "sector": "US Equities"
+    },
+    {
+      "name": "FDX",
+      "ticker": "FDX",
+      "sector": "US Equities"
+    },
+    {
+      "name": "UPS",
+      "ticker": "UPS",
+      "sector": "US Equities"
+    },
+    {
+      "name": "NOC",
+      "ticker": "NOC",
+      "sector": "US Equities"
+    },
+    {
+      "name": "GD",
+      "ticker": "GD",
+      "sector": "US Equities"
+    },
+    {
+      "name": "ITW",
+      "ticker": "ITW",
+      "sector": "US Equities"
+    },
+    {
+      "name": "EMR",
+      "ticker": "EMR",
+      "sector": "US Equities"
+    },
+    {
+      "name": "PH",
+      "ticker": "PH",
+      "sector": "US Equities"
+    },
+    {
+      "name": "ROK",
+      "ticker": "ROK",
+      "sector": "US Equities"
+    },
+    {
+      "name": "CMI",
+      "ticker": "CMI",
+      "sector": "US Equities"
+    },
+    {
+      "name": "PCAR",
+      "ticker": "PCAR",
+      "sector": "US Equities"
+    },
+    {
+      "name": "URI",
+      "ticker": "URI",
+      "sector": "US Equities"
+    },
+    {
+      "name": "PWR",
+      "ticker": "PWR",
+      "sector": "US Equities"
+    },
+    {
+      "name": "TT",
+      "ticker": "TT",
+      "sector": "US Equities"
+    },
+    {
+      "name": "CARR",
+      "ticker": "CARR",
+      "sector": "US Equities"
+    },
+    {
+      "name": "OTIS",
+      "ticker": "OTIS",
+      "sector": "US Equities"
+    },
+    {
+      "name": "CTAS",
+      "ticker": "CTAS",
+      "sector": "US Equities"
+    },
+    {
+      "name": "PAYX",
+      "ticker": "PAYX",
+      "sector": "US Equities"
+    },
+    {
+      "name": "CPRT",
+      "ticker": "CPRT",
+      "sector": "US Equities"
+    },
+    {
+      "name": "RSG",
+      "ticker": "RSG",
+      "sector": "US Equities"
+    },
+    {
+      "name": "WM",
+      "ticker": "WM",
+      "sector": "US Equities"
+    },
+    {
+      "name": "VRSK",
+      "ticker": "VRSK",
+      "sector": "US Equities"
+    },
+    {
+      "name": "MCO",
+      "ticker": "MCO",
+      "sector": "US Equities"
+    },
+    {
+      "name": "CME",
+      "ticker": "CME",
+      "sector": "US Equities"
+    },
+    {
+      "name": "AON",
+      "ticker": "AON",
+      "sector": "US Equities"
+    },
+    {
+      "name": "AJG",
+      "ticker": "AJG",
+      "sector": "US Equities"
+    },
+    {
+      "name": "TRV",
+      "ticker": "TRV",
+      "sector": "US Equities"
+    },
+    {
+      "name": "ALL",
+      "ticker": "ALL",
+      "sector": "US Equities"
+    },
+    {
+      "name": "AFL",
+      "ticker": "AFL",
+      "sector": "US Equities"
+    },
+    {
+      "name": "MET",
+      "ticker": "MET",
+      "sector": "US Equities"
+    },
+    {
+      "name": "PRU",
+      "ticker": "PRU",
+      "sector": "US Equities"
+    },
+    {
+      "name": "AIG",
+      "ticker": "AIG",
+      "sector": "US Equities"
+    },
+    {
+      "name": "COF",
+      "ticker": "COF",
+      "sector": "US Equities"
+    },
+    {
+      "name": "USB",
+      "ticker": "USB",
+      "sector": "US Equities"
+    },
+    {
+      "name": "PNC",
+      "ticker": "PNC",
+      "sector": "US Equities"
+    },
+    {
+      "name": "TFC",
+      "ticker": "TFC",
+      "sector": "US Equities"
+    },
+    {
+      "name": "BK",
+      "ticker": "BK",
+      "sector": "US Equities"
+    },
+    {
+      "name": "STT",
+      "ticker": "STT",
+      "sector": "US Equities"
+    },
+    {
+      "name": "FITB",
+      "ticker": "FITB",
+      "sector": "US Equities"
+    },
+    {
+      "name": "RF",
+      "ticker": "RF",
+      "sector": "US Equities"
+    },
+    {
+      "name": "HBAN",
+      "ticker": "HBAN",
+      "sector": "US Equities"
+    },
+    {
+      "name": "CFG",
+      "ticker": "CFG",
+      "sector": "US Equities"
+    },
+    {
+      "name": "KEY",
+      "ticker": "KEY",
+      "sector": "US Equities"
+    },
+    {
+      "name": "MTB",
+      "ticker": "MTB",
+      "sector": "US Equities"
+    },
+    {
+      "name": "ZION",
+      "ticker": "ZION",
+      "sector": "US Equities"
+    },
+    {
+      "name": "NTRS",
+      "ticker": "NTRS",
+      "sector": "US Equities"
+    },
+    {
+      "name": "TROW",
+      "ticker": "TROW",
+      "sector": "US Equities"
+    },
+    {
+      "name": "AMP",
+      "ticker": "AMP",
+      "sector": "US Equities"
+    },
+    {
+      "name": "CI",
+      "ticker": "CI",
+      "sector": "US Equities"
+    },
+    {
+      "name": "HUM",
+      "ticker": "HUM",
+      "sector": "US Equities"
+    },
+    {
+      "name": "CNC",
+      "ticker": "CNC",
+      "sector": "US Equities"
+    },
+    {
+      "name": "MOH",
+      "ticker": "MOH",
+      "sector": "US Equities"
+    },
+    {
+      "name": "HCA",
+      "ticker": "HCA",
+      "sector": "US Equities"
+    },
+    {
+      "name": "UHS",
+      "ticker": "UHS",
+      "sector": "US Equities"
+    },
+    {
+      "name": "DVA",
+      "ticker": "DVA",
+      "sector": "US Equities"
+    },
+    {
+      "name": "BIIB",
+      "ticker": "BIIB",
+      "sector": "US Equities"
+    },
+    {
+      "name": "MRNA",
+      "ticker": "MRNA",
+      "sector": "US Equities"
+    },
+    {
+      "name": "ILMN",
+      "ticker": "ILMN",
+      "sector": "US Equities"
+    },
+    {
+      "name": "ALGN",
+      "ticker": "ALGN",
+      "sector": "US Equities"
+    },
+    {
+      "name": "DXCM",
+      "ticker": "DXCM",
+      "sector": "US Equities"
+    },
+    {
+      "name": "IDXX",
+      "ticker": "IDXX",
+      "sector": "US Equities"
+    },
+    {
+      "name": "EW",
+      "ticker": "EW",
+      "sector": "US Equities"
+    },
+    {
+      "name": "ZBH",
+      "ticker": "ZBH",
+      "sector": "US Equities"
+    },
+    {
+      "name": "SYF",
+      "ticker": "SYF",
+      "sector": "US Equities"
+    },
+    {
+      "name": "DFS",
+      "ticker": "DFS",
+      "sector": "US Equities"
+    },
+    {
+      "name": "ALLY",
+      "ticker": "ALLY",
+      "sector": "US Equities"
+    },
+    {
+      "name": "NAVI",
+      "ticker": "NAVI",
+      "sector": "US Equities"
+    },
+    {
+      "name": "SLB",
+      "ticker": "SLB",
+      "sector": "US Equities"
+    },
+    {
+      "name": "EOG",
+      "ticker": "EOG",
+      "sector": "US Equities"
+    },
+    {
+      "name": "PXD",
+      "ticker": "PXD",
+      "sector": "US Equities"
+    },
+    {
+      "name": "OXY",
+      "ticker": "OXY",
+      "sector": "US Equities"
+    },
+    {
+      "name": "MPC",
+      "ticker": "MPC",
+      "sector": "US Equities"
+    },
+    {
+      "name": "PSX",
+      "ticker": "PSX",
+      "sector": "US Equities"
+    },
+    {
+      "name": "VLO",
+      "ticker": "VLO",
+      "sector": "US Equities"
+    },
+    {
+      "name": "HES",
+      "ticker": "HES",
+      "sector": "US Equities"
+    },
+    {
+      "name": "DVN",
+      "ticker": "DVN",
+      "sector": "US Equities"
+    },
+    {
+      "name": "FANG",
+      "ticker": "FANG",
+      "sector": "US Equities"
+    },
+    {
+      "name": "HAL",
+      "ticker": "HAL",
+      "sector": "US Equities"
+    },
+    {
+      "name": "BKR",
+      "ticker": "BKR",
+      "sector": "US Equities"
+    },
+    {
+      "name": "KMI",
+      "ticker": "KMI",
+      "sector": "US Equities"
+    },
+    {
+      "name": "WMB",
+      "ticker": "WMB",
+      "sector": "US Equities"
+    },
+    {
+      "name": "OKE",
+      "ticker": "OKE",
+      "sector": "US Equities"
+    },
+    {
+      "name": "TRGP",
+      "ticker": "TRGP",
+      "sector": "US Equities"
+    },
+    {
+      "name": "LNG",
+      "ticker": "LNG",
+      "sector": "US Equities"
+    },
+    {
+      "name": "EQT",
+      "ticker": "EQT",
+      "sector": "US Equities"
+    },
+    {
+      "name": "APA",
+      "ticker": "APA",
+      "sector": "US Equities"
+    },
+    {
+      "name": "CTRA",
+      "ticker": "CTRA",
+      "sector": "US Equities"
+    },
+    {
+      "name": "MRO",
+      "ticker": "MRO",
+      "sector": "US Equities"
+    },
+    {
+      "name": "NKE",
+      "ticker": "NKE",
+      "sector": "US Equities"
+    },
+    {
+      "name": "LULU",
+      "ticker": "LULU",
+      "sector": "US Equities"
+    },
+    {
+      "name": "ROST",
+      "ticker": "ROST",
+      "sector": "US Equities"
+    },
+    {
+      "name": "ORLY",
+      "ticker": "ORLY",
+      "sector": "US Equities"
+    },
+    {
+      "name": "AZO",
+      "ticker": "AZO",
+      "sector": "US Equities"
+    },
+    {
+      "name": "TSCO",
+      "ticker": "TSCO",
+      "sector": "US Equities"
+    },
+    {
+      "name": "ULTA",
+      "ticker": "ULTA",
+      "sector": "US Equities"
+    },
+    {
+      "name": "DRI",
+      "ticker": "DRI",
+      "sector": "US Equities"
+    },
+    {
+      "name": "CMG",
+      "ticker": "CMG",
+      "sector": "US Equities"
+    },
+    {
+      "name": "YUM",
+      "ticker": "YUM",
+      "sector": "US Equities"
+    },
+    {
+      "name": "DPZ",
+      "ticker": "DPZ",
+      "sector": "US Equities"
+    },
+    {
+      "name": "MAR",
+      "ticker": "MAR",
+      "sector": "US Equities"
+    },
+    {
+      "name": "HLT",
+      "ticker": "HLT",
+      "sector": "US Equities"
+    },
+    {
+      "name": "H",
+      "ticker": "H",
+      "sector": "US Equities"
+    },
+    {
+      "name": "RCL",
+      "ticker": "RCL",
+      "sector": "US Equities"
+    },
+    {
+      "name": "CCL",
+      "ticker": "CCL",
+      "sector": "US Equities"
+    },
+    {
+      "name": "NCLH",
+      "ticker": "NCLH",
+      "sector": "US Equities"
+    },
+    {
+      "name": "EXPE",
+      "ticker": "EXPE",
+      "sector": "US Equities"
+    },
+    {
+      "name": "LYFT",
+      "ticker": "LYFT",
+      "sector": "US Equities"
+    },
+    {
+      "name": "GM",
+      "ticker": "GM",
+      "sector": "US Equities"
+    },
+    {
+      "name": "F",
+      "ticker": "F",
+      "sector": "US Equities"
+    },
+    {
+      "name": "APTV",
+      "ticker": "APTV",
+      "sector": "US Equities"
+    },
+    {
+      "name": "BWA",
+      "ticker": "BWA",
+      "sector": "US Equities"
+    },
+    {
+      "name": "LEA",
+      "ticker": "LEA",
+      "sector": "US Equities"
+    },
+    {
+      "name": "KMX",
+      "ticker": "KMX",
+      "sector": "US Equities"
+    },
+    {
+      "name": "AN",
+      "ticker": "AN",
+      "sector": "US Equities"
+    },
+    {
+      "name": "PAG",
+      "ticker": "PAG",
+      "sector": "US Equities"
+    },
+    {
+      "name": "GPC",
+      "ticker": "GPC",
+      "sector": "US Equities"
+    },
+    {
+      "name": "LKQ",
+      "ticker": "LKQ",
+      "sector": "US Equities"
+    },
+    {
+      "name": "LEN",
+      "ticker": "LEN",
+      "sector": "US Equities"
+    },
+    {
+      "name": "DHI",
+      "ticker": "DHI",
+      "sector": "US Equities"
+    },
+    {
+      "name": "PHM",
+      "ticker": "PHM",
+      "sector": "US Equities"
+    },
+    {
+      "name": "NVR",
+      "ticker": "NVR",
+      "sector": "US Equities"
+    },
+    {
+      "name": "TOL",
+      "ticker": "TOL",
+      "sector": "US Equities"
+    },
+    {
+      "name": "SHW",
+      "ticker": "SHW",
+      "sector": "US Equities"
+    },
+    {
+      "name": "ECL",
+      "ticker": "ECL",
+      "sector": "US Equities"
+    },
+    {
+      "name": "APD",
+      "ticker": "APD",
+      "sector": "US Equities"
+    },
+    {
+      "name": "DD",
+      "ticker": "DD",
+      "sector": "US Equities"
+    },
+    {
+      "name": "DOW",
+      "ticker": "DOW",
+      "sector": "US Equities"
+    },
+    {
+      "name": "PPG",
+      "ticker": "PPG",
+      "sector": "US Equities"
+    },
+    {
+      "name": "NEM",
+      "ticker": "NEM",
+      "sector": "US Equities"
+    },
+    {
+      "name": "FCX",
+      "ticker": "FCX",
+      "sector": "US Equities"
+    },
+    {
+      "name": "NUE",
+      "ticker": "NUE",
+      "sector": "US Equities"
+    },
+    {
+      "name": "STLD",
+      "ticker": "STLD",
+      "sector": "US Equities"
+    },
+    {
+      "name": "RS",
+      "ticker": "RS",
+      "sector": "US Equities"
+    },
+    {
+      "name": "CLF",
+      "ticker": "CLF",
+      "sector": "US Equities"
+    },
+    {
+      "name": "AA",
+      "ticker": "AA",
+      "sector": "US Equities"
+    },
+    {
+      "name": "ALB",
+      "ticker": "ALB",
+      "sector": "US Equities"
+    },
+    {
+      "name": "FMC",
+      "ticker": "FMC",
+      "sector": "US Equities"
+    },
+    {
+      "name": "CE",
+      "ticker": "CE",
+      "sector": "US Equities"
+    },
+    {
+      "name": "EMN",
+      "ticker": "EMN",
+      "sector": "US Equities"
+    },
+    {
+      "name": "IFF",
+      "ticker": "IFF",
+      "sector": "US Equities"
+    },
+    {
+      "name": "LYB",
+      "ticker": "LYB",
+      "sector": "US Equities"
+    },
+    {
+      "name": "MLM",
+      "ticker": "MLM",
+      "sector": "US Equities"
+    },
+    {
+      "name": "VMC",
+      "ticker": "VMC",
+      "sector": "US Equities"
+    },
+    {
+      "name": "BALL",
+      "ticker": "BALL",
+      "sector": "US Equities"
+    },
+    {
+      "name": "PKG",
+      "ticker": "PKG",
+      "sector": "US Equities"
+    },
+    {
+      "name": "IP",
+      "ticker": "IP",
+      "sector": "US Equities"
+    },
+    {
+      "name": "WRK",
+      "ticker": "WRK",
+      "sector": "US Equities"
+    },
+    {
+      "name": "SEE",
+      "ticker": "SEE",
+      "sector": "US Equities"
+    },
+    {
+      "name": "AVY",
+      "ticker": "AVY",
+      "sector": "US Equities"
+    },
+    {
+      "name": "AMCR",
+      "ticker": "AMCR",
+      "sector": "US Equities"
+    },
+    {
+      "name": "CCK",
+      "ticker": "CCK",
+      "sector": "US Equities"
+    },
+    {
+      "name": "GPK",
+      "ticker": "GPK",
+      "sector": "US Equities"
+    },
+    {
+      "name": "CL",
+      "ticker": "CL",
+      "sector": "US Equities"
+    },
+    {
+      "name": "KMB",
+      "ticker": "KMB",
+      "sector": "US Equities"
+    },
+    {
+      "name": "CHD",
+      "ticker": "CHD",
+      "sector": "US Equities"
+    },
+    {
+      "name": "CLX",
+      "ticker": "CLX",
+      "sector": "US Equities"
+    },
+    {
+      "name": "EL",
+      "ticker": "EL",
+      "sector": "US Equities"
+    },
+    {
+      "name": "SJM",
+      "ticker": "SJM",
+      "sector": "US Equities"
+    },
+    {
+      "name": "GIS",
+      "ticker": "GIS",
+      "sector": "US Equities"
+    },
+    {
+      "name": "K",
+      "ticker": "K",
+      "sector": "US Equities"
+    },
+    {
+      "name": "CPB",
+      "ticker": "CPB",
+      "sector": "US Equities"
+    },
+    {
+      "name": "CAG",
+      "ticker": "CAG",
+      "sector": "US Equities"
+    },
+    {
+      "name": "HRL",
+      "ticker": "HRL",
+      "sector": "US Equities"
+    },
+    {
+      "name": "TSN",
+      "ticker": "TSN",
+      "sector": "US Equities"
+    },
+    {
+      "name": "MKC",
+      "ticker": "MKC",
+      "sector": "US Equities"
+    },
+    {
+      "name": "MDLZ",
+      "ticker": "MDLZ",
+      "sector": "US Equities"
+    },
+    {
+      "name": "HSY",
+      "ticker": "HSY",
+      "sector": "US Equities"
+    },
+    {
+      "name": "MNST",
+      "ticker": "MNST",
+      "sector": "US Equities"
+    },
+    {
+      "name": "KDP",
+      "ticker": "KDP",
+      "sector": "US Equities"
+    },
+    {
+      "name": "STZ",
+      "ticker": "STZ",
+      "sector": "US Equities"
+    },
+    {
+      "name": "BF-B",
+      "ticker": "BF-B",
+      "sector": "US Equities"
+    },
+    {
+      "name": "TAP",
+      "ticker": "TAP",
+      "sector": "US Equities"
+    },
+    {
+      "name": "MO",
+      "ticker": "MO",
+      "sector": "US Equities"
+    },
+    {
+      "name": "BTI",
+      "ticker": "BTI",
+      "sector": "US Equities"
+    },
+    {
+      "name": "KR",
+      "ticker": "KR",
+      "sector": "US Equities"
+    },
+    {
+      "name": "TGT",
+      "ticker": "TGT",
+      "sector": "US Equities"
+    },
+    {
+      "name": "DG",
+      "ticker": "DG",
+      "sector": "US Equities"
+    },
+    {
+      "name": "DLTR",
+      "ticker": "DLTR",
+      "sector": "US Equities"
+    },
+    {
+      "name": "BBY",
+      "ticker": "BBY",
+      "sector": "US Equities"
+    },
+    {
+      "name": "WBA",
+      "ticker": "WBA",
+      "sector": "US Equities"
+    },
+    {
+      "name": "CVS",
+      "ticker": "CVS",
+      "sector": "US Equities"
+    },
+    {
+      "name": "MCK",
+      "ticker": "MCK",
+      "sector": "US Equities"
+    },
+    {
+      "name": "CAH",
+      "ticker": "CAH",
+      "sector": "US Equities"
+    },
+    {
+      "name": "COR",
+      "ticker": "COR",
+      "sector": "US Equities"
+    },
+    {
+      "name": "ZTS",
+      "ticker": "ZTS",
+      "sector": "US Equities"
+    },
+    {
+      "name": "VTRS",
+      "ticker": "VTRS",
+      "sector": "US Equities"
+    },
+    {
+      "name": "OGN",
+      "ticker": "OGN",
+      "sector": "US Equities"
+    },
+    {
+      "name": "CTLT",
+      "ticker": "CTLT",
+      "sector": "US Equities"
+    },
+    {
+      "name": "CRL",
+      "ticker": "CRL",
+      "sector": "US Equities"
+    },
+    {
+      "name": "IQV",
+      "ticker": "IQV",
+      "sector": "US Equities"
+    },
+    {
+      "name": "MTD",
+      "ticker": "MTD",
+      "sector": "US Equities"
+    },
+    {
+      "name": "A",
+      "ticker": "A",
+      "sector": "US Equities"
+    },
+    {
+      "name": "WAT",
+      "ticker": "WAT",
+      "sector": "US Equities"
+    },
+    {
+      "name": "PKI",
+      "ticker": "PKI",
+      "sector": "US Equities"
+    },
+    {
+      "name": "BIO",
+      "ticker": "BIO",
+      "sector": "US Equities"
+    },
+    {
+      "name": "TECH",
+      "ticker": "TECH",
+      "sector": "US Equities"
+    },
+    {
+      "name": "STE",
+      "ticker": "STE",
+      "sector": "US Equities"
+    },
+    {
+      "name": "HOLX",
+      "ticker": "HOLX",
+      "sector": "US Equities"
+    },
+    {
+      "name": "BAX",
+      "ticker": "BAX",
+      "sector": "US Equities"
+    },
+    {
+      "name": "BDX",
+      "ticker": "BDX",
+      "sector": "US Equities"
+    },
+    {
+      "name": "TFX",
+      "ticker": "TFX",
+      "sector": "US Equities"
+    },
+    {
+      "name": "RMD",
+      "ticker": "RMD",
+      "sector": "US Equities"
+    },
+    {
+      "name": "PODD",
+      "ticker": "PODD",
+      "sector": "US Equities"
+    },
+    {
+      "name": "INCY",
+      "ticker": "INCY",
+      "sector": "US Equities"
+    },
+    {
+      "name": "EXEL",
+      "ticker": "EXEL",
+      "sector": "US Equities"
+    },
+    {
+      "name": "JAZZ",
+      "ticker": "JAZZ",
+      "sector": "US Equities"
+    },
+    {
+      "name": "UTHR",
+      "ticker": "UTHR",
+      "sector": "US Equities"
+    },
+    {
+      "name": "NBIX",
+      "ticker": "NBIX",
+      "sector": "US Equities"
+    },
+    {
+      "name": "SRPT",
+      "ticker": "SRPT",
+      "sector": "US Equities"
+    },
+    {
+      "name": "BMRN",
+      "ticker": "BMRN",
+      "sector": "US Equities"
+    },
+    {
+      "name": "ALNY",
+      "ticker": "ALNY",
+      "sector": "US Equities"
+    },
+    {
+      "name": "IONS",
+      "ticker": "IONS",
+      "sector": "US Equities"
+    },
+    {
+      "name": "RARE",
+      "ticker": "RARE",
+      "sector": "US Equities"
+    },
+    {
+      "name": "FOLD",
+      "ticker": "FOLD",
+      "sector": "US Equities"
+    },
+    {
+      "name": "ARWR",
+      "ticker": "ARWR",
+      "sector": "US Equities"
+    },
+    {
+      "name": "NTLA",
+      "ticker": "NTLA",
+      "sector": "US Equities"
+    },
+    {
+      "name": "CRSP",
+      "ticker": "CRSP",
+      "sector": "US Equities"
+    },
+    {
+      "name": "EDIT",
+      "ticker": "EDIT",
+      "sector": "US Equities"
+    },
+    {
+      "name": "BEAM",
+      "ticker": "BEAM",
+      "sector": "US Equities"
+    },
+    {
+      "name": "VERV",
+      "ticker": "VERV",
+      "sector": "US Equities"
+    },
+    {
+      "name": "RXRX",
+      "ticker": "RXRX",
+      "sector": "US Equities"
+    },
+    {
+      "name": "SDGR",
+      "ticker": "SDGR",
+      "sector": "US Equities"
+    },
+    {
+      "name": "ANET",
+      "ticker": "ANET",
+      "sector": "US Equities"
+    },
+    {
+      "name": "APH",
+      "ticker": "APH",
+      "sector": "US Equities"
+    },
+    {
+      "name": "TEL",
+      "ticker": "TEL",
+      "sector": "US Equities"
+    },
+    {
+      "name": "GLW",
+      "ticker": "GLW",
+      "sector": "US Equities"
+    },
+    {
+      "name": "JBL",
+      "ticker": "JBL",
+      "sector": "US Equities"
+    },
+    {
+      "name": "FLEX",
+      "ticker": "FLEX",
+      "sector": "US Equities"
+    },
+    {
+      "name": "KEYS",
+      "ticker": "KEYS",
+      "sector": "US Equities"
+    },
+    {
+      "name": "TRMB",
+      "ticker": "TRMB",
+      "sector": "US Equities"
+    },
+    {
+      "name": "TDY",
+      "ticker": "TDY",
+      "sector": "US Equities"
+    },
+    {
+      "name": "GRMN",
+      "ticker": "GRMN",
+      "sector": "US Equities"
+    },
+    {
+      "name": "ZBRA",
+      "ticker": "ZBRA",
+      "sector": "US Equities"
+    },
+    {
+      "name": "SWKS",
+      "ticker": "SWKS",
+      "sector": "US Equities"
+    },
+    {
+      "name": "QRVO",
+      "ticker": "QRVO",
+      "sector": "US Equities"
+    },
+    {
+      "name": "MPWR",
+      "ticker": "MPWR",
+      "sector": "US Equities"
+    },
+    {
+      "name": "TER",
+      "ticker": "TER",
+      "sector": "US Equities"
+    },
+    {
+      "name": "ENTG",
+      "ticker": "ENTG",
+      "sector": "US Equities"
+    },
+    {
+      "name": "MKSI",
+      "ticker": "MKSI",
+      "sector": "US Equities"
+    },
+    {
+      "name": "LSCC",
+      "ticker": "LSCC",
+      "sector": "US Equities"
+    },
+    {
+      "name": "SLAB",
+      "ticker": "SLAB",
+      "sector": "US Equities"
+    },
+    {
+      "name": "DIOD",
+      "ticker": "DIOD",
+      "sector": "US Equities"
+    },
+    {
+      "name": "POWI",
+      "ticker": "POWI",
+      "sector": "US Equities"
+    },
+    {
+      "name": "WOLF",
+      "ticker": "WOLF",
+      "sector": "US Equities"
+    },
+    {
+      "name": "ACLS",
+      "ticker": "ACLS",
+      "sector": "US Equities"
+    },
+    {
+      "name": "AEIS",
+      "ticker": "AEIS",
+      "sector": "US Equities"
+    },
+    {
+      "name": "COHR",
+      "ticker": "COHR",
+      "sector": "US Equities"
+    },
+    {
+      "name": "LITE",
+      "ticker": "LITE",
+      "sector": "US Equities"
+    },
+    {
+      "name": "VIAV",
+      "ticker": "VIAV",
+      "sector": "US Equities"
+    },
+    {
+      "name": "CIEN",
+      "ticker": "CIEN",
+      "sector": "US Equities"
+    },
+    {
+      "name": "INFN",
+      "ticker": "INFN",
+      "sector": "US Equities"
+    },
+    {
+      "name": "FIVN",
+      "ticker": "FIVN",
+      "sector": "US Equities"
+    },
+    {
+      "name": "RNG",
+      "ticker": "RNG",
+      "sector": "US Equities"
+    },
+    {
+      "name": "ZM",
+      "ticker": "ZM",
+      "sector": "US Equities"
+    },
+    {
+      "name": "DOCU",
+      "ticker": "DOCU",
+      "sector": "US Equities"
+    },
+    {
+      "name": "OKTA",
+      "ticker": "OKTA",
+      "sector": "US Equities"
+    },
+    {
+      "name": "NET",
+      "ticker": "NET",
+      "sector": "US Equities"
+    },
+    {
+      "name": "CFLT",
+      "ticker": "CFLT",
+      "sector": "US Equities"
+    },
+    {
+      "name": "MDB",
+      "ticker": "MDB",
+      "sector": "US Equities"
+    },
+    {
+      "name": "ESTC",
+      "ticker": "ESTC",
+      "sector": "US Equities"
+    },
+    {
+      "name": "PATH",
+      "ticker": "PATH",
+      "sector": "US Equities"
+    },
+    {
+      "name": "DT",
+      "ticker": "DT",
+      "sector": "US Equities"
+    },
+    {
+      "name": "HUBS",
+      "ticker": "HUBS",
+      "sector": "US Equities"
+    },
+    {
+      "name": "TTD",
+      "ticker": "TTD",
+      "sector": "US Equities"
+    },
+    {
+      "name": "ROKU",
+      "ticker": "ROKU",
+      "sector": "US Equities"
+    },
+    {
+      "name": "PINS",
+      "ticker": "PINS",
+      "sector": "US Equities"
+    },
+    {
+      "name": "SNAP",
+      "ticker": "SNAP",
+      "sector": "US Equities"
+    },
+    {
+      "name": "MTCH",
+      "ticker": "MTCH",
+      "sector": "US Equities"
+    },
+    {
+      "name": "EA",
+      "ticker": "EA",
+      "sector": "US Equities"
+    },
+    {
+      "name": "TTWO",
+      "ticker": "TTWO",
+      "sector": "US Equities"
+    },
+    {
+      "name": "RBLX",
+      "ticker": "RBLX",
+      "sector": "US Equities"
+    },
+    {
+      "name": "U",
+      "ticker": "U",
+      "sector": "US Equities"
+    },
+    {
+      "name": "DKNG",
+      "ticker": "DKNG",
+      "sector": "US Equities"
+    },
+    {
+      "name": "PENN",
+      "ticker": "PENN",
+      "sector": "US Equities"
+    },
+    {
+      "name": "WYNN",
+      "ticker": "WYNN",
+      "sector": "US Equities"
+    },
+    {
+      "name": "LVS",
+      "ticker": "LVS",
+      "sector": "US Equities"
+    },
+    {
+      "name": "MGM",
+      "ticker": "MGM",
+      "sector": "US Equities"
+    },
+    {
+      "name": "CZR",
+      "ticker": "CZR",
+      "sector": "US Equities"
+    },
+    {
+      "name": "BYD",
+      "ticker": "BYD",
+      "sector": "US Equities"
+    },
+    {
+      "name": "CHTR",
+      "ticker": "CHTR",
+      "sector": "US Equities"
+    },
+    {
+      "name": "CMCSA",
+      "ticker": "CMCSA",
+      "sector": "US Equities"
+    },
+    {
+      "name": "FOXA",
+      "ticker": "FOXA",
+      "sector": "US Equities"
+    },
+    {
+      "name": "FOX",
+      "ticker": "FOX",
+      "sector": "US Equities"
+    },
+    {
+      "name": "PARA",
+      "ticker": "PARA",
+      "sector": "US Equities"
+    },
+    {
+      "name": "WBD",
+      "ticker": "WBD",
+      "sector": "US Equities"
+    },
+    {
+      "name": "NWSA",
+      "ticker": "NWSA",
+      "sector": "US Equities"
+    },
+    {
+      "name": "NWS",
+      "ticker": "NWS",
+      "sector": "US Equities"
+    },
+    {
+      "name": "NYT",
+      "ticker": "NYT",
+      "sector": "US Equities"
+    },
+    {
+      "name": "OMC",
+      "ticker": "OMC",
+      "sector": "US Equities"
+    },
+    {
+      "name": "IPG",
+      "ticker": "IPG",
+      "sector": "US Equities"
+    },
+    {
+      "name": "LYV",
+      "ticker": "LYV",
+      "sector": "US Equities"
+    },
+    {
+      "name": "MSGS",
+      "ticker": "MSGS",
+      "sector": "US Equities"
+    },
+    {
+      "name": "EDR",
+      "ticker": "EDR",
+      "sector": "US Equities"
+    },
+    {
+      "name": "EQIX",
+      "ticker": "EQIX",
+      "sector": "US Equities"
+    },
+    {
+      "name": "DLR",
+      "ticker": "DLR",
+      "sector": "US Equities"
+    },
+    {
+      "name": "CCI",
+      "ticker": "CCI",
+      "sector": "US Equities"
+    },
+    {
+      "name": "SBAC",
+      "ticker": "SBAC",
+      "sector": "US Equities"
+    },
+    {
+      "name": "PSA",
+      "ticker": "PSA",
+      "sector": "US Equities"
+    },
+    {
+      "name": "EXR",
+      "ticker": "EXR",
+      "sector": "US Equities"
+    },
+    {
+      "name": "CUBE",
+      "ticker": "CUBE",
+      "sector": "US Equities"
+    },
+    {
+      "name": "AVB",
+      "ticker": "AVB",
+      "sector": "US Equities"
+    },
+    {
+      "name": "EQR",
+      "ticker": "EQR",
+      "sector": "US Equities"
+    },
+    {
+      "name": "ESS",
+      "ticker": "ESS",
+      "sector": "US Equities"
+    },
+    {
+      "name": "MAA",
+      "ticker": "MAA",
+      "sector": "US Equities"
+    },
+    {
+      "name": "UDR",
+      "ticker": "UDR",
+      "sector": "US Equities"
+    },
+    {
+      "name": "CPT",
+      "ticker": "CPT",
+      "sector": "US Equities"
+    },
+    {
+      "name": "INVH",
+      "ticker": "INVH",
+      "sector": "US Equities"
+    },
+    {
+      "name": "AMH",
+      "ticker": "AMH",
+      "sector": "US Equities"
+    },
+    {
+      "name": "O",
+      "ticker": "O",
+      "sector": "US Equities"
+    },
+    {
+      "name": "VICI",
+      "ticker": "VICI",
+      "sector": "US Equities"
+    },
+    {
+      "name": "GLPI",
+      "ticker": "GLPI",
+      "sector": "US Equities"
+    },
+    {
+      "name": "SPG",
+      "ticker": "SPG",
+      "sector": "US Equities"
+    },
+    {
+      "name": "MAC",
+      "ticker": "MAC",
+      "sector": "US Equities"
+    },
+    {
+      "name": "KIM",
+      "ticker": "KIM",
+      "sector": "US Equities"
+    },
+    {
+      "name": "REG",
+      "ticker": "REG",
+      "sector": "US Equities"
+    },
+    {
+      "name": "FRT",
+      "ticker": "FRT",
+      "sector": "US Equities"
+    },
+    {
+      "name": "BRX",
+      "ticker": "BRX",
+      "sector": "US Equities"
+    },
+    {
+      "name": "BXP",
+      "ticker": "BXP",
+      "sector": "US Equities"
+    },
+    {
+      "name": "ARE",
+      "ticker": "ARE",
+      "sector": "US Equities"
+    },
+    {
+      "name": "VNO",
+      "ticker": "VNO",
+      "sector": "US Equities"
+    },
+    {
+      "name": "SLG",
+      "ticker": "SLG",
+      "sector": "US Equities"
+    },
+    {
+      "name": "HST",
+      "ticker": "HST",
+      "sector": "US Equities"
+    },
+    {
+      "name": "PEAK",
+      "ticker": "PEAK",
+      "sector": "US Equities"
+    },
+    {
+      "name": "WELL",
+      "ticker": "WELL",
+      "sector": "US Equities"
+    },
+    {
+      "name": "VTR",
+      "ticker": "VTR",
+      "sector": "US Equities"
+    },
+    {
+      "name": "OHI",
+      "ticker": "OHI",
+      "sector": "US Equities"
+    },
+    {
+      "name": "SBRA",
+      "ticker": "SBRA",
+      "sector": "US Equities"
+    },
+    {
+      "name": "MPW",
+      "ticker": "MPW",
+      "sector": "US Equities"
+    },
+    {
+      "name": "IRM",
+      "ticker": "IRM",
+      "sector": "US Equities"
+    },
+    {
+      "name": "WY",
+      "ticker": "WY",
+      "sector": "US Equities"
+    },
+    {
+      "name": "PCH",
+      "ticker": "PCH",
+      "sector": "US Equities"
+    },
+    {
+      "name": "RYN",
+      "ticker": "RYN",
+      "sector": "US Equities"
+    },
+    {
+      "name": "AEP",
+      "ticker": "AEP",
+      "sector": "US Equities"
+    },
+    {
+      "name": "EXC",
+      "ticker": "EXC",
+      "sector": "US Equities"
+    },
+    {
+      "name": "SRE",
+      "ticker": "SRE",
+      "sector": "US Equities"
+    },
+    {
+      "name": "XEL",
+      "ticker": "XEL",
+      "sector": "US Equities"
+    },
+    {
+      "name": "ED",
+      "ticker": "ED",
+      "sector": "US Equities"
+    },
+    {
+      "name": "EIX",
+      "ticker": "EIX",
+      "sector": "US Equities"
+    },
+    {
+      "name": "PEG",
+      "ticker": "PEG",
+      "sector": "US Equities"
+    },
+    {
+      "name": "WEC",
+      "ticker": "WEC",
+      "sector": "US Equities"
+    },
+    {
+      "name": "ES",
+      "ticker": "ES",
+      "sector": "US Equities"
+    },
+    {
+      "name": "DTE",
+      "ticker": "DTE",
+      "sector": "US Equities"
+    },
+    {
+      "name": "FE",
+      "ticker": "FE",
+      "sector": "US Equities"
+    },
+    {
+      "name": "PPL",
+      "ticker": "PPL",
+      "sector": "US Equities"
+    },
+    {
+      "name": "AEE",
+      "ticker": "AEE",
+      "sector": "US Equities"
+    },
+    {
+      "name": "CMS",
+      "ticker": "CMS",
+      "sector": "US Equities"
+    },
+    {
+      "name": "CNP",
+      "ticker": "CNP",
+      "sector": "US Equities"
+    },
+    {
+      "name": "NI",
+      "ticker": "NI",
+      "sector": "US Equities"
+    },
+    {
+      "name": "ATO",
+      "ticker": "ATO",
+      "sector": "US Equities"
+    },
+    {
+      "name": "EVRG",
+      "ticker": "EVRG",
+      "sector": "US Equities"
+    },
+    {
+      "name": "LNT",
+      "ticker": "LNT",
+      "sector": "US Equities"
+    },
+    {
+      "name": "PNW",
+      "ticker": "PNW",
+      "sector": "US Equities"
+    },
+    {
+      "name": "PCG",
+      "ticker": "PCG",
+      "sector": "US Equities"
+    },
+    {
+      "name": "ETR",
+      "ticker": "ETR",
+      "sector": "US Equities"
+    },
+    {
+      "name": "NRG",
+      "ticker": "NRG",
+      "sector": "US Equities"
+    },
+    {
+      "name": "VST",
+      "ticker": "VST",
+      "sector": "US Equities"
+    },
+    {
+      "name": "CEG",
+      "ticker": "CEG",
+      "sector": "US Equities"
+    },
+    {
+      "name": "AES",
+      "ticker": "AES",
+      "sector": "US Equities"
+    },
+    {
+      "name": "AWK",
+      "ticker": "AWK",
+      "sector": "US Equities"
+    },
+    {
+      "name": "WTRG",
+      "ticker": "WTRG",
+      "sector": "US Equities"
+    },
+    {
+      "name": "SJW",
+      "ticker": "SJW",
+      "sector": "US Equities"
+    },
+    {
+      "name": "CWT",
+      "ticker": "CWT",
+      "sector": "US Equities"
+    },
+    {
+      "name": "YORW",
+      "ticker": "YORW",
+      "sector": "US Equities"
+    },
+    {
+      "name": "MSEX",
+      "ticker": "MSEX",
+      "sector": "US Equities"
+    },
+    {
+      "name": "D",
+      "ticker": "D",
+      "sector": "US Equities"
+    },
+    {
+      "name": "NGG",
+      "ticker": "NGG",
+      "sector": "US Equities"
+    },
+    {
+      "name": "FAST",
+      "ticker": "FAST",
+      "sector": "US Equities"
+    },
+    {
+      "name": "GWW",
+      "ticker": "GWW",
+      "sector": "US Equities"
+    },
+    {
+      "name": "MSM",
+      "ticker": "MSM",
+      "sector": "US Equities"
+    },
+    {
+      "name": "WSO",
+      "ticker": "WSO",
+      "sector": "US Equities"
+    },
+    {
+      "name": "POOL",
+      "ticker": "POOL",
+      "sector": "US Equities"
+    },
+    {
+      "name": "SNA",
+      "ticker": "SNA",
+      "sector": "US Equities"
+    },
+    {
+      "name": "SWK",
+      "ticker": "SWK",
+      "sector": "US Equities"
+    },
+    {
+      "name": "MAS",
+      "ticker": "MAS",
+      "sector": "US Equities"
+    },
+    {
+      "name": "FBHS",
+      "ticker": "FBHS",
+      "sector": "US Equities"
+    },
+    {
+      "name": "ALLE",
+      "ticker": "ALLE",
+      "sector": "US Equities"
+    },
+    {
+      "name": "AOS",
+      "ticker": "AOS",
+      "sector": "US Equities"
+    },
+    {
+      "name": "LII",
+      "ticker": "LII",
+      "sector": "US Equities"
+    },
+    {
+      "name": "JCI",
+      "ticker": "JCI",
+      "sector": "US Equities"
+    },
+    {
+      "name": "GNRC",
+      "ticker": "GNRC",
+      "sector": "US Equities"
+    },
+    {
+      "name": "XYL",
+      "ticker": "XYL",
+      "sector": "US Equities"
+    },
+    {
+      "name": "IEX",
+      "ticker": "IEX",
+      "sector": "US Equities"
+    },
+    {
+      "name": "DOV",
+      "ticker": "DOV",
+      "sector": "US Equities"
+    },
+    {
+      "name": "IR",
+      "ticker": "IR",
+      "sector": "US Equities"
+    },
+    {
+      "name": "NDSN",
+      "ticker": "NDSN",
+      "sector": "US Equities"
+    },
+    {
+      "name": "GGG",
+      "ticker": "GGG",
+      "sector": "US Equities"
+    },
+    {
+      "name": "ITT",
+      "ticker": "ITT",
+      "sector": "US Equities"
+    },
+    {
+      "name": "FLS",
+      "ticker": "FLS",
+      "sector": "US Equities"
+    },
+    {
+      "name": "PNR",
+      "ticker": "PNR",
+      "sector": "US Equities"
+    },
+    {
+      "name": "CF",
+      "ticker": "CF",
+      "sector": "US Equities"
+    },
+    {
+      "name": "MOS",
+      "ticker": "MOS",
+      "sector": "US Equities"
+    },
+    {
+      "name": "NTR",
+      "ticker": "NTR",
+      "sector": "US Equities"
+    },
+    {
+      "name": "CTVA",
+      "ticker": "CTVA",
+      "sector": "US Equities"
+    },
+    {
+      "name": "BG",
+      "ticker": "BG",
+      "sector": "US Equities"
+    },
+    {
+      "name": "ADM",
+      "ticker": "ADM",
+      "sector": "US Equities"
+    },
+    {
+      "name": "INGR",
+      "ticker": "INGR",
+      "sector": "US Equities"
+    },
+    {
+      "name": "DAR",
+      "ticker": "DAR",
+      "sector": "US Equities"
+    },
+    {
+      "name": "AGCO",
+      "ticker": "AGCO",
+      "sector": "US Equities"
+    },
+    {
+      "name": "CNHI",
+      "ticker": "CNHI",
+      "sector": "US Equities"
+    },
+    {
+      "name": "OSK",
+      "ticker": "OSK",
+      "sector": "US Equities"
+    },
+    {
+      "name": "TEX",
+      "ticker": "TEX",
+      "sector": "US Equities"
+    },
+    {
+      "name": "MTW",
+      "ticker": "MTW",
+      "sector": "US Equities"
+    },
+    {
+      "name": "HEES",
+      "ticker": "HEES",
+      "sector": "US Equities"
+    },
+    {
+      "name": "HRI",
+      "ticker": "HRI",
+      "sector": "US Equities"
+    },
+    {
+      "name": "ACM",
+      "ticker": "ACM",
+      "sector": "US Equities"
+    },
+    {
+      "name": "J",
+      "ticker": "J",
+      "sector": "US Equities"
+    },
+    {
+      "name": "MTZ",
+      "ticker": "MTZ",
+      "sector": "US Equities"
+    },
+    {
+      "name": "EME",
+      "ticker": "EME",
+      "sector": "US Equities"
+    },
+    {
+      "name": "DY",
+      "ticker": "DY",
+      "sector": "US Equities"
+    },
+    {
+      "name": "GVA",
+      "ticker": "GVA",
+      "sector": "US Equities"
+    },
+    {
+      "name": "FLR",
+      "ticker": "FLR",
+      "sector": "US Equities"
+    },
+    {
+      "name": "KBR",
+      "ticker": "KBR",
+      "sector": "US Equities"
+    },
+    {
+      "name": "TXT",
+      "ticker": "TXT",
+      "sector": "US Equities"
+    },
+    {
+      "name": "HII",
+      "ticker": "HII",
+      "sector": "US Equities"
+    },
+    {
+      "name": "LHX",
+      "ticker": "LHX",
+      "sector": "US Equities"
+    },
+    {
+      "name": "TDG",
+      "ticker": "TDG",
+      "sector": "US Equities"
+    },
+    {
+      "name": "HEI",
+      "ticker": "HEI",
+      "sector": "US Equities"
+    },
+    {
+      "name": "SPR",
+      "ticker": "SPR",
+      "sector": "US Equities"
+    },
+    {
+      "name": "AXON",
+      "ticker": "AXON",
+      "sector": "US Equities"
+    },
+    {
+      "name": "KTOS",
+      "ticker": "KTOS",
+      "sector": "US Equities"
+    },
+    {
+      "name": "AVAV",
+      "ticker": "AVAV",
+      "sector": "US Equities"
+    },
+    {
+      "name": "LDOS",
+      "ticker": "LDOS",
+      "sector": "US Equities"
+    },
+    {
+      "name": "SAIC",
+      "ticker": "SAIC",
+      "sector": "US Equities"
+    },
+    {
+      "name": "BAH",
+      "ticker": "BAH",
+      "sector": "US Equities"
+    },
+    {
+      "name": "CACI",
+      "ticker": "CACI",
+      "sector": "US Equities"
+    },
+    {
+      "name": "PSN",
+      "ticker": "PSN",
+      "sector": "US Equities"
+    },
+    {
+      "name": "SQ",
+      "ticker": "SQ",
+      "sector": "US Equities"
+    },
+    {
+      "name": "AFRM",
+      "ticker": "AFRM",
+      "sector": "US Equities"
+    },
+    {
+      "name": "UPST",
+      "ticker": "UPST",
+      "sector": "US Equities"
+    },
+    {
+      "name": "SOFI",
+      "ticker": "SOFI",
+      "sector": "US Equities"
+    },
+    {
+      "name": "LC",
+      "ticker": "LC",
+      "sector": "US Equities"
+    },
+    {
+      "name": "HOOD",
+      "ticker": "HOOD",
+      "sector": "US Equities"
+    },
+    {
+      "name": "IBKR",
+      "ticker": "IBKR",
+      "sector": "US Equities"
+    },
+    {
+      "name": "MKTX",
+      "ticker": "MKTX",
+      "sector": "US Equities"
+    },
+    {
+      "name": "TW",
+      "ticker": "TW",
+      "sector": "US Equities"
+    },
+    {
+      "name": "NDAQ",
+      "ticker": "NDAQ",
+      "sector": "US Equities"
+    },
+    {
+      "name": "CBOE",
+      "ticker": "CBOE",
+      "sector": "US Equities"
+    },
+    {
+      "name": "MSCI",
+      "ticker": "MSCI",
+      "sector": "US Equities"
+    },
+    {
+      "name": "FDS",
+      "ticker": "FDS",
+      "sector": "US Equities"
+    },
+    {
+      "name": "EFX",
+      "ticker": "EFX",
+      "sector": "US Equities"
+    },
+    {
+      "name": "TRU",
+      "ticker": "TRU",
+      "sector": "US Equities"
+    },
+    {
+      "name": "GPN",
+      "ticker": "GPN",
+      "sector": "US Equities"
+    },
+    {
+      "name": "FIS",
+      "ticker": "FIS",
+      "sector": "US Equities"
+    },
+    {
+      "name": "JKHY",
+      "ticker": "JKHY",
+      "sector": "US Equities"
+    },
+    {
+      "name": "WEX",
+      "ticker": "WEX",
+      "sector": "US Equities"
+    },
+    {
+      "name": "FLT",
+      "ticker": "FLT",
+      "sector": "US Equities"
+    },
+    {
+      "name": "BR",
+      "ticker": "BR",
+      "sector": "US Equities"
+    },
+    {
+      "name": "SSNC",
+      "ticker": "SSNC",
+      "sector": "US Equities"
+    },
+    {
+      "name": "SEIC",
+      "ticker": "SEIC",
+      "sector": "US Equities"
+    },
+    {
+      "name": "BEN",
+      "ticker": "BEN",
+      "sector": "US Equities"
+    },
+    {
+      "name": "IVZ",
+      "ticker": "IVZ",
+      "sector": "US Equities"
+    },
+    {
+      "name": "AMG",
+      "ticker": "AMG",
+      "sector": "US Equities"
+    },
+    {
+      "name": "APAM",
+      "ticker": "APAM",
+      "sector": "US Equities"
+    },
+    {
+      "name": "VCTR",
+      "ticker": "VCTR",
+      "sector": "US Equities"
+    },
+    {
+      "name": "JHG",
+      "ticker": "JHG",
+      "sector": "US Equities"
+    },
+    {
+      "name": "CG",
+      "ticker": "CG",
+      "sector": "US Equities"
+    },
+    {
+      "name": "KKR",
+      "ticker": "KKR",
+      "sector": "US Equities"
+    },
+    {
+      "name": "APO",
+      "ticker": "APO",
+      "sector": "US Equities"
+    },
+    {
+      "name": "ARES",
+      "ticker": "ARES",
+      "sector": "US Equities"
+    },
+    {
+      "name": "OWL",
+      "ticker": "OWL",
+      "sector": "US Equities"
+    },
+    {
+      "name": "TPG",
+      "ticker": "TPG",
+      "sector": "US Equities"
+    },
+    {
+      "name": "DAL",
+      "ticker": "DAL",
+      "sector": "US Equities"
+    },
+    {
+      "name": "UAL",
+      "ticker": "UAL",
+      "sector": "US Equities"
+    },
+    {
+      "name": "AAL",
+      "ticker": "AAL",
+      "sector": "US Equities"
+    },
+    {
+      "name": "LUV",
+      "ticker": "LUV",
+      "sector": "US Equities"
+    },
+    {
+      "name": "ALK",
+      "ticker": "ALK",
+      "sector": "US Equities"
+    },
+    {
+      "name": "JBLU",
+      "ticker": "JBLU",
+      "sector": "US Equities"
+    },
+    {
+      "name": "SAVE",
+      "ticker": "SAVE",
+      "sector": "US Equities"
+    },
+    {
+      "name": "ODFL",
+      "ticker": "ODFL",
+      "sector": "US Equities"
+    },
+    {
+      "name": "SAIA",
+      "ticker": "SAIA",
+      "sector": "US Equities"
+    },
+    {
+      "name": "XPO",
+      "ticker": "XPO",
+      "sector": "US Equities"
+    },
+    {
+      "name": "JBHT",
+      "ticker": "JBHT",
+      "sector": "US Equities"
+    },
+    {
+      "name": "KNX",
+      "ticker": "KNX",
+      "sector": "US Equities"
+    },
+    {
+      "name": "SNDR",
+      "ticker": "SNDR",
+      "sector": "US Equities"
+    },
+    {
+      "name": "WERN",
+      "ticker": "WERN",
+      "sector": "US Equities"
+    },
+    {
+      "name": "HUBG",
+      "ticker": "HUBG",
+      "sector": "US Equities"
+    },
+    {
+      "name": "EXPD",
+      "ticker": "EXPD",
+      "sector": "US Equities"
+    },
+    {
+      "name": "CHRW",
+      "ticker": "CHRW",
+      "sector": "US Equities"
+    },
+    {
+      "name": "GXO",
+      "ticker": "GXO",
+      "sector": "US Equities"
+    },
+    {
+      "name": "R",
+      "ticker": "R",
+      "sector": "US Equities"
+    },
+    {
+      "name": "MATX",
+      "ticker": "MATX",
+      "sector": "US Equities"
+    },
+    {
+      "name": "KEX",
+      "ticker": "KEX",
+      "sector": "US Equities"
+    },
+    {
+      "name": "STNG",
+      "ticker": "STNG",
+      "sector": "US Equities"
+    },
+    {
+      "name": "FRO",
+      "ticker": "FRO",
+      "sector": "US Equities"
+    },
+    {
+      "name": "DHT",
+      "ticker": "DHT",
+      "sector": "US Equities"
+    },
+    {
+      "name": "INSW",
+      "ticker": "INSW",
+      "sector": "US Equities"
+    },
+    {
+      "name": "SBLK",
+      "ticker": "SBLK",
+      "sector": "US Equities"
+    },
+    {
+      "name": "GOGL",
+      "ticker": "GOGL",
+      "sector": "US Equities"
+    },
+    {
+      "name": "NMM",
+      "ticker": "NMM",
+      "sector": "US Equities"
+    },
+    {
+      "name": "DAC",
+      "ticker": "DAC",
+      "sector": "US Equities"
+    },
+    {
+      "name": "ZIM",
+      "ticker": "ZIM",
+      "sector": "US Equities"
+    }
+  ],
+  "us_indices": [
+    {
+      "tv_symbol": "^GSPC",
+      "gf_symbol": "INDEXSP:.INX",
+      "name": "S&P 500"
+    },
+    {
+      "tv_symbol": "^IXIC",
+      "gf_symbol": "INDEXNASDAQ:.IXIC",
+      "name": "Nasdaq Composite"
+    },
+    {
+      "tv_symbol": "^NDX",
+      "gf_symbol": "INDEXNASDAQ:NDX",
+      "name": "Nasdaq 100"
+    },
+    {
+      "tv_symbol": "^DJI",
+      "gf_symbol": "INDEXDJX:.DJI",
+      "name": "Dow Jones Industrial Average"
+    },
+    {
+      "tv_symbol": "^RUT",
+      "gf_symbol": "INDEXRUSSELL:RUT",
+      "name": "Russell 2000"
+    },
+    {
+      "tv_symbol": "^VIX",
+      "gf_symbol": "INDEXCBOE:VIX",
+      "name": "CBOE Volatility Index (VIX)"
+    },
+    {
+      "tv_symbol": "^OEX",
+      "gf_symbol": "INDEXSP:OEX",
+      "name": "S&P 100"
+    },
+    {
+      "tv_symbol": "^MID",
+      "gf_symbol": "INDEXSP:MID",
+      "name": "S&P 400 MidCap"
+    },
+    {
+      "tv_symbol": "^SML",
+      "gf_symbol": "INDEXSP:SML",
+      "name": "S&P 600 SmallCap"
+    },
+    {
+      "tv_symbol": "^NYA",
+      "gf_symbol": "INDEXNYSEGIS:NYA",
+      "name": "NYSE Composite"
+    },
+    {
+      "tv_symbol": "^DJT",
+      "gf_symbol": "INDEXDJX:DJT",
+      "name": "Dow Jones Transportation"
+    },
+    {
+      "tv_symbol": "^DJU",
+      "gf_symbol": "INDEXDJX:DJU",
+      "name": "Dow Jones Utility"
+    },
+    {
+      "tv_symbol": "^SOX",
+      "gf_symbol": "INDEXNASDAQ:SOX",
+      "name": "PHLX Semiconductor"
+    },
+    {
+      "tv_symbol": "^BKX",
+      "gf_symbol": "INDEXNASDAQ:BKX",
+      "name": "KBW Nasdaq Bank"
+    },
+    {
+      "tv_symbol": "^XAU",
+      "gf_symbol": "INDEXNASDAQ:XAU",
+      "name": "PHLX Gold/Silver Sector"
+    },
+    {
+      "tv_symbol": "^XOI",
+      "gf_symbol": "INDEXNYSEGIS:XOI",
+      "name": "NYSE Arca Oil Index"
+    },
+    {
+      "tv_symbol": "^TNX",
+      "gf_symbol": "INDEXCBOE:TNX",
+      "name": "10-Year US Treasury Yield"
+    },
+    {
+      "tv_symbol": "^TYX",
+      "gf_symbol": "INDEXCBOE:TYX",
+      "name": "30-Year US Treasury Yield"
+    },
+    {
+      "tv_symbol": "^FVX",
+      "gf_symbol": "INDEXCBOE:FVX",
+      "name": "5-Year US Treasury Yield"
+    },
+    {
+      "tv_symbol": "DX-Y.NYB",
+      "gf_symbol": "ICE:DXY",
+      "name": "US Dollar Index (DXY)"
+    },
+    {
+      "tv_symbol": "^RUI",
+      "gf_symbol": "INDEXRUSSELL:RUI",
+      "name": "Russell 1000"
+    },
+    {
+      "tv_symbol": "^RUA",
+      "gf_symbol": "INDEXRUSSELL:RUA",
+      "name": "Russell 3000"
+    },
+    {
+      "tv_symbol": "^NBI",
+      "gf_symbol": "INDEXNASDAQ:NBI",
+      "name": "Nasdaq Biotechnology"
+    },
+    {
+      "tv_symbol": "^BANK",
+      "gf_symbol": "INDEXNASDAQ:BANK",
+      "name": "Nasdaq Bank"
+    },
+    {
+      "tv_symbol": "^IXCO",
+      "gf_symbol": "INDEXNASDAQ:IXCO",
+      "name": "Nasdaq Computer"
+    },
+    {
+      "tv_symbol": "^IXF",
+      "gf_symbol": "INDEXNASDAQ:IXF",
+      "name": "Nasdaq Financial 100"
+    },
+    {
+      "tv_symbol": "^IXT",
+      "gf_symbol": "INDEXNASDAQ:IXT",
+      "name": "Nasdaq Telecommunications"
+    },
+    {
+      "tv_symbol": "^TRAN",
+      "gf_symbol": "INDEXNASDAQ:TRAN",
+      "name": "Nasdaq Transportation"
+    }
+  ]
+}

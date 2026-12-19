@@ -1,0 +1,25 @@
+{
+  "server": "kotak-neo-readonly",
+  "remote_mcp_url": "https://neo.kotaksecurities.com/mcp-server/mcp",
+  "tools": [
+    {"name": "kotak_session_status", "domain": "session", "mode": "status", "readonly": true},
+    {"name": "kotak_login_totp", "domain": "session", "mode": "totp_login", "readonly": true},
+    {"name": "kotak_validate_mpin", "domain": "session", "mode": "totp_validate", "readonly": true},
+    {"name": "kotak_holdings", "domain": "portfolio", "mode": "holdings", "readonly": true},
+    {"name": "kotak_positions", "domain": "portfolio", "mode": "positions", "readonly": true},
+    {"name": "kotak_limits", "domain": "portfolio", "mode": "limits", "readonly": true},
+    {"name": "kotak_margin_check", "domain": "portfolio", "mode": "margin_check", "readonly": true},
+    {"name": "kotak_orders", "domain": "orders", "mode": "list", "readonly": true},
+    {"name": "kotak_order_history", "domain": "orders", "mode": "history", "readonly": true},
+    {"name": "kotak_trades", "domain": "orders", "mode": "trades", "readonly": true},
+    {"name": "kotak_quotes", "domain": "market", "mode": "quotes", "readonly": true},
+    {"name": "kotak_scrip_master", "domain": "market", "mode": "scrip_master", "readonly": true}
+  ],
+  "blocked_remote_tool_patterns": [
+    "place_order",
+    "modify_order",
+    "cancel_order",
+    "exit_cover",
+    "exit_bracket"
+  ]
+}

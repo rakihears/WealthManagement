@@ -1,0 +1,514 @@
+﻿========== DIAGNOSTIC TIMESTAMP ==========
+2026-12-06 16:22:07 +05:30
+========== SYSTEM INFORMATION ==========
+
+
+Manufacturer              : LENOVO
+Model                     : 83DF
+TotalPhysicalMemory       : 34070192128
+NumberOfProcessors        : 1
+NumberOfLogicalProcessors : 32
+
+
+
+
+
+
+Manufacturer      : LENOVO
+SMBIOSBIOSVersion : N0CN35WW
+ReleaseDate       : 17-04-2026 05:30:00
+
+
+
+
+
+
+Caption        : Microsoft Windows 11 Home
+Version        : 10.0.26300
+BuildNumber    : 26300
+OSArchitecture : 64-bit
+LastBootUpTime : 24-11-2026 14:34:19
+
+
+
+
+========== PROCESSOR ==========
+
+
+Name                      : Intel(R) Core(TM) i9-14900HX
+NumberOfCores             : 24
+NumberOfLogicalProcessors : 32
+MaxClockSpeed             : 2200
+CurrentClockSpeed         : 2200
+LoadPercentage            : 15
+PowerManagementSupported  : False
+
+
+
+
+========== MEMORY & PAGEFILE ==========
+
+
+TotalVisibleMemorySize : 33271672
+FreePhysicalMemory     : 9936464
+TotalVirtualMemorySize : 59486072
+FreeVirtualMemory      : 21400128
+
+
+
+
+
+
+Name              : C:\pagefile.sys
+AllocatedBaseSize : 25600
+CurrentUsage      : 338
+PeakUsage         : 1956
+
+
+
+
+========== DISK SPACE & HEALTH ==========
+
+DeviceID VolumeName  SizeGB FreeGB FreePct
+-------- ----------  ------ ------ -------
+C:       Windows-SSD 951.65 165.63    17.4
+D:       Data        953.85 508.86    53.3
+
+
+
+========== GPU ==========
+
+
+Name           : NVIDIA GeForce RTX 4070 Laptop GPU
+DriverVersion  : 32.0.15.9597
+DriverDate     : 17-03-2026 05:30:00
+VideoProcessor : NVIDIA GeForce RTX 4070 Laptop GPU
+Status         : OK
+AdapterRAM     : 4293918720
+
+Name           : Intel(R) UHD Graphics
+DriverVersion  : 32.0.101.6881
+DriverDate     : 10-06-2025 05:30:00
+VideoProcessor : Intel(R) RaptorLake-S Mobile Graphics Controller
+Status         : OK
+AdapterRAM     : 2147479552
+
+
+
+
+========== AUDIO DEVICES ==========
+
+Status  Class         FriendlyName                                        InstanceId                                                                                             
+------  -----         ------------                                        ----------                                                                                             
+OK      MEDIA         Nahimic VAD                                         SWD\DRIVERENUM\{741A2100-1023-11E9-B56E-0800200C9A66}#NAHIMIC_XVAD&6&1D342B52&0                        
+OK      MEDIA         Microsoft Streaming Service Proxy                   SW\{96E080C7-143C-11D1-B40F-00A0C9223196}\{3C0D501A-140B-11D1-B40F-00A0C9223196}                       
+OK      MEDIA         Realtek(R) Audio                                    INTELAUDIO\FUNC_01&VEN_10EC&DEV_0257&SUBSYS_17AA3C22&REV_1000\5&F1E1048&0&0001DIF_000A&UIF_0000        
+OK      MEDIA         Nahimic Easy Surround device                        SWD\DRIVERENUM\{741A2100-1023-11E9-B56E-0800200C9A66}#NAHIMIC_BTLINK&6&1D342B52&0                      
+Unknown MEDIA         Soundcore Sport X10                                 BTHENUM\{0000110B-0000-1000-8000-00805F9B34FB}_LOCALMFG&0002\7&8B00BEC&1&B038E23F0591_C00000000        
+OK      MEDIA         Nahimic mirroring device                            SWD\DRIVERENUM\{741A2100-1023-11E9-B56E-0800200C9A66}#NAHIMIC_MIRRORING&6&1D342B52&0                   
+Unknown MEDIA         Echo Show 8-B6C                                     BTHENUM\{0000110B-0000-1000-8000-00805F9B34FB}_VID&00010171_PID&01C0\7&8B00BEC&1&90235B280B4D_C00000000
+Unknown MEDIA         LE_WH-XB900N Hands-Free                             BTHHFENUM\BTHHFPAUDIO\8&2D9A1EC1&1&97                                                                  
+Unknown MEDIA         LE_WH-XB900N                                        BTHENUM\{0000110B-0000-1000-8000-00805F9B34FB}_VID&0002054C_PID&0CDC\7&8B00BEC&1&94DB56841294_C00000000
+Unknown MEDIA         PLT V8200 Series Hands-Free                         BTHHFENUM\BTHHFPAUDIO\8&1E64E9D7&0&97                                                                  
+Unknown AudioEndpoint Speakers (Echo Show 8-B6C)                          SWD\MMDEVAPI\{0.0.0.00000000}.{00A5B29B-7693-4970-9E9D-C7B3210C6054}                                   
+Unknown MEDIA         Echo Show 8-B6C A2DP SNK                            BTHENUM\{0000110A-0000-1000-8000-00805F9B34FB}_VID&00010171_PID&01C0\7&8B00BEC&1&90235B280B4D_C00000000
+OK      AudioEndpoint Microphone Array (Realtek(R) Audio)                 SWD\MMDEVAPI\{0.0.1.00000000}.{9FE34A88-AE44-449B-B82F-3270F4548AFB}                                   
+Unknown MEDIA         Redmi Note 11 Pro+ 5G Hands-Free HF Audio           BTHHFENUM\BTHHFPAUDIO\8&130B9A0F&0&97                                                                  
+Unknown MEDIA         PLT V8200 Series                                    BTHENUM\{0000110B-0000-1000-8000-00805F9B34FB}_VID&00010055_PID&0147\7&8B00BEC&1&BCF2920C9388_C00000000
+Unknown MEDIA         Soundcore Sport X10 Hands-Free                      BTHHFENUM\BTHHFPAUDIO\8&24E0C157&2&97                                                                  
+Unknown AudioEndpoint Beyond TV (NVIDIA High Definition Audio)            SWD\MMDEVAPI\{0.0.0.00000000}.{F4CD8AB6-1472-4640-BEAD-16FA51EA7B42}                                   
+Unknown AudioEndpoint Digital Output ()                                   SWD\MMDEVAPI\{0.0.0.00000000}.{11C11812-6256-4959-8951-8474D4096A8C}                                   
+OK      MEDIA         NVIDIA Virtual Audio Device (Wave Extensible) (WDM) ROOT\UNNAMED_DEVICE\0000                                                                               
+OK      AudioEndpoint Speakers (Realtek(R) Audio)                         SWD\MMDEVAPI\{0.0.0.00000000}.{D61EAC50-98D3-49DD-847C-55661C689B91}                                   
+Unknown MEDIA         Microsoft Streaming Clock Proxy                     SW\{97EBAACC-95BD-11D0-A3EA-00A0C9223196}\{53172480-4791-11D0-A5D6-28DB04C10000}                       
+Unknown MEDIA         Redmi Note 11 Pro+ 5G A2DP SNK                      BTHENUM\{0000110A-0000-1000-8000-00805F9B34FB}_VID&0001038F_PID&1200\7&8B00BEC&1&74F2FA3E5D96_C00000000
+OK      MEDIA         NVIDIA High Definition Audio                        HDAUDIO\FUNC_01&VEN_10DE&DEV_00A6&SUBSYS_17AA3CF3&REV_1001\5&1D26AA7F&0&0001                           
+
+
+
+========== AUDIO DRIVER DETAILS ==========
+
+
+DeviceName    : Microsoft Streaming Service Proxy
+Manufacturer  : Microsoft
+DriverVersion : 10.0.26100.1
+DriverDate    : 21-06-2006 05:30:00
+InfName       : ksfilter.inf
+IsSigned      : True
+
+DeviceName    : NVIDIA Virtual Audio Device (Wave Extensible) (WDM)
+Manufacturer  : Microsoft
+DriverVersion : 4.65.0.12
+DriverDate    : 13-05-2025 05:30:00
+InfName       : oem148.inf
+IsSigned      : True
+
+DeviceName    : Audio Endpoint
+Manufacturer  : Microsoft
+DriverVersion : 10.0.26100.1
+DriverDate    : 31-03-2024 05:30:00
+InfName       : audioendpoint.inf
+IsSigned      : True
+
+DeviceName    : Audio Endpoint
+Manufacturer  : Microsoft
+DriverVersion : 10.0.26100.1
+DriverDate    : 31-03-2024 05:30:00
+InfName       : audioendpoint.inf
+IsSigned      : True
+
+DeviceName    : Nahimic VAD
+Manufacturer  : Nahimic
+DriverVersion : 1.1.4.0
+DriverDate    : 14-05-2024 05:30:00
+InfName       : oem234.inf
+IsSigned      : True
+
+DeviceName    : Nahimic mirroring device
+Manufacturer  : Nahimic
+DriverVersion : 2.0.5.0
+DriverDate    : 14-05-2024 05:30:00
+InfName       : oem205.inf
+IsSigned      : True
+
+DeviceName    : Nahimic Easy Surround device
+Manufacturer  : Nahimic
+DriverVersion : 2.0.4.0
+DriverDate    : 14-05-2024 05:30:00
+InfName       : oem87.inf
+IsSigned      : True
+
+DeviceName    : Realtek High Definition Audio(SST)
+Manufacturer  : Microsoft
+DriverVersion : 6.0.9597.1
+DriverDate    : 31-10-2023 05:30:00
+InfName       : oem4.inf
+IsSigned      : True
+
+DeviceName    : NVIDIA High Definition Audio
+Manufacturer  : Microsoft
+DriverVersion : 1.4.5.7
+DriverDate    : 12-01-2025 05:30:00
+InfName       : oem252.inf
+IsSigned      : True
+
+
+
+
+========== NETWORK / BLUETOOTH / USB / STORAGE DRIVERS (DPC SUSPECTS) ==========
+
+DeviceClass DeviceName                             Manufacturer                     DriverVersion    DriverDate          InfName       
+----------- ----------                             ------------                     -------------    ----------          -------       
+BLUETOOTH   Intel(R) Wireless Bluetooth(R)         Intel Corporation                23.120.0.4       02-10-2025 05:30:00 oem88.inf     
+DISPLAY     Intel(R) UHD Graphics                  Intel Corporation                32.0.101.6881    06-10-2025 05:30:00 oem165.inf    
+DISPLAY     NVIDIA GeForce RTX 4070 Laptop GPU     NVIDIA                           32.0.15.9597     17-03-2026 05:30:00 oem172.inf    
+NET         Intel(R) Wi-Fi 6E AX211 160MHz         Intel Corporation                23.120.0.3       02-06-2025 05:30:00 oem109.inf    
+NET         Microsoft Kernel Debug Network Adapter Microsoft                        10.0.26100.8521  21-06-2006 05:30:00 kdnic.inf     
+NET         Microsoft Wi-Fi Direct Virtual Adapter Microsoft                        10.0.26100.9818  21-06-2006 05:30:00 netvwifimp.inf
+NET         Microsoft Wi-Fi Direct Virtual Adapter Microsoft                        10.0.26100.9818  21-06-2006 05:30:00 netvwifimp.inf
+NET         Realtek PCIe GbE Family Controller     Realtek                          1168.14.613.2023 13-06-2023 05:30:00 oem16.inf     
+NET         Tailscale Tunnel                       WireGuard LLC                    0.14.0.0         13-10-2021 05:30:00 oem56.inf     
+NET         WAN Miniport (IKEv2)                   Microsoft                        10.0.26100.1     21-06-2006 05:30:00 netavpna.inf  
+NET         WAN Miniport (IP)                      Microsoft                        10.0.26100.1     21-06-2006 05:30:00 netrasa.inf   
+NET         WAN Miniport (IPv6)                    Microsoft                        10.0.26100.1     21-06-2006 05:30:00 netrasa.inf   
+NET         WAN Miniport (L2TP)                    Microsoft                        10.0.26100.1     21-06-2006 05:30:00 netrasa.inf   
+NET         WAN Miniport (Network Monitor)         Microsoft                        10.0.26100.1     21-06-2006 05:30:00 netrasa.inf   
+NET         WAN Miniport (PPPOE)                   Microsoft                        10.0.26100.1     21-06-2006 05:30:00 netrasa.inf   
+NET         WAN Miniport (PPTP)                    Microsoft                        10.0.26100.1     21-06-2006 05:30:00 netrasa.inf   
+NET         WAN Miniport (SSTP)                    Microsoft                        10.0.26100.1     21-06-2006 05:30:00 netsstpa.inf  
+SCSIADAPTER Microsoft Storage Spaces Controller    Microsoft                        10.0.26100.9974  21-06-2006 05:30:00 spaceport.inf 
+SCSIADAPTER Standard NVM Express Controller        Standard NVM Express Controller  10.0.26100.9974  21-06-2006 05:30:00 stornvme.inf  
+SCSIADAPTER Standard NVM Express Controller        Standard NVM Express Controller  10.0.26100.9974  21-06-2006 05:30:00 stornvme.inf  
+USB         USB Composite Device                   (Standard USB Host Controller)   10.0.26100.9818  21-06-2006 05:30:00 usb.inf       
+USB         USB Composite Device                   (Standard USB Host Controller)   10.0.26100.9818  21-06-2006 05:30:00 usb.inf       
+USB         USB Composite Device                   (Standard USB Host Controller)   10.0.26100.9818  21-06-2006 05:30:00 usb.inf       
+USB         USB Root Hub (USB 3.0)                 (Standard USB HUBs)              10.0.26100.9974  11-08-2026 05:30:00 usbhub3.inf   
+USB         USB xHCI Compliant Host Controller     Generic USB xHCI Host Controller 10.0.26100.9974  11-08-2026 05:30:00 usbxhci.inf   
+
+
+
+========== MOST RECENTLY UPDATED DRIVERS (TOP 25) ==========
+
+DriverDate          DeviceClass           DeviceName                                          DriverVersion   InfName     
+----------          -----------           ----------                                          -------------   -------     
+25-10-2026 05:30:00 SYSTEM                High Definition Audio Controller                    10.0.26100.9818 hdaudbus.inf
+25-08-2026 05:30:00 SYSTEM                Universal Device Client Device                      26.8.0.29       oem259.inf  
+11-08-2026 05:30:00 USB                   USB xHCI Compliant Host Controller                  10.0.26100.9974 usbxhci.inf 
+11-08-2026 05:30:00 USB                   USB Root Hub (USB 3.0)                              10.0.26100.9974 usbhub3.inf 
+29-07-2026 05:30:00 SOFTWARECOMPONENT     Universal Device Client Device Plugins              26.9.0.20       oem258.inf  
+16-06-2026 05:30:00 AUDIOPROCESSINGOBJECT Voice Clarity                                       1.0.4.7057      oem257.inf  
+19-05-2026 05:30:00 SYSTEM                Lenovo ACPI-Compliant Virtual Power Controller      15.11.30.14     oem254.inf  
+03-05-2026 05:30:00 SYSTEM                Lenovo Fn and function keys                         2.1.2602.8      oem12.inf   
+17-03-2026 05:30:00 DISPLAY               NVIDIA GeForce RTX 4070 Laptop GPU                  32.0.15.9597    oem172.inf  
+13-01-2026 05:30:00 SOFTWAREDEVICE        NVIDIA Platform Controllers and Framework           32.0.15.9531    oem244.inf  
+06-10-2025 05:30:00 DISPLAY               Intel(R) UHD Graphics                               32.0.101.6881   oem165.inf  
+02-10-2025 05:30:00 BLUETOOTH             Intel(R) Wireless Bluetooth(R)                      23.120.0.4      oem88.inf   
+04-09-2025 05:30:00 CAMERA                Integrated Camera                                   5.0.18.267      oem99.inf   
+02-06-2025 05:30:00 NET                   Intel(R) Wi-Fi 6E AX211 160MHz                      23.120.0.3      oem109.inf  
+23-05-2025 05:30:00 SYSTEM                Plug and Play Software Device Enumerator            10.0.26100.4202 swenum.inf  
+13-05-2025 05:30:00 MEDIA                 NVIDIA Virtual Audio Device (Wave Extensible) (WDM) 4.65.0.12       oem148.inf  
+15-04-2025 05:30:00 AUDIOPROCESSINGOBJECT Elevoc Audio Effects Component                      5.0.5.246       oem76.inf   
+15-04-2025 05:30:00 AUDIOPROCESSINGOBJECT Elevoc Audio Effects Component                      5.0.5.246       oem76.inf   
+12-01-2025 05:30:00 MEDIA                 NVIDIA High Definition Audio                        1.4.5.7         oem252.inf  
+14-10-2024 05:30:00 SYSTEM                Intel® Smart Sound Technology OED                   10.29.0.11516   oem20.inf   
+14-10-2024 05:30:00 SYSTEM                Intel® Smart Sound Technology BUS                   10.29.0.11516   oem117.inf  
+08-08-2024 05:30:00 AUDIOPROCESSINGOBJECT Nahimic APO 4                                       4.11.7.0        oem166.inf  
+21-06-2024 05:30:00 SOFTWARECOMPONENT     Intel(R) XTU Component Device                       7.14.2.14       oem105.inf  
+21-06-2024 05:30:00 SOFTWARECOMPONENT     Intel(R) XTU Component Device                       7.14.2.14       oem105.inf  
+21-06-2024 05:30:00 SOFTWARECOMPONENT     Intel(R) XTU Component Device                       7.14.2.14       oem105.inf  
+
+
+
+========== TOP CPU PROCESSES ==========
+
+Name                  Id    CPU_s RAM_MB Handles Threads PriorityClass
+----                  --    ----- ------ ------- ------- -------------
+firefox            16616 21642.67  594.2     374      38          Idle
+firefox            28652 10611.02  753.5    1107      78   AboveNormal
+firefox            24740  9062.66  841.4    3663     116        Normal
+audiodg            30548  8425.16   34.2    5104      31              
+firefox            39440   6885.7  543.8     349      32          Idle
+firefox            24556  1759.05  111.6     376      26        Normal
+firefox             5680  1234.55   23.5     202       6        Normal
+firefox            28752   791.06    599     322      31        Normal
+firefox            13888   413.25  363.2     461      42          Idle
+Antigravity IDE    25564   376.36  271.5     484      40        Normal
+Antigravity IDE    38552   371.59  162.1     917      73   AboveNormal
+msedgewebview2      9184   367.77  580.8     596      53          Idle
+firefox             9852   326.61  232.7     354      35          Idle
+firefox            48056   309.09  664.4     346      29          Idle
+firefox            31660   272.41  119.8     392      35   BelowNormal
+nvcontainer        13308   265.91   81.3     811      61        Normal
+msedgewebview2     45988   251.41  102.4    1730      59        Normal
+pyrefly            53816   217.64  911.8     197      46        Normal
+explorer           37776   183.03  431.5    6129     257        Normal
+firefox             7676   159.53  307.8     314      29          Idle
+WhatsApp.Root      26420   148.81  283.7    2112      39          Idle
+firefox            31488   143.05   22.3     281       9        Normal
+CrossDeviceService 15728   138.58  130.9    1391      27        Normal
+agy                53040   123.91  316.4    2332     239        Normal
+firefox            46060   102.97  203.3     347      35          Idle
+
+
+
+========== TOP MEMORY PROCESSES ==========
+
+Name                  Id RAM_MB Private_MB    CPU_s
+----                  -- ------ ----------    -----
+Memory Compression  4156 2826.5        8.3        0
+pyrefly            53816  911.8     3471.1   217.64
+firefox            24740  841.4      726.3  9062.66
+dwm                22536  783.2     1508.9        0
+firefox            28652  753.5      986.1 10611.03
+firefox            48056  664.4      875.5   309.09
+firefox            28752    599      595.9   791.06
+firefox            16616  594.2        688 21642.67
+msedgewebview2      9184  580.8      690.8   367.77
+firefox            39440  543.8      764.7   6885.7
+firefox            50096  493.2      513.3    86.53
+firefox            17088    462      392.3     44.5
+explorer           37776  431.5      725.7   183.03
+MsMpEng             6128  410.1      607.8        0
+ChatGPT Classic    53452  405.4      323.2    25.81
+firefox            13888  363.2      308.1   413.25
+Antigravity IDE    33844  326.3      400.1     92.7
+agy                53040  316.4      330.5   123.91
+firefox             7676  307.8      285.9   159.53
+WhatsApp.Root      26420  283.7        139   148.81
+Antigravity IDE    41140  272.7      271.8    51.98
+Antigravity IDE    25564  271.5      220.9   376.36
+firefox             9852  232.7      241.9   326.61
+ChatGPT Classic    18240  211.4      148.6     8.73
+firefox            46060  203.3      197.5   102.97
+
+
+
+========== AUDIO & MULTIMEDIA SERVICES ==========
+
+Name                          DisplayName                                 Status StartType
+----                          -----------                                 ------ ---------
+ApxSvc                        Windows Virtual Audio Device Proxy Service Stopped    Manual
+AudioEndpointBuilder          Windows Audio Endpoint Builder             Running Automatic
+Audiosrv                      Windows Audio                              Running Automatic
+BluetoothUserService_1c48257a Bluetooth User Support Service_1c48257a    Stopped    Manual
+BTAGService                   Bluetooth Audio Gateway Service            Running    Manual
+BthAvctpSvc                   AVCTP service                              Running    Manual
+bthserv                       Bluetooth Support Service                  Running    Manual
+IntelAudioService             Intel(R) Audio Service                     Running Automatic
+NahimicService                Nahimic service                            Running Automatic
+QWAVE                         Quality Windows Audio Video Experience     Running    Manual
+RtkAudioUniversalService      Realtek Audio Universal Service            Running Automatic
+webthreatdefsvc               Web Threat Defense Service                 Running    Manual
+webthreatdefusersvc_1c48257a  Web Threat Defense User Service_1c48257a   Running Automatic
+
+
+
+========== POWER CONFIGURATION ==========
+Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)
+The following sleep states are available on this system:
+    Standby (S3)
+    Hibernate
+    Fast Startup
+
+The following sleep states are not available on this system:
+    Standby (S1)
+	The system firmware does not support this standby state.
+
+    Standby (S2)
+	The system firmware does not support this standby state.
+
+    Standby (S0 Low Power Idle)
+	The system firmware does not support this standby state.
+
+    Hybrid Sleep
+	The hypervisor does not support this standby state.
+
+========== RECENT WINDOWS UPDATES ==========
+
+HotFixID  InstalledOn         Description    
+--------  -----------         -----------    
+KB5132061 24-11-2026 00:00:00 Security Update
+KB5132688 15-11-2026 00:00:00 Security Update
+KB5127694 15-10-2026 00:00:00 Update         
+KB5121794 15-10-2026 00:00:00 Update         
+KB5054156 31-10-2025 00:00:00 Update         
+
+
+
+========== RECENT SYSTEM ERRORS & WARNINGS (14 DAYS) ==========
+
+
+TimeCreated      : 30-11-2026 11:04:04
+ProviderName     : Microsoft-Windows-Kernel-Processor-Power
+Id               : 37
+LevelDisplayName : Warning
+Message          : The speed of processor 29 in group 0 is being limited by system firmware. The processor has been in this reduced performance state for 505651 seconds since the last report.
+
+TimeCreated      : 30-11-2026 11:04:04
+ProviderName     : Microsoft-Windows-Kernel-Processor-Power
+Id               : 37
+LevelDisplayName : Warning
+Message          : The speed of processor 27 in group 0 is being limited by system firmware. The processor has been in this reduced performance state for 505651 seconds since the last report.
+
+TimeCreated      : 30-11-2026 11:04:04
+ProviderName     : Microsoft-Windows-Kernel-Processor-Power
+Id               : 37
+LevelDisplayName : Warning
+Message          : The speed of processor 30 in group 0 is being limited by system firmware. The processor has been in this reduced performance state for 505651 seconds since the last report.
+
+TimeCreated      : 30-11-2026 11:04:04
+ProviderName     : Microsoft-Windows-Kernel-Processor-Power
+Id               : 37
+LevelDisplayName : Warning
+Message          : The speed of processor 26 in group 0 is being limited by system firmware. The processor has been in this reduced performance state for 505651 seconds since the last report.
+
+TimeCreated      : 30-11-2026 11:04:04
+ProviderName     : Microsoft-Windows-Kernel-Processor-Power
+Id               : 37
+LevelDisplayName : Warning
+Message          : The speed of processor 31 in group 0 is being limited by system firmware. The processor has been in this reduced performance state for 505651 seconds since the last report.
+
+TimeCreated      : 30-11-2026 11:04:04
+ProviderName     : Microsoft-Windows-Kernel-Processor-Power
+Id               : 37
+LevelDisplayName : Warning
+Message          : The speed of processor 25 in group 0 is being limited by system firmware. The processor has been in this reduced performance state for 505651 seconds since the last report.
+
+TimeCreated      : 30-11-2026 11:04:04
+ProviderName     : Microsoft-Windows-Kernel-Processor-Power
+Id               : 37
+LevelDisplayName : Warning
+Message          : The speed of processor 28 in group 0 is being limited by system firmware. The processor has been in this reduced performance state for 505651 seconds since the last report.
+
+TimeCreated      : 30-11-2026 11:04:04
+ProviderName     : Microsoft-Windows-Kernel-Processor-Power
+Id               : 37
+LevelDisplayName : Warning
+Message          : The speed of processor 19 in group 0 is being limited by system firmware. The processor has been in this reduced performance state for 505651 seconds since the last report.
+
+TimeCreated      : 30-11-2026 11:04:04
+ProviderName     : Microsoft-Windows-Kernel-Processor-Power
+Id               : 37
+LevelDisplayName : Warning
+Message          : The speed of processor 18 in group 0 is being limited by system firmware. The processor has been in this reduced performance state for 505651 seconds since the last report.
+
+TimeCreated      : 30-11-2026 11:04:04
+ProviderName     : Microsoft-Windows-Kernel-Processor-Power
+Id               : 37
+LevelDisplayName : Warning
+Message          : The speed of processor 17 in group 0 is being limited by system firmware. The processor has been in this reduced performance state for 505651 seconds since the last report.
+
+TimeCreated      : 30-11-2026 11:04:04
+ProviderName     : Microsoft-Windows-Kernel-Processor-Power
+Id               : 37
+LevelDisplayName : Warning
+Message          : The speed of processor 21 in group 0 is being limited by system firmware. The processor has been in this reduced performance state for 505651 seconds since the last report.
+
+TimeCreated      : 30-11-2026 11:04:04
+ProviderName     : Microsoft-Windows-Kernel-Processor-Power
+Id               : 37
+LevelDisplayName : Warning
+Message          : The speed of processor 20 in group 0 is being limited by system firmware. The processor has been in this reduced performance state for 505651 seconds since the last report.
+
+
+
+
+========== RECENT APPLICATION AUDIO/MEDIA CRASHES (14 DAYS) ==========
+
+
+TimeCreated      : 05-12-2026 20:00:26
+ProviderName     : Application Error
+Id               : 1000
+LevelDisplayName : Error
+Message          : Faulting application name: copilotapphost.exe, version: 158.0.28.0, time stamp: 0x6b05f4cd
+                   Faulting module name: copilotapphost.exe, version: 158.0.28.0, time stamp: 0x6b05f4cd
+                   Exception code: 0xc0000409
+                   Fault offset: 0x0000000000330662
+                   Faulting process id: 0x3C1C
+                   Faulting application start time: 0x1DD83B5E2041A8A
+                   Faulting application path: C:\Program Files (x86)\Microsoft\Copilot\Application\undocked_copilot\copilotapphost.exe
+                   Faulting module path: C:\Program Files (x86)\Microsoft\Copilot\Application\undocked_copilot\copilotapphost.exe
+                   Report Id: 126527ad-a7c5-43bb-a1bc-3c8d38bf6d89
+                   Faulting package full name: Microsoft.MicrosoftOfficeHub_158.0.4370.45_neutral__8wekyb3d8bbwe
+                   Faulting package-relative application ID: Microsoft.MicrosoftOfficeHub
+
+
+
+
+========== LIVE PERFORMANCE SNAPSHOT (5s) ==========
+
+Path                                                        CookedValue
+----                                                        -----------
+\\lenovo\processor(_total)\% processor time            21.7733107467029
+\\lenovo\processor(_total)\% dpc time                 0.193040576868339
+\\lenovo\processor(_total)\% interrupt time           0.482581675574813
+\\lenovo\memory\available mbytes                                   9356
+\\lenovo\memory\pages/sec                              8.89824324949606
+\\lenovo\physicaldisk(_total)\avg. disk queue length 0.0615289659698283
+\\lenovo\processor(_total)\% processor time            18.1321383829105
+\\lenovo\processor(_total)\% dpc time                 0.140662237970008
+\\lenovo\processor(_total)\% interrupt time           0.609558771137507
+\\lenovo\memory\available mbytes                                   9270
+\\lenovo\memory\pages/sec                              3.83964527821062
+\\lenovo\physicaldisk(_total)\avg. disk queue length 0.0157916600967312
+\\lenovo\processor(_total)\% processor time            6.79473155184999
+\\lenovo\processor(_total)\% dpc time                 0.190894159934726
+\\lenovo\processor(_total)\% interrupt time           0.286346126855136
+\\lenovo\memory\available mbytes                                   9242
+\\lenovo\memory\pages/sec                                             0
+\\lenovo\physicaldisk(_total)\avg. disk queue length 0.0206046646553271
+\\lenovo\processor(_total)\% processor time            21.0324849255106
+\\lenovo\processor(_total)\% dpc time                 0.385212297209585
+\\lenovo\processor(_total)\% interrupt time            1.44452392659163
+\\lenovo\memory\available mbytes                                   9340
+\\lenovo\memory\pages/sec                              8.87643557852909
+\\lenovo\physicaldisk(_total)\avg. disk queue length 0.0170259437223008
+\\lenovo\processor(_total)\% processor time            20.2102600128314
+\\lenovo\processor(_total)\% dpc time                 0.144892299164218
+\\lenovo\processor(_total)\% interrupt time           0.482987519360353
+\\lenovo\memory\available mbytes                                   9350
+\\lenovo\memory\pages/sec                              16.8153922165506
+\\lenovo\physicaldisk(_total)\avg. disk queue length 0.0444038316930736
+
+
+

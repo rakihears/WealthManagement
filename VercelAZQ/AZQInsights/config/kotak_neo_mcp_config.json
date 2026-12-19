@@ -1,0 +1,107 @@
+{
+  "server": "kotak_neo",
+  "version": "1.3.0",
+  "mode": "strict_read_only",
+  "zero_money_transactions": true,
+  "data_source": {
+    "active": "kotak_neo",
+    "available": [
+      "kotak_neo",
+      "kite_mcp"
+    ],
+    "fallback_to_demo": true
+  },
+  "chart_data_source": {
+    "active": "kotak_neo",
+    "available": [
+      "kotak_neo",
+      "kite",
+      "yahoo_finance",
+      "google_finance"
+    ],
+    "fallback_to_yahoo": true
+  },
+  "telemetry": {
+    "log_api_calls": true,
+    "log_file": "AZQInsights/logs/api_calls.jsonl",
+    "redact_headers": [
+      "Authorization",
+      "Auth",
+      "Sid",
+      "api_key",
+      "x-api-key"
+    ]
+  },
+  "rest_api": {
+    "base_url": "https://mis.kotaksecurities.com",
+    "login_url": "https://mis.kotaksecurities.com/login/1.0/tradeApiLogin",
+    "validate_url": "https://mis.kotaksecurities.com/login/1.0/tradeApiValidate",
+    "neo_fin_key": "neotradeapi",
+    "timeout_seconds": 15.0
+  },
+  "mcp": {
+    "remote_url": "https://neo.kotaksecurities.com/mcp-server/mcp",
+    "local_server_name": "kotak-neo-readonly",
+    "transport": "stdio"
+  },
+  "tool_permissions": {
+    "session": {
+      "default": "allow",
+      "allowed_modes": [
+        "status",
+        "totp_login",
+        "totp_validate",
+        "logout"
+      ],
+      "blocked_modes": []
+    },
+    "portfolio": {
+      "default": "allow",
+      "allowed_modes": [
+        "holdings",
+        "positions",
+        "limits",
+        "margin_check"
+      ],
+      "blocked_modes": []
+    },
+    "orders": {
+      "default": "deny",
+      "allowed_modes": [
+        "list",
+        "history",
+        "trades"
+      ],
+      "blocked_modes": [
+        "place",
+        "modify",
+        "cancel",
+        "exit_cover",
+        "exit_bracket"
+      ]
+    },
+    "market": {
+      "default": "allow",
+      "allowed_modes": [
+        "quotes",
+        "ltp",
+        "ohlc",
+        "depth",
+        "scrip_master",
+        "search_instruments"
+      ],
+      "blocked_modes": []
+    },
+    "mcp_bridge": {
+      "default": "allow",
+      "allowed_modes": [
+        "list_tools",
+        "call_readonly_tool",
+        "config_snippet"
+      ],
+      "blocked_modes": [
+        "call_mutation_tool"
+      ]
+    }
+  }
+}

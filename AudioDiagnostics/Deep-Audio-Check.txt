@@ -1,0 +1,640 @@
+﻿========== DEEP AUDIO & SYSTEM CHECK ==========
+2026-12-06 16:24:01 +05:30
+========== BATTERY & POWER SOURCE ==========
+
+
+Name                     : L22D4PC0
+Status                   : OK
+BatteryStatus            : 2
+EstimatedChargeRemaining : 80
+
+
+
+
+========== PROCESSOR POWER SETTINGS (ACTIVE SCHEME) ==========
+
+>     Power Setting GUID: 893dee8e-2bef-41e0-89c6-b55d0929964c  (Minimum processor state)
+        GUID Alias: PROCTHROTTLEMIN
+        Minimum Possible Setting: 0x00000000
+        Maximum Possible Setting: 0x00000064
+>     Current AC Power Setting Index: 0x00000005
+>     Current DC Power Setting Index: 0x00000005
+  
+>     Power Setting GUID: bc5038f7-23e0-4960-96da-33abaf5935ec  (Maximum processor state)
+        GUID Alias: PROCTHROTTLEMAX
+        Minimum Possible Setting: 0x00000000
+        Maximum Possible Setting: 0x00000064
+>     Current AC Power Setting Index: 0x00000064
+>     Current DC Power Setting Index: 0x00000064
+  
+
+
+
+========== USB & PCIe POWER SETTINGS ==========
+Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)
+  GUID Alias: SCHEME_BALANCED
+  Subgroup GUID: 2a737441-1930-4402-8d77-b2bebba308a3  (USB settings)
+    Power Setting GUID: 48e6b7a6-50f5-4782-a5d4-53bb8f07e226  (USB selective suspend setting)
+      Possible Setting Index: 000
+      Possible Setting Friendly Name: Disabled
+      Possible Setting Index: 001
+      Possible Setting Friendly Name: Enabled
+    Current AC Power Setting Index: 0x00000001
+    Current DC Power Setting Index: 0x00000001
+
+
+Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)
+  GUID Alias: SCHEME_BALANCED
+  Subgroup GUID: 501a4d13-42af-4429-9fd1-a8218c268e20  (PCI Express)
+    GUID Alias: SUB_PCIEXPRESS
+    Power Setting GUID: ee12f906-d277-404b-b6da-e5fa1a576df5  (Link State Power Management)
+      GUID Alias: ASPM
+      Possible Setting Index: 000
+      Possible Setting Friendly Name: Off
+      Possible Setting Index: 001
+      Possible Setting Friendly Name: Moderate power savings
+      Possible Setting Index: 002
+      Possible Setting Friendly Name: Maximum power savings
+    Current AC Power Setting Index: 0x00000002
+    Current DC Power Setting Index: 0x00000002
+
+
+========== SYSTEM EVENTS (NON-THROTTLE ERRORS/WARNINGS, 14 DAYS) ==========
+
+
+TimeCreated      : 06-12-2026 16:21:49
+ProviderName     : Microsoft-Windows-DistributedCOM
+Id               : 10016
+LevelDisplayName : Warning
+Message          : The application-specific permission settings do not grant Local Activation permission for the COM Server application with CLSID 
+                   {8BC3F05E-D86B-11D0-A075-00C04FB68820}
+                    and APPID 
+                   {8BC3F05E-D86B-11D0-A075-00C04FB68820}
+                    to the user Lenovo\lenov SID (S-1-5-21-4250288384-295957421-1012520086-1001) from address LocalHost (Using LRPC) running in the application container Unavailable SID 
+                   (S-1-15-2-3904730658-2702183203-1518328675-1880966785-3927598259-4071528283-1318253630). This security permission can be modified using the Component Services administrative tool.
+
+TimeCreated      : 06-12-2026 16:15:53
+ProviderName     : Microsoft-Windows-DistributedCOM
+Id               : 10016
+LevelDisplayName : Warning
+Message          : The application-specific permission settings do not grant Local Activation permission for the COM Server application with CLSID 
+                   {2593F8B9-4EAF-457C-B68A-50F6B8EA6B54}
+                    and APPID 
+                   {15C20B67-12E7-4BB6-92BB-7AFF07997402}
+                    to the user Lenovo\lenov SID (S-1-5-21-4250288384-295957421-1012520086-1001) from address LocalHost (Using LRPC) running in the application container OpenAI.ChatGPT-Desktop_1.2026.190.0_x64__2p2nqsd0c76g0 SID (Unavailable). This 
+                   security permission can be modified using the Component Services administrative tool.
+
+TimeCreated      : 06-12-2026 16:05:49
+ProviderName     : Microsoft-Windows-DistributedCOM
+Id               : 10016
+LevelDisplayName : Warning
+Message          : The application-specific permission settings do not grant Local Activation permission for the COM Server application with CLSID 
+                   {8BC3F05E-D86B-11D0-A075-00C04FB68820}
+                    and APPID 
+                   {8BC3F05E-D86B-11D0-A075-00C04FB68820}
+                    to the user Lenovo\lenov SID (S-1-5-21-4250288384-295957421-1012520086-1001) from address LocalHost (Using LRPC) running in the application container Unavailable SID 
+                   (S-1-15-2-2034283098-2252572593-1072577386-2659511007-3245387615-27016815-3920691934). This security permission can be modified using the Component Services administrative tool.
+
+TimeCreated      : 06-12-2026 16:05:49
+ProviderName     : Microsoft-Windows-DistributedCOM
+Id               : 10016
+LevelDisplayName : Warning
+Message          : The application-specific permission settings do not grant Local Activation permission for the COM Server application with CLSID 
+                   {8BC3F05E-D86B-11D0-A075-00C04FB68820}
+                    and APPID 
+                   {8BC3F05E-D86B-11D0-A075-00C04FB68820}
+                    to the user Lenovo\lenov SID (S-1-5-21-4250288384-295957421-1012520086-1001) from address LocalHost (Using LRPC) running in the application container Unavailable SID 
+                   (S-1-15-2-2034283098-2252572593-1072577386-2659511007-3245387615-27016815-3920691934). This security permission can be modified using the Component Services administrative tool.
+
+TimeCreated      : 06-12-2026 16:05:49
+ProviderName     : Microsoft-Windows-DistributedCOM
+Id               : 10016
+LevelDisplayName : Warning
+Message          : The application-specific permission settings do not grant Local Activation permission for the COM Server application with CLSID 
+                   {8BC3F05E-D86B-11D0-A075-00C04FB68820}
+                    and APPID 
+                   {8BC3F05E-D86B-11D0-A075-00C04FB68820}
+                    to the user Lenovo\lenov SID (S-1-5-21-4250288384-295957421-1012520086-1001) from address LocalHost (Using LRPC) running in the application container Unavailable SID 
+                   (S-1-15-2-2034283098-2252572593-1072577386-2659511007-3245387615-27016815-3920691934). This security permission can be modified using the Component Services administrative tool.
+
+TimeCreated      : 06-12-2026 16:05:48
+ProviderName     : Microsoft-Windows-DistributedCOM
+Id               : 10016
+LevelDisplayName : Warning
+Message          : The application-specific permission settings do not grant Local Activation permission for the COM Server application with CLSID 
+                   {8BC3F05E-D86B-11D0-A075-00C04FB68820}
+                    and APPID 
+                   {8BC3F05E-D86B-11D0-A075-00C04FB68820}
+                    to the user Lenovo\lenov SID (S-1-5-21-4250288384-295957421-1012520086-1001) from address LocalHost (Using LRPC) running in the application container Unavailable SID 
+                   (S-1-15-2-2034283098-2252572593-1072577386-2659511007-3245387615-27016815-3920691934). This security permission can be modified using the Component Services administrative tool.
+
+TimeCreated      : 06-12-2026 14:46:11
+ProviderName     : Microsoft-Windows-DistributedCOM
+Id               : 10016
+LevelDisplayName : Warning
+Message          : The application-specific permission settings do not grant Local Activation permission for the COM Server application with CLSID 
+                   {8BC3F05E-D86B-11D0-A075-00C04FB68820}
+                    and APPID 
+                   {8BC3F05E-D86B-11D0-A075-00C04FB68820}
+                    to the user Lenovo\lenov SID (S-1-5-21-4250288384-295957421-1012520086-1001) from address LocalHost (Using LRPC) running in the application container Unavailable SID 
+                   (S-1-15-2-2660442258-2389458086-3889798587-3033258634-3082206070-1295545766-3673717959). This security permission can be modified using the Component Services administrative tool.
+
+TimeCreated      : 06-12-2026 14:46:11
+ProviderName     : Microsoft-Windows-DistributedCOM
+Id               : 10016
+LevelDisplayName : Warning
+Message          : The application-specific permission settings do not grant Local Activation permission for the COM Server application with CLSID 
+                   {8BC3F05E-D86B-11D0-A075-00C04FB68820}
+                    and APPID 
+                   {8BC3F05E-D86B-11D0-A075-00C04FB68820}
+                    to the user Lenovo\lenov SID (S-1-5-21-4250288384-295957421-1012520086-1001) from address LocalHost (Using LRPC) running in the application container Unavailable SID 
+                   (S-1-15-2-2660442258-2389458086-3889798587-3033258634-3082206070-1295545766-3673717959). This security permission can be modified using the Component Services administrative tool.
+
+TimeCreated      : 06-12-2026 14:33:42
+ProviderName     : Microsoft-Windows-DistributedCOM
+Id               : 10016
+LevelDisplayName : Warning
+Message          : The application-specific permission settings do not grant Local Activation permission for the COM Server application with CLSID 
+                   {2593F8B9-4EAF-457C-B68A-50F6B8EA6B54}
+                    and APPID 
+                   {15C20B67-12E7-4BB6-92BB-7AFF07997402}
+                    to the user Lenovo\lenov SID (S-1-5-21-4250288384-295957421-1012520086-1001) from address LocalHost (Using LRPC) running in the application container Unavailable SID (Unavailable). This security permission can be modified using 
+                   the Component Services administrative tool.
+
+TimeCreated      : 06-12-2026 01:39:56
+ProviderName     : Microsoft-Windows-WindowsUpdateClient
+Id               : 20
+LevelDisplayName : Error
+Message          : Installation Failure: Windows failed to install the following update with error 0x80073D02: 9NZVDKPMR9RD-Mozilla.Firefox.
+
+TimeCreated      : 05-12-2026 22:21:26
+ProviderName     : Microsoft-Windows-DistributedCOM
+Id               : 10016
+LevelDisplayName : Warning
+Message          : The application-specific permission settings do not grant Local Activation permission for the COM Server application with CLSID 
+                   {2593F8B9-4EAF-457C-B68A-50F6B8EA6B54}
+                    and APPID 
+                   {15C20B67-12E7-4BB6-92BB-7AFF07997402}
+                    to the user Lenovo\lenov SID (S-1-5-21-4250288384-295957421-1012520086-1001) from address LocalHost (Using LRPC) running in the application container Unavailable SID (Unavailable). This security permission can be modified using 
+                   the Component Services administrative tool.
+
+TimeCreated      : 05-12-2026 21:23:07
+ProviderName     : Tcpip
+Id               : 4205
+LevelDisplayName : Warning
+Message          : Autoconfigured route limit has been reached. No further autoconfigured routes will be added until the interface is reconnected.
+
+TimeCreated      : 05-12-2026 21:09:17
+ProviderName     : Tcpip
+Id               : 4205
+LevelDisplayName : Warning
+Message          : Autoconfigured route limit has been reached. No further autoconfigured routes will be added until the interface is reconnected.
+
+TimeCreated      : 05-12-2026 20:57:40
+ProviderName     : Tcpip
+Id               : 4205
+LevelDisplayName : Warning
+Message          : Autoconfigured route limit has been reached. No further autoconfigured routes will be added until the interface is reconnected.
+
+TimeCreated      : 05-12-2026 20:06:51
+ProviderName     : Microsoft-Windows-WindowsUpdateClient
+Id               : 20
+LevelDisplayName : Error
+Message          : Installation Failure: Windows failed to install the following update with error 0x80073D02: 9NZVDKPMR9RD-Mozilla.Firefox.
+
+TimeCreated      : 05-12-2026 20:05:52
+ProviderName     : Microsoft-Windows-DistributedCOM
+Id               : 10016
+LevelDisplayName : Warning
+Message          : The application-specific permission settings do not grant Local Activation permission for the COM Server application with CLSID 
+                   {2593F8B9-4EAF-457C-B68A-50F6B8EA6B54}
+                    and APPID 
+                   {15C20B67-12E7-4BB6-92BB-7AFF07997402}
+                    to the user Lenovo\lenov SID (S-1-5-21-4250288384-295957421-1012520086-1001) from address LocalHost (Using LRPC) running in the application container 5319275A.WhatsAppDesktop_2.2647.101.0_x64__cv1g1gvanyjgm SID (Unavailable). 
+                   This security permission can be modified using the Component Services administrative tool.
+
+TimeCreated      : 05-12-2026 20:04:56
+ProviderName     : Microsoft-Windows-DNS-Client
+Id               : 1023
+LevelDisplayName : Error
+Message          : Name resolution policy table has been corrupted. DNS resolution will fail until it is fixed. Contact your network administrator. For more information: read policy table for rule {4B879645-68C2-4A62-91F4-E0DFCDAC5D46} failed with 
+                   error 0x57
+
+TimeCreated      : 05-12-2026 20:03:56
+ProviderName     : Microsoft-Windows-DistributedCOM
+Id               : 10016
+LevelDisplayName : Warning
+Message          : The application-specific permission settings do not grant Local Activation permission for the COM Server application with CLSID 
+                   {6B3B8D23-FA8D-40B9-8DBD-B950333E2C52}
+                    and APPID 
+                   {4839DDB7-58C2-48F5-8283-E1D1807D0D7D}
+                    to the user NT AUTHORITY\LOCAL SERVICE SID (S-1-5-19) from address LocalHost (Using LRPC) running in the application container Unavailable SID (Unavailable). This security permission can be modified using the Component Services 
+                   administrative tool.
+
+TimeCreated      : 05-12-2026 20:03:56
+ProviderName     : Microsoft-Windows-DistributedCOM
+Id               : 10016
+LevelDisplayName : Warning
+Message          : The application-specific permission settings do not grant Local Activation permission for the COM Server application with CLSID 
+                   {6B3B8D23-FA8D-40B9-8DBD-B950333E2C52}
+                    and APPID 
+                   {4839DDB7-58C2-48F5-8283-E1D1807D0D7D}
+                    to the user NT AUTHORITY\LOCAL SERVICE SID (S-1-5-19) from address LocalHost (Using LRPC) running in the application container Unavailable SID (Unavailable). This security permission can be modified using the Component Services 
+                   administrative tool.
+
+TimeCreated      : 05-12-2026 20:03:14
+ProviderName     : winsrvext
+Id               : 100
+LevelDisplayName : Warning
+Message          : Process C:\Program Files\TigerVNC server\winvnc4.exe is delaying system shutdown after 5016 milliseconds.
+
+TimeCreated      : 05-12-2026 20:03:08
+ProviderName     : Microsoft-Windows-DistributedCOM
+Id               : 10010
+LevelDisplayName : Error
+Message          : The server {A463FCB9-6B1C-4E0D-A80B-A2CA7999E25D} did not register with DCOM within the required timeout.
+
+TimeCreated      : 05-12-2026 20:03:06
+ProviderName     : Microsoft-Windows-DistributedCOM
+Id               : 10001
+LevelDisplayName : Error
+Message          : Unable to start a DCOM Server: {297FDBDE-595D-4083-82B1-768BEE65F6C9} as Unavailable/Unavailable. The error:
+                   "2147958031"
+                   Happened while starting this command:
+                   "C:\Program Files\WindowsApps\Microsoft.WidgetsPlatformRuntime_1.6.23.0_x64__8wekyb3d8bbwe\WidgetService\WidgetService.exe" -RegisterProcessAsComServer -Embedding
+
+TimeCreated      : 05-12-2026 20:03:06
+ProviderName     : Microsoft-Windows-DistributedCOM
+Id               : 10001
+LevelDisplayName : Error
+Message          : Unable to start a DCOM Server: {297FDBDE-595D-4083-82B1-768BEE65F6C9} as Unavailable/Unavailable. The error:
+                   "2147958031"
+                   Happened while starting this command:
+                   "C:\Program Files\WindowsApps\Microsoft.WidgetsPlatformRuntime_1.6.23.0_x64__8wekyb3d8bbwe\WidgetService\WidgetService.exe" -RegisterProcessAsComServer -Embedding
+
+TimeCreated      : 05-12-2026 20:03:05
+ProviderName     : Microsoft-Windows-DistributedCOM
+Id               : 10001
+LevelDisplayName : Error
+Message          : Unable to start a DCOM Server: {6FA05A24-B1DF-4155-909E-7B424F2D2BB5} as Unavailable/Unavailable. The error:
+                   "2147958031"
+                   Happened while starting this command:
+                   "C:\Program Files\WindowsApps\Microsoft.WidgetsPlatformRuntime_1.6.23.0_x64__8wekyb3d8bbwe\WidgetService\WidgetService.exe" -RegisterProcessAsComServer -Embedding
+
+TimeCreated      : 05-12-2026 20:03:05
+ProviderName     : Microsoft-Windows-DistributedCOM
+Id               : 10001
+LevelDisplayName : Error
+Message          : Unable to start a DCOM Server: {297FDBDE-595D-4083-82B1-768BEE65F6C9} as Unavailable/Unavailable. The error:
+                   "2147958031"
+                   Happened while starting this command:
+                   "C:\Program Files\WindowsApps\Microsoft.WidgetsPlatformRuntime_1.6.23.0_x64__8wekyb3d8bbwe\WidgetService\WidgetService.exe" -RegisterProcessAsComServer -Embedding
+
+TimeCreated      : 05-12-2026 20:03:05
+ProviderName     : Microsoft-Windows-DistributedCOM
+Id               : 10001
+LevelDisplayName : Error
+Message          : Unable to start a DCOM Server: {297FDBDE-595D-4083-82B1-768BEE65F6C9} as Unavailable/Unavailable. The error:
+                   "2147958031"
+                   Happened while starting this command:
+                   "C:\Program Files\WindowsApps\Microsoft.WidgetsPlatformRuntime_1.6.23.0_x64__8wekyb3d8bbwe\WidgetService\WidgetService.exe" -RegisterProcessAsComServer -Embedding
+
+TimeCreated      : 05-12-2026 20:03:05
+ProviderName     : Microsoft-Windows-DistributedCOM
+Id               : 10001
+LevelDisplayName : Error
+Message          : Unable to start a DCOM Server: {6FA05A24-B1DF-4155-909E-7B424F2D2BB5} as Unavailable/Unavailable. The error:
+                   "2147958031"
+                   Happened while starting this command:
+                   "C:\Program Files\WindowsApps\Microsoft.WidgetsPlatformRuntime_1.6.23.0_x64__8wekyb3d8bbwe\WidgetService\WidgetService.exe" -RegisterProcessAsComServer -Embedding
+
+TimeCreated      : 05-12-2026 20:01:53
+ProviderName     : Microsoft-Windows-WindowsUpdateClient
+Id               : 20
+LevelDisplayName : Error
+Message          : Installation Failure: Windows failed to install the following update with error 0x80073D02: 9P5Z076K079H-MicrosoftCorporationII.WinAppRuntime.Singleton.
+
+TimeCreated      : 05-12-2026 20:01:15
+ProviderName     : Microsoft-Windows-Time-Service
+Id               : 134
+LevelDisplayName : Warning
+Message          : NtpClient was unable to set a manual peer to use as a time source because of DNS resolution error on 'time.windows.com,0x9'. NtpClient will try again in 15 minutes and double the reattempt interval thereafter. The error was: No 
+                   such host is known. (0x80072AF9)
+
+TimeCreated      : 05-12-2026 20:00:03
+ProviderName     : Microsoft-Windows-Time-Service
+Id               : 134
+LevelDisplayName : Warning
+Message          : NtpClient was unable to set a manual peer to use as a time source because of DNS resolution error on 'time.windows.com,0x9'. NtpClient will try again in 15 minutes and double the reattempt interval thereafter. The error was: No 
+                   such host is known. (0x80072AF9)
+
+TimeCreated      : 05-12-2026 20:00:02
+ProviderName     : Microsoft-Windows-Time-Service
+Id               : 134
+LevelDisplayName : Warning
+Message          : NtpClient was unable to set a manual peer to use as a time source because of DNS resolution error on 'time.windows.com,0x9'. NtpClient will try again in 15 minutes and double the reattempt interval thereafter. The error was: No 
+                   such host is known. (0x80072AF9)
+
+TimeCreated      : 05-12-2026 10:10:08
+ProviderName     : Microsoft-Windows-WindowsUpdateClient
+Id               : 20
+LevelDisplayName : Error
+Message          : Installation Failure: Windows failed to install the following update with error 0x80073D02: 9NKSQGP7F2NH-5319275A.WhatsAppDesktop.
+
+TimeCreated      : 04-12-2026 16:12:06
+ProviderName     : Microsoft-Windows-WindowsUpdateClient
+Id               : 20
+LevelDisplayName : Error
+Message          : Installation Failure: Windows failed to install the following update with error 0x80073D02: 9NTXGKQ8P7N0-MicrosoftWindows.CrossDevice.
+
+TimeCreated      : 04-12-2026 12:19:36
+ProviderName     : Microsoft-Windows-WindowsUpdateClient
+Id               : 20
+LevelDisplayName : Error
+Message          : Installation Failure: Windows failed to install the following update with error 0x80073D02: 9NKSQGP7F2NH-5319275A.WhatsAppDesktop.
+
+TimeCreated      : 04-12-2026 12:18:53
+ProviderName     : Microsoft-Windows-WindowsUpdateClient
+Id               : 20
+LevelDisplayName : Error
+Message          : Installation Failure: Windows failed to install the following update with error 0x80073D02: 9NMPJ99VJBWV-Microsoft.YourPhone.
+
+TimeCreated      : 04-12-2026 12:18:50
+ProviderName     : Microsoft-Windows-WindowsUpdateClient
+Id               : 20
+LevelDisplayName : Error
+Message          : Installation Failure: Windows failed to install the following update with error 0x80073D02: 9NTXGKQ8P7N0-MicrosoftWindows.CrossDevice.
+
+TimeCreated      : 03-12-2026 19:43:09
+ProviderName     : Schannel
+Id               : 36882
+LevelDisplayName : Error
+Message          : The certificate received from the remote server was issued by an untrusted certificate authority. Because of this, none of the data contained in the certificate can be validated. The TLS connection request has failed. The attached 
+                   data contains the server certificate.
+                    The SSPI client process is svchost[WpnService] (PID: 6160).
+
+TimeCreated      : 03-12-2026 19:43:06
+ProviderName     : Schannel
+Id               : 36882
+LevelDisplayName : Error
+Message          : The certificate received from the remote server was issued by an untrusted certificate authority. Because of this, none of the data contained in the certificate can be validated. The TLS connection request has failed. The attached 
+                   data contains the server certificate.
+                    The SSPI client process is svchost[WpnService] (PID: 6160).
+
+TimeCreated      : 03-12-2026 19:43:03
+ProviderName     : Microsoft-Windows-Time-Service
+Id               : 134
+LevelDisplayName : Warning
+Message          : NtpClient was unable to set a manual peer to use as a time source because of DNS resolution error on 'time.windows.com,0x9'. NtpClient will try again in 15 minutes and double the reattempt interval thereafter. The error was: No 
+                   such host is known. (0x80072AF9)
+
+TimeCreated      : 03-12-2026 19:43:00
+ProviderName     : Tcpip
+Id               : 4205
+LevelDisplayName : Warning
+Message          : Autoconfigured route limit has been reached. No further autoconfigured routes will be added until the interface is reconnected.
+
+
+
+
+========== KERNEL-PROCESSOR-POWER SUMMARY (14 DAYS) ==========
+
+Count Name
+----- ----
+   48 37  
+   96 55  
+
+
+
+========== WINDOWS AUDIO OPERATIONAL LOGS (14 DAYS) ==========
+--- Microsoft-Windows-Audio/Operational ---
+
+--- Microsoft-Windows-Audio/PlaybackManager ---
+
+--- Microsoft-Windows-Audio/CaptureMonitor ---
+
+========== AUDIODG.EXE LOADED MODULES (APOs / DLLs) ==========
+
+
+Id                  : 30548
+CPU                 : 8427.375
+WorkingSet64        : 37572608
+PrivateMemorySize64 : 284782592
+HandleCount         : 5297
+ThreadCount         : 35
+PriorityClass       : 
+StartTime           : 03-12-2026 10:36:36
+
+
+
+
+
+========== MMCSS SYSTEM PROFILE REGISTRY ==========
+
+
+NetworkThrottlingIndex : 10
+SystemResponsiveness   : 20
+PSPath                 : Microsoft.PowerShell.Core\Registry::HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows 
+                         NT\CurrentVersion\Multimedia\SystemProfile
+PSParentPath           : Microsoft.PowerShell.Core\Registry::HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows 
+                         NT\CurrentVersion\Multimedia
+PSChildName            : SystemProfile
+PSDrive                : HKLM
+PSProvider             : Microsoft.PowerShell.Core\Registry
+
+
+
+
+
+
+Affinity            : 0
+Background Only     : True
+Clock Rate          : 10000
+GPU Priority        : 8
+Priority            : 6
+Scheduling Category : Medium
+SFIO Priority       : Normal
+PSPath              : Microsoft.PowerShell.Core\Registry::HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows 
+                      NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Audio
+PSParentPath        : Microsoft.PowerShell.Core\Registry::HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows 
+                      NT\CurrentVersion\Multimedia\SystemProfile\Tasks
+PSChildName         : Audio
+PSDrive             : HKLM
+PSProvider          : Microsoft.PowerShell.Core\Registry
+
+
+
+
+
+
+Affinity            : 0
+Background Only     : False
+Clock Rate          : 10000
+GPU Priority        : 8
+Priority            : 1
+Scheduling Category : High
+SFIO Priority       : Normal
+PSPath              : Microsoft.PowerShell.Core\Registry::HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows 
+                      NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Pro Audio
+PSParentPath        : Microsoft.PowerShell.Core\Registry::HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows 
+                      NT\CurrentVersion\Multimedia\SystemProfile\Tasks
+PSChildName         : Pro Audio
+PSDrive             : HKLM
+PSProvider          : Microsoft.PowerShell.Core\Registry
+
+
+
+
+========== AUDIO ENDPOINTS & APOs (ACTIVE RENDER) ==========
+Active Endpoint: {d61eac50-98d3-49dd-847c-55661c689b91} (DeviceState=1)
+  Prop {b3f8fa53-0004-438e-9003-51a46e139bfc},15: 65 0 0 0 1 0 0 0 233 7 10 0 5 0 31 0 21 0 11 0 51 0 186 3
+  Prop {a45c254e-df1c-4efd-8020-67d146a850e0},2: Speakers
+  Prop {b3f8fa53-0004-438e-9003-51a46e139bfc},6: Realtek(R) Audio
+  Prop {b3f8fa53-0004-438e-9003-51a46e139bfc},2: {1}.INTELAUDIO\FUNC_01&VEN_10EC&DEV_0257&SUBSYS_17AA3C22&REV_1000\5&F1E1048&0&0001DIF_000A&UIF_0000
+  Prop {a45c254e-df1c-4efd-8020-67d146a850e0},24: INTELAUDIO
+  Prop {b3f8fa53-0004-438e-9003-51a46e139bfc},0: 1
+  Prop {b3f8fa53-0004-438e-9003-51a46e139bfc},24: 11 0 0 0 1 0 0 0 0 0 0 0
+  Prop {b3f8fa53-0004-438e-9003-51a46e139bfc},27: 11 0 0 0 1 0 0 0 0 0 0 0
+  Prop {b3f8fa53-0004-438e-9003-51a46e139bfc},20: 65539
+  Prop {b3f8fa53-0004-438e-9003-51a46e139bfc},43: 65 0 0 0 1 0 0 0 1 0 2 0 123 0 50 0 125 0 46 0 92 0 92 0 63 0 92 0 105 0 110 0 116 0 101 0 108 0 97 0 117 0 100 0 105 0 111 0 35 0 102 0 117 0 110 0 99 0 95 0 48 0 49 0 38 0 118 0 101 0 110 0 95 0 49 0 48 0 101 0 99 0 38 0 100 0 101 0 118 0 95 0 48 0 50 0 53 0 55 0 38 0 115 0 117 0 98 0 115 0 121 0 115 0 95 0 49 0 55 0 97 0 97 0 51 0 99 0 50 0 50 0 38 0 114 0 101 0 118 0 95 0 49 0 48 0 48 0 48 0 35 0 53 0 38 0 102 0 49 0 101 0 49 0 48 0 52 0 56 0 38 0 48 0 38 0 48 0 48 0 48 0 49 0 100 0 105 0 102 0 95 0 48 0 48 0 48 0 97 0 38 0 117 0 105 0 102 0 95 0 48 0 48 0 48 0 48 0 35 0 123 0 54 0 57 0 57 0 52 0 97 0 100 0 48 0 52 0 45 0 57 0 51 0 101 0 102 0 45 0 49 0 49 0 100 0 48 0 45 0 97 0 51 0 99 0 99 0 45 0 48 0 48 0 97 0 48 0 99 0 57 0 50 0 50 0 51 0 49 0 57 0 54 0 125 0 92 0 114 0 101 0 97 0 114 0 108 0 105 0 110 0 101 0 111 0 117 0 116 0 119 0 97 0 118 0 101 0 115 0 115 0 116 0 95 0 99 0 50 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  Prop {b3f8fa53-0004-438e-9003-51a46e139bfc},22: 11 0 0 0 1 0 0 0 255 255 0 0
+  Prop {b3f8fa53-0004-438e-9003-51a46e139bfc},23: 131073
+  Prop {b3f8fa53-0004-438e-9003-51a46e139bfc},19: 65538
+  FxProp {0f8412d3-dc5c-4db3-b174-dc47a859435c},0: 1
+  FxProp {d04e05a6-594b-4fb6-a80d-01af5eed7d1d},0: {00000000-0000-0000-0000-000000000000}
+  FxProp {d04e05a6-594b-4fb6-a80d-01af5eed7d1d},13: {670173E3-78CF-11E5-A837-0800200C9A66}
+  FxProp {d04e05a6-594b-4fb6-a80d-01af5eed7d1d},14: {670173E4-78CF-11E5-A837-0800200C9A66} {A296D363-EE83-4af9-9BE7-729C1296150A} {001897D5-ADD1-4C31-90FD-34B06B8E7EE4}
+  FxProp {d04e05a6-594b-4fb6-a80d-01af5eed7d1d},15: {670173E5-78CF-11E5-A837-0800200C9A66} {A29EB043-6CE2-4ee2-B38C-F58719E0D88F}
+  FxProp {d04e05a6-594b-4fb6-a80d-01af5eed7d1d},19: {670173E3-78CF-11E5-A837-0800200C9A66}
+  FxProp {d04e05a6-594b-4fb6-a80d-01af5eed7d1d},20: {670173E4-78CF-11E5-A837-0800200C9A66}
+  FxProp {d3993a3f-99c2-4402-b5ec-a92a0367664b},11: {C18E2F7E-933D-4965-B7D1-1EEF228D2AF3} {4780004E-7133-41D8-8C74-660DADD2C0EE} {B26FEB0D-EC94-477C-9494-D1AB8E753F6E}
+  FxProp {d3993a3f-99c2-4402-b5ec-a92a0367664b},12: {C18E2F7E-933D-4965-B7D1-1EEF228D2AF3} {4780004E-7133-41D8-8C74-660DADD2C0EE} {B26FEB0D-EC94-477C-9494-D1AB8E753F6E}
+  FxProp {d3993a3f-99c2-4402-b5ec-a92a0367664b},5: {C18E2F7E-933D-4965-B7D1-1EEF228D2AF3} {4780004E-7133-41D8-8C74-660DADD2C0EE} {B26FEB0D-EC94-477C-9494-D1AB8E753F6E}
+  FxProp {d3993a3f-99c2-4402-b5ec-a92a0367664b},6: {C18E2F7E-933D-4965-B7D1-1EEF228D2AF3} {98951333-B9CD-48B1-A0A3-FF40682D73F7} {4780004E-7133-41D8-8C74-660DADD2C0EE} {B26FEB0D-EC94-477C-9494-D1AB8E753F6E}
+  FxProp {d3993a3f-99c2-4402-b5ec-a92a0367664b},7: {C18E2F7E-933D-4965-B7D1-1EEF228D2AF3}
+  FxProp {9c119480-ddc2-4954-a150-5bd240d454ad},7: 11 0 0 0 1 0 0 0 255 255 0 0
+  FxProp {670173e3-78cf-11e5-a837-0800200c9a66},100: SWD\DRIVERENUM\{741A2100-1023-11E9-B56E-0800200C9A66}#AVOLUTE_NH4APO&6&1D342B52&0
+  FxProp {670173e4-78cf-11e5-a837-0800200c9a66},100: SWD\DRIVERENUM\{741A2100-1023-11E9-B56E-0800200C9A66}#AVOLUTE_NH4APO&6&1D342B52&0
+  FxProp {670173e5-78cf-11e5-a837-0800200c9a66},100: SWD\DRIVERENUM\{741A2100-1023-11E9-B56E-0800200C9A66}#AVOLUTE_NH4APO&6&1D342B52&0
+  FxProp {001897d5-add1-4c31-90fd-34b06b8e7ee4},100: SWD\DRIVERENUM\{A882D99B-2BB1-484C-B438-A24B8B506686}#ELEVOCAPO&6&1D342B52&0
+  FxProp {3BA0CD54-830F-4551-A6EB-F3EAB68E3700},1: 0
+  FxProp {3BA0CD54-830F-4551-A6EB-F3EAB68E3700},2: 0
+  FxProp {3BA0CD54-830F-4551-A6EB-F3EAB68E3700},4: 0
+  FxProp {3BA0CD54-830F-4551-A6EB-F3EAB68E3700},5: 0
+  FxProp {3BA0CD54-830F-4551-A6EB-F3EAB68E3700},6: 1
+  FxProp {3BA0CD54-830F-4551-A6EB-F3EAB68E3700},7: 65 0 0 0 80 1 0 0 0 0 0 0 0 0 0 0 0 0 128 63 0 0 128 63 0 0 128 63 0 0 0 0 0 0 0 0 156 255 255 255 156 255 255 255 0 0 0 0 154 153 153 62 0 0 150 67 0 0 0 63 0 0 22 67 51 51 243 64 0 64 156 69 0 0 72 66 154 153 153 62 1 0 0 0 0 0 0 0 192 93 0 0 0 0 0 0 0 0 0 0 0 0 128 63 0 0 128 63 0 0 128 63 0 0 0 0 0 0 0 0 156 255 255 255 156 255 255 255 0 0 0 0 154 153 153 62 0 0 150 67 0 0 0 63 0 0 22 67 51 51 243 64 0 64 156 69 0 0 72 66 154 153 153 62 1 0 0 0 0 0 0 0 192 93 0 0 0 0 0 0 0 0 0 0 0 0 128 63 0 0 128 63 0 0 128 63 0 0 0 0 0 0 0 0 156 255 255 255 156 255 255 255 0 0 0 0 154 153 153 62 0 0 150 67 0 0 0 63 0 0 22 67 51 51 243 64 0 64 156 69 0 0 72 66 154 153 153 62 1 0 0 0 0 0 0 0 192 93 0 0 0 0 0 0 0 0 0 0 0 0 128 63 0 0 128 63 0 0 128 63 0 0 0 0 0 0 0 0 156 255 255 255 156 255 255 255 0 0 0 0 154 153 153 62 0 0 150 67 0 0 0 63 0 0 22 67 51 51 243 64 0 64 156 69 0 0 72 66 154 153 153 62 1 0 0 0 0 0 0 0 192 93 0 0
+  FxProp {3BA0CD54-830F-4551-A6EB-F3EAB68E3700},9: 100
+  FxProp {B6AF177A-F166-475A-86A6-E7A85186321D},18: 15
+  FxProp {B6AF177A-F166-475A-86A6-E7A85186321D},20: 400
+  FxProp {B6AF177A-F166-475A-86A6-E7A85186321D},19: 2
+  FxProp {2B24BE42-A892-11DC-8314-0800200C9A66},4: 0
+  FxProp {B6AF177A-F166-475A-86A6-E7A85186321D},16: 0
+  FxProp {B6AF177A-F166-475A-86A6-E7A85186321D},17: 0
+  FxProp {B6AF177A-F166-475A-86A6-E7A85186321D},21: 12
+  FxProp {3BA0CD54-830F-4551-A6EB-F3EAB68E3700},11: 0
+  FxProp {72B15E15-37F8-4EC0-8695-7A3BBCDB2847},1: 0
+  FxProp {3BA0CD54-830F-4551-A6EB-F3EAB68E3700},12: 0
+  FxProp {4B361010-DEF7-43A1-A5DC-071D955B62F7},31: 0
+  FxProp {4B361010-DEF7-43A1-A5DC-071D955B62F7},17: 0
+  FxProp {0D94A8ED-FD91-48A1-A1F8-3BFF9B154815},0: 400
+  FxProp {0D94A8ED-FD91-48A1-A1F8-3BFF9B154815},1: 12
+  FxProp {3BA0CD54-830F-4551-A6EB-F3EAB68E3700},14: 0
+  FxProp {0D94A8ED-FD91-48A1-A1F8-3BFF9B154815},2: 400
+  FxProp {0547889B-EF4E-4801-86AC-80EF1D19D680},0: 0
+  FxProp {E0A941A0-88A2-4DF5-8D6B-DD20BB06E8FB},4: 0
+  FxProp {4B361010-DEF7-43A1-A5DC-071D955B62F7},18: 6
+  FxProp {4B361010-DEF7-43A1-A5DC-071D955B62F7},34: 2
+  FxProp {0D94A8ED-FD91-48A1-A1F8-3BFF9B154815},4: 0
+  FxProp {584FE707-F40B-4EE7-952C-74D8A06411BC},0: 0
+  FxProp {2B24BE42-A892-11DC-8314-0800200C9A66},90: 0
+  FxProp {2B24BE42-A892-11DC-8314-0800200C9A66},91: 0
+  FxProp {F169111C-3CC4-429B-ADC6-2A1B5D7EE21A},0: 0
+  FxProp {4B361010-DEF7-43A1-A5DC-071D955B62F7},32: 7
+  FxProp {4B361010-DEF7-43A1-A5DC-071D955B62F7},33: 12
+  FxProp {0547889B-EF4E-4801-86AC-80EF1D19D680},3: 0
+  FxProp {0547889B-EF4E-4801-86AC-80EF1D19D680},4: 0
+  FxProp {0547889B-EF4E-4801-86AC-80EF1D19D680},2: 0
+  FxProp {4B361010-DEF7-43A1-A5DC-071D955B62F7},23: 3 0 0 0 1 0 0 0 0 0 0 0
+  FxProp {0547889B-EF4E-4801-86AC-80EF1D19D680},1: 0
+  FxProp {E0A941A0-88A2-4DF5-8D6B-DD20BB06E8FB},1: 0
+  FxProp {07B93A42-C29C-4DF7-8899-64E4754F119A},0: 0
+  FxProp {07B93A42-C29C-4DF7-8899-64E4754F119A},1: 0
+  FxProp {07B93A42-C29C-4DF7-8899-64E4754F119A},2: 0
+  FxProp {C1665354-E352-4BF1-8B4B-4A941ABFC6EF},0: 0
+  FxProp {C1665354-E352-4BF1-8B4B-4A941ABFC6EF},1: 0
+  FxProp {4B361010-DEF7-43A1-A5DC-071D955B62F7},12: 0
+  FxProp {911DFF54-0B79-4E96-B3DE-577F235B619B},0: 0
+  FxProp {911DFF54-0B79-4E96-B3DE-577F235B619B},1: 0
+  FxProp {3BA0CD54-830F-4551-A6EB-F3EAB68E3700},20: 0
+  FxProp {0D94A8ED-FD91-48A1-A1F8-3BFF9B154815},3: 0
+  FxProp {3BA0CD54-830F-4551-A6EB-F3EAB68E3700},21: 0
+  FxProp {3BA0CD54-830F-4551-A6EB-F3EAB68E3700},22: 0
+  FxProp {2B24BE42-A892-11DC-8314-0800200C9A66},31: 0
+  FxProp {3BA0CD54-830F-4551-A6EB-F3EAB68E3700},26: 0
+  FxProp {3BA0CD54-830F-4551-A6EB-F3EAB68E3700},25: 0
+  FxProp {C5AF30D4-9BC3-45F2-9AA0-D2116ACC1932},0: 0
+  FxProp {CE6393DF-40C6-4EBB-ACE0-4E6885C00BCC},0: 0
+  FxProp {CE6393DF-40C6-4EBB-ACE0-4E6885C00BCC},1: 0
+  FxProp {E427A037-76F2-4722-85EB-F6FC87439E8F},0: 0
+  FxProp {3BA0CD54-830F-4551-A6EB-F3EAB68E3700},27: 0
+  FxProp {911DFF54-0B79-4E96-B3DE-577F235B619B},11: 0
+  FxProp {3BA0CD54-830F-4551-A6EB-F3EAB68E3700},32: 0
+  FxProp {911DFF54-0B79-4E96-B3DE-577F235B619B},1601: 0
+  FxProp {911DFF54-0B79-4E96-B3DE-577F235B619B},1602: 0
+  FxProp {911DFF54-0B79-4E96-B3DE-577F235B619B},1603: 0
+  FxProp {911DFF54-0B79-4E96-B3DE-577F235B619B},1699: 0
+  FxProp {911DFF54-0B79-4E96-B3DE-577F235B619B},1701: 0
+  FxProp {911DFF54-0B79-4E96-B3DE-577F235B619B},1702: 0
+  FxProp {911DFF54-0B79-4E96-B3DE-577F235B619B},1703: 0
+  FxProp {911DFF54-0B79-4E96-B3DE-577F235B619B},1799: 0
+  FxProp {911DFF54-0B79-4E96-B3DE-577F235B619B},1801: 0
+  FxProp {911DFF54-0B79-4E96-B3DE-577F235B619B},1802: 0
+  FxProp {911DFF54-0B79-4E96-B3DE-577F235B619B},1803: 0
+  FxProp {911DFF54-0B79-4E96-B3DE-577F235B619B},1899: 0
+  FxProp {83F774AE-6AD4-4737-98CC-6092E12453CC},8: 0
+  FxProp {B578DBFD-4069-4DC5-BB23-41337EA1A635},0: 0
+  FxProp {3BA0CD54-830F-4551-A6EB-F3EAB68E3700},38: 0
+  FxProp {911DFF54-0B79-4E96-B3DE-577F235B619B},21: 0
+  FxProp {2C3C5316-286A-4B00-AD7D-26D89F22C011},78: 0
+  FxProp {C09326BA-AAC8-4D9F-8E5F-EA9A45A975B3},0: 0
+  FxProp {83F774AE-6AD4-4737-98CC-6092E12453CC},18: 0
+  FxProp {83F774AE-6AD4-4737-98CC-6092E12453CC},19: 0
+  FxProp {83F774AE-6AD4-4737-98CC-6092E12453CC},20: 0
+  FxProp {83F774AE-6AD4-4737-98CC-6092E12453CC},21: 0
+  FxProp {911DFF54-0B79-4E96-B3DE-577F235B619B},20: 0
+  FxProp {5C47F96B-2770-4969-BD8D-B3BDE8FC75FF},0: 0
+  FxProp {5C47F96B-2770-4969-BD8D-B3BDE8FC75FF},1: 0
+  FxProp {5C47F96B-2770-4969-BD8D-B3BDE8FC75FF},2: 0
+  FxProp {4C588C22-6944-45FC-B2AF-F63262777351},0: 0
+  FxProp {4C588C22-6944-45FC-B2AF-F63262777351},1: 0
+  FxProp {C34EF349-30AD-4948-8EB5-E778BB242E1B},0: 4294967295
+  FxProp {C34EF349-30AD-4948-8EB5-E778BB242E1B},1: 0
+  FxProp {3BA0CD54-830F-4551-A6EB-F3EAB68E3700},43: 0
+  FxProp {3BA0CD54-830F-4551-A6EB-F3EAB68E3700},44: 0
+  FxProp {3BA0CD54-830F-4551-A6EB-F3EAB68E3700},45: 0
+  FxProp {3BA0CD54-830F-4551-A6EB-F3EAB68E3700},46: 0
+  FxProp {E9914457-331A-41B5-88A9-0E5930115576},0: 1
+  FxProp {3BA0CD54-830F-4551-A6EB-F3EAB68E3700},47: 0
+  FxProp {3BA0CD54-830F-4551-A6EB-F3EAB68E3700},48: 0
+  FxProp {2B24BE42-A892-11DC-8314-0800200C9A66},50: 0
+  FxProp {FE710D99-0EE4-4A3E-A109-7993BF8D6CCD},100: 0
+  FxProp {911DFF54-0B79-4E96-B3DE-577F235B619B},22: 0
+  FxProp {81B099FF-6040-4BC8-BB48-E1E89E345180},0: 0
+  FxProp {81B099FF-6040-4BC8-BB48-E1E89E345180},1: 0
+  FxProp {3BA0CD54-830F-4551-A6EB-F3EAB68E3700},49: 0
+  FxProp {3BA0CD54-830F-4551-A6EB-F3EAB68E3700},36: 0
+  FxProp {83F774AE-6AD4-4737-98CC-6092E12453CC},17: 0
+  FxProp {00123682-6AD4-4737-98CC-6092E12453CC},0: 0
+  FxProp {C34EF349-30AD-4948-8EB5-E778BB242E1B},2: 0
+  FxProp {3BA0CD54-830F-4551-A6EB-F3EAB68E3700},50: 0
+  FxProp {C34EF349-30AD-4948-8EB5-E778BB242E1B},3: 0
+  FxProp {83F774AE-6AD4-4737-98CC-6092E12453CC},22: 0
+  FxProp {170A6B80-875B-4235-9F63-563C631ECB14},0: 0
+  FxProp {FE710D99-0EE4-4A3E-A109-7993BF8D6CCD},18: 0
+  FxProp {83F774AE-6AD4-4737-98CC-6092E12453CC},23: 0
+  FxProp {83F774AE-6AD4-4737-98CC-6092E12453CC},24: 0
+  FxProp {3BA0CD54-830F-4551-A6EB-F3EAB68E3700},54: 0
+  FxProp {3BA0CD54-830F-4551-A6EB-F3EAB68E3700},55: 0
+  FxProp {3BA0CD54-830F-4551-A6EB-F3EAB68E3700},3: 65 0 0 0 164 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+========== THERMAL / HARDWARE ERRORS (WHEA) ==========
+

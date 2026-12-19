@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AZQScreener — Watchlist Intelligence & Wealth Evaluations</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/static/watchlist_ux.css?v=20261203_2">
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+    <script src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
+    <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+    <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="brand">
+            <span class="brand-badge">KITE MCP</span>
+            <div>
+                <h1>Watchlist Intelligence</h1>
+                <p class="subtitle">Strict Read-Only · 200-EMA, Intrinsic Value, Cyclical Timing &amp; Trade Plans</p>
+            </div>
+        </div>
+        <div class="topbar-actions">
+            <span class="safety-pill" title="Orders, GTT, and ATO mutations are strictly blocked">🔒 Zero-Transaction
+                Mode</span>
+            <a href="/screener" class="btn btn-secondary" style="text-decoration:none;background:#1e3a8a;color:#e0f2fe;border-color:#3b82f6;">📊 Breakout Screener</a>
+            <button class="btn btn-secondary" onclick="openConfigModal()">⚙ Chart Config</button>
+            <button class="btn btn-secondary" onclick="openIndicatorStudio()">ƒx Indicator Studio</button>
+            <button class="btn btn-secondary" onclick="createNewWatchlist()">+ Watchlist</button>
+            <button class="btn btn-primary" id="btn-refresh" onclick="loadAndEvaluate(true)">⟳ Refresh Live
+                Data</button>
+        </div>
+    </header>
+
+    <div class="tv-app-shell">
+        <main class="container main-stage">
+            <!-- KPI Strip -->
+            <section class="kpi-grid">
+                <div class="kpi-card">
+                    <span class="kpi-label">Loaded Symbols</span>
+                    <strong class="kpi-val" id="kpi-total">0</strong>
+                </div>
+                <div class="kpi-card">
+                    <span class="kpi-label">Safe / Undervalued</span>
+                    <strong class="kpi-val text-green" id="kpi-safe">0</strong>
+                </div>
+                <div class="kpi-card">
+                    <span class="kpi-label">Above 200-EMA</span>
+                    <strong class="kpi-val text-blue" id="kpi-ema200">0</strong>
+                </div>
+                <div class="kpi-card">
+                    <span class="kpi-label">Avg Margin of Safety</span>
+                    <strong class="kpi-val" id="kpi-mos">—</strong>
+                </div>
+                <div class="kpi-card">
+                    <span class="kpi-label">Planned Buys / Holds</span>
+                    <strong class="kpi-val text-amber" id="kpi-planned">0</strong>
+                </div>
+            </section>
+
+            <!-- Controls: View, Group, Filter, Sort -->
+            <section class="controls-bar">
+                <div class="control-group">
+                    <input type="text" id="filter-search" class="input"
+                        placeholder="Search symbol, name, sector, notes..." oninput="applyFiltersAndRender()">
+                    <select id="filter-valuation" class="select" onchange="applyFiltersAndRender()">
+                        <option value="ALL">All Valuations</option>
+                        <option value="safe">Safe / Undervalued</option>
+                        <option value="undervalued">Undervalued</option>
+                        <option value="fair">Fair Value</option>
+                        <option value="overvalued">Overvalued</option>
+                        <option value="high_risk">High Risk / Stretched</option>
+                    </select>
+                    <select id="filter-ema" class="select" onchange="applyFiltersAndRender()">
+                        <option value="ALL">200-EMA: All</option>
+                        <option value="ABOVE">Above 200-EMA</option>
+                        <option value="BELOW">Below 200-EMA</option>
+                    </select>
+                    <select id="filter-signal" class="select" onchange="applyFiltersAndRender()">
+                        <option value="ALL">All Signals</option>
+                        <option value="Buy">Buy</option>
+                        <option value="Accumulate">Accumulate</option>
+                        <option value="Hold">Hold</option>
+                        <option value="Sell">Sell</option>
+                        <option value="Watch">Watch</option>
+                    </select>
+                    <select id="filter-cycle" class="select" onchange="applyFiltersAndRender()">
+                        <option value="ALL">All Cycles</option>
+                        <option value="Cyclical">Cyclical</option>
+                        <option value="Deep Cyclical">Deep Cyclical</option>
+                        <option value="Semi-Cyclical">Semi-Cyclical</option>
+                        <option value="Defensive">Defensive</option>
+                    </select>
+                    <button class="btn btn-secondary btn-sm" onclick="resetAllFilters()"
+                        title="Reset Search &amp; Filters">✕ Reset</button>
+                </div>
+
+                <div class="control-group">
+                    <label class="ctrl-label">Group:</label>
+                    <select id="group-by" class="select" onchange="applyFiltersAndRender()">
+                        <option value="NONE">None</option>
+                        <option value="WATCHLIST">Watchlist</option>
+                        <option value="SECTOR">Sector</option>
+                        <option value="VALUATION">Valuation Tier</option>
+                        <option value="CYCLE_PHASE">Cycle Phase</option>
+                        <option value="SIGNAL">Trade Signal</option>
+                        <option value="EMA200">200-EMA Trend</option>
+                    </select>
+
+                    <label class="ctrl-label">Sort:</label>
+                    <select id="sort-by" class="select" onchange="applyFiltersAndRender()">
+                        <option value="symbol">Symbol</option>
+                        <option value="price">Price</option>
+                        <option value="change_percent">Day Chg %</option>
+                        <option value="ema_200_diff_pct">200-EMA Diff %</option>
+                        <option value="margin_of_safety_pct">Margin of Safety %</option>
+                        <option value="upside_pct">Intrinsic Upside %</option>
+                        <option value="drop_from_52w_high_pct">52W High Drop %</option>
+                    </select>
+                    <button class="btn btn-secondary btn-sm" id="sort-dir-btn" onclick="toggleSortDir()">↓ Desc</button>
+
+                    <div class="view-switcher">
+                        <button class="view-btn active" data-view="table" onclick="switchView('table')">Table</button>
+                        <button class="view-btn" data-view="map" onclick="switchView('map')">Map</button>
+                        <button class="view-btn" data-view="cards" onclick="switchView('cards')">Cards</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Multi-Chart Switcher Panel -->
+            <section class="chart-section" id="chart-section">
+                <div class="chart-header">
+                    <div class="chart-tabs">
+                        <button class="chart-tab active" data-chart="candlestick" onclick="switchChart('candlestick')"
+                            id="tab-candle-chart">Candlestick + Patterns</button>
+                        <button class="chart-tab" data-chart="heikin_ashi"
+                            onclick="switchChart('heikin_ashi')">Heikin-Ashi</button>
+                        <button class="chart-tab" data-chart="bollinger" onclick="switchChart('bollinger')">Bollinger
+                            (20,2)</button>
+                        <button class="chart-tab" data-chart="rsi" onclick="switchChart('rsi')">Candles +
+                            RSI(14)</button>
+                        <button class="chart-tab" data-chart="intrinsic" onclick="switchChart('intrinsic')">Price vs
+                            Intrinsic</button>
+                        <button class="chart-tab" data-chart="ema200" onclick="switchChart('ema200')">200-EMA
+                            Trend</button>
+                        <button class="chart-tab" data-chart="treemap" onclick="switchChart('treemap')">Sector
+                            Treemap</button>
+                        <button class="chart-tab" data-chart="sunburst" onclick="switchChart('sunburst')">Cycle
+                            Sunburst</button>
+                        <button class="chart-tab" data-chart="risk" onclick="switchChart('risk')">52W vs MoS
+                            Scatter</button>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                        <div class="tf-switcher" id="tf-switcher">
+                            <button class="tf-btn" data-iv="1m" data-tf="1m"
+                                onclick="setTimeframe('1m','1m')">1m</button>
+                            <button class="tf-btn" data-iv="5m" data-tf="5m"
+                                onclick="setTimeframe('5m','5m')">5m</button>
+                            <button class="tf-btn" data-iv="15m" data-tf="15m"
+                                onclick="setTimeframe('15m','15m')">15m</button>
+                            <button class="tf-btn" data-iv="60m" data-tf="1h"
+                                onclick="setTimeframe('1h','60m')">1H</button>
+                            <button class="tf-btn" data-iv="1d" data-tf="3m"
+                                onclick="setTimeframe('3m','1d')">3M</button>
+                            <button class="tf-btn" data-iv="1d" data-tf="6m"
+                                onclick="setTimeframe('6m','1d')">6M</button>
+                            <button class="tf-btn active" data-iv="1d" data-tf="1y"
+                                onclick="setTimeframe('1y','1d')">1Y</button>
+                            <button class="tf-btn" data-iv="1d" data-tf="2y"
+                                onclick="setTimeframe('2y','1d')">2Y</button>
+                            <button class="tf-btn" data-iv="1d" data-tf="5y"
+                                onclick="setTimeframe('5y','1d')">5Y</button>
+                            <button class="tf-btn" data-iv="1d" data-tf="10y"
+                                onclick="setTimeframe('10y','1d')">10Y</button>
+                            <button class="tf-btn" data-iv="1d" data-tf="max"
+                                onclick="setTimeframe('max','1d')">MAX</button>
+                        </div>
+                        <button class="btn btn-secondary btn-sm" id="btn-indicators-menu"
+                            onclick="openIndicatorsCatalog()">ƒx Indicators</button>
+                        <select id="chart-engine-select" class="select" style="padding:4px 8px;font-size:11.5px;font-weight:600;" onchange="setChartEngine(this.value)" title="Switch Charting Platform / Engine">
+                            <option value="lightweight">TradingView Lightweight</option>
+                            <option value="echarts">Apache ECharts</option>
+                            <option value="tradingview_widget">TradingView Widget</option>
+                            <option value="plotly">Plotly.js</option>
+                        </select>
+                        <div class="tf-switcher" title="Y-Axis Scale: Auto vs Log">
+                            <button class="tf-btn active" id="btn-scale-auto" onclick="setScaleMode('auto')">A</button>
+                            <button class="tf-btn" id="btn-scale-log" onclick="setScaleMode('log')">L</button>
+                        </div>
+                        <div class="tf-switcher" title="Multi-Chart Layout Panes">
+                            <button class="tf-btn active" id="btn-panes-1" onclick="setChartPanes(1)">1</button>
+                            <button class="tf-btn" id="btn-panes-2" onclick="setChartPanes(2)">2</button>
+                            <button class="tf-btn" id="btn-panes-4" onclick="setChartPanes(4)">4</button>
+                            <button class="tf-btn" id="btn-panes-6" onclick="setChartPanes(6)">6</button>
+                            <button class="tf-btn" id="btn-panes-add" onclick="setChartPanes(numChartPanes + 1)" title="Add Chart Pane">+Pane</button>
+                        </div>
+                        <button class="btn btn-secondary btn-sm" onclick="saveNamedSymbolLayout()"
+                            title="Save Named Drawings &amp; Indicators for Symbol">💾 Save</button>
+                        <div style="position:relative;">
+                            <button class="btn btn-secondary btn-sm" id="btn-load-layout"
+                                onclick="toggleLayoutsMenu(event)" title="Load Saved Named Layout">📂 Load ▾</button>
+                            <div id="layouts-popover" class="ind-popover hidden" style="right:0;width:240px;"
+                                onclick="event.stopPropagation()"></div>
+                        </div>
+                        <button class="btn btn-secondary btn-sm" onclick="saveChartDefaults()"
+                            title="Save current chart, timeframe &amp; scale as default">★ Default</button>
+                        <div class="tf-switcher" title="Chart Size: Collapse / Expand / Fullscreen">
+                            <button class="tf-btn" id="btn-chart-collapse" onclick="setChartLayout('collapsed')"
+                                title="Minimize / Collapse Chart">—</button>
+                            <button class="tf-btn active" id="btn-chart-normal" onclick="setChartLayout('normal')"
+                                title="Normal Height">▫</button>
+                            <button class="tf-btn" id="btn-chart-expand" onclick="setChartLayout('expanded')"
+                                title="Expand Chart">▭</button>
+                            <button class="tf-btn" id="btn-fullscreen" onclick="toggleChartFullscreen()"
+                                title="Fullscreen">⛶ Fullscreen</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TradingView-style Split: Left Vertical Drawing Rail + Hidden Object Tree + Chart Area -->
+                <div class="tv-workspace" id="tv-workspace">
+                    <aside class="tv-draw-rail" id="drawing-toolbar" title="Drawing Tools">
+                        <button class="rail-btn active" data-tool="none" onclick="setDrawTool('none')"
+                            title="Cursor (Click object to edit / drag)">↖</button>
+                        <button class="rail-btn" data-tool="hline" onclick="setDrawTool('hline')"
+                            title="Horizontal Line (S/R)">―</button>
+                        <button class="rail-btn" data-tool="vline" onclick="setDrawTool('vline')"
+                            title="Vertical Line (Cycle/Event)">│</button>
+                        <button class="rail-btn" data-tool="trendline" onclick="setDrawTool('trendline')"
+                            title="Trendline">╱</button>
+                        <button class="rail-btn" data-tool="ray" onclick="setDrawTool('ray')"
+                            title="Extended Ray">↗</button>
+                        <button class="rail-btn" data-tool="channel" onclick="setDrawTool('channel')"
+                            title="Parallel Channel">⫽</button>
+                        <button class="rail-btn" data-tool="fib" onclick="setDrawTool('fib')"
+                            title="Fib Retracement">☰</button>
+                        <button class="rail-btn" data-tool="box" onclick="setDrawTool('box')"
+                            title="Demand/Supply Zone Box">▭</button>
+                        <button class="rail-btn" data-tool="rr_long" onclick="setDrawTool('rr_long')"
+                            title="Risk:Reward Setup">⚖</button>
+                        <button class="rail-btn" data-tool="callout" onclick="setDrawTool('callout')"
+                            title="Text Callout Note">💬</button>
+                        <div class="rail-sep"></div>
+                        <input type="color" id="draw-color" value="#38bdf8" title="Stroke Color" class="rail-color">
+                        <select id="draw-style" class="rail-select" title="Line Style">
+                            <option value="solid">—</option>
+                            <option value="dashed">--</option>
+                            <option value="dotted">··</option>
+                        </select>
+                        <button class="rail-btn" id="btn-obj-tree" onclick="toggleObjectTree()"
+                            title="Object Tree (Hidden Tray)">📐</button>
+                        <button class="rail-btn" onclick="undoLastDrawing()" title="Undo Last Drawing">↶</button>
+                        <button class="rail-btn" onclick="clearAllDrawings()"
+                            title="Clear Unlocked Drawings">🗑</button>
+                    </aside>
+
+                    <!-- Hidden Object Tree Drawer -->
+                    <aside id="object-tree-drawer" class="obj-tree-drawer hidden">
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                            <strong style="font-size:11.5px;color:var(--blue);">OBJECT TREE</strong>
+                            <button class="btn-close" style="font-size:16px;" onclick="toggleObjectTree()">×</button>
+                        </div>
+                        <div id="object-tree-list" style="display:flex;flex-direction:column;gap:6px;overflow-y:auto;">
+                        </div>
+                    </aside>
+
+                    <div class="tv-chart-area">
+                        <div id="pattern-strip" class="pattern-strip"></div>
+                        <div id="draw-status-banner"
+                            style="display:none;font-size:11.5px;color:#38bdf8;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.35);padding:4px 10px;border-radius:6px;margin-bottom:4px;">
+                        </div>
+                        <div id="charts-grid" class="charts-grid panes-1">
+                            <div class="chart-pane active-pane" data-pane="0" onclick="focusChartPane(0)">
+                                <div class="pane-topbar" id="pane-topbar-0" style="display:none;"></div>
+                                <div id="main-chart" class="chart-canvas"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Data Views -->
+            <section id="view-table" class="view-panel active">
+                <div id="table-container" class="table-wrap"></div>
+            </section>
+
+            <section id="view-map" class="view-panel">
+                <div id="map-chart" class="map-canvas"></div>
+            </section>
+
+            <section id="view-cards" class="view-panel">
+                <div id="cards-container" class="cards-grid"></div>
+            </section>
+        </main>
+
+        <!-- Right-Side Docked Watchlist Pane (TradingView Style) -->
+        <aside class="wl-right-pane" id="wl-right-pane">
+            <div class="wl-pane-header">
+                <div style="display:flex;align-items:center;gap:6px;flex:1;min-width:0;">
+                    <select id="wl-pane-select" class="select" style="flex:1;min-width:0;font-weight:600;"
+                        onchange="selectWatchlist(this.value)"></select>
+                    <button class="btn btn-secondary btn-sm" onclick="createNewWatchlist()"
+                        title="New Watchlist">+</button>
+                    <button class="btn btn-danger btn-sm" id="btn-delete-wl" onclick="deleteCurrentWatchlist()"
+                        style="display:none;" title="Delete Watchlist">×</button>
+                </div>
+                <div style="display:flex;align-items:center;gap:4px;position:relative;">
+                    <button class="btn btn-secondary btn-sm" onclick="promptAddSection()"
+                        title="Insert Section Header">+ Sec</button>
+                    <button class="btn btn-secondary btn-sm" id="btn-wl-cols" onclick="togglePaneColsMenu(event)"
+                        title="Choose &amp; Reorder Columns">⚙ Cols</button>
+                    <button class="btn btn-secondary btn-sm" id="btn-wl-collapse" onclick="toggleWatchlistPane()"
+                        title="Collapse/Expand Pane">▶</button>
+                    <div id="wl-cols-popover" class="ind-popover hidden" style="right:0;width:250px;"
+                        onclick="event.stopPropagation()"></div>
+                </div>
+            </div>
+
+            <div class="wl-pane-subbar">
+                <input type="text" id="new-symbol-input" class="input" placeholder="+ Add symbol (e.g. TCS.NS)"
+                    style="flex:1;min-width:0;padding:4px 8px;"
+                    onkeydown="if(event.key==='Enter') addSymbolToCurrent()">
+                <button class="btn btn-primary btn-sm" onclick="addSymbolToCurrent()">Add</button>
+            </div>
+
+            <div class="wl-pane-subbar" style="gap:6px;">
+                <select id="wl-pane-group" class="select" style="flex:1;padding:3px 6px;font-size:11px;"
+                    onchange="renderWatchlistPane()">
+                    <option value="SECTIONS">Group: Custom Sections</option>
+                    <option value="SECTOR">Group: Sector</option>
+                    <option value="VALUATION">Group: Valuation</option>
+                    <option value="SIGNAL">Group: Signal</option>
+                    <option value="EMA200">Group: 200-EMA</option>
+                </select>
+                <select id="wl-pane-sort" class="select" style="flex:1;padding:3px 6px;font-size:11px;"
+                    onchange="renderWatchlistPane()">
+                    <option value="CUSTOM">Sort: Custom Order</option>
+                    <option value="symbol">Sort: Symbol</option>
+                    <option value="price">Sort: Price</option>
+                    <option value="change_percent">Sort: Chg %</option>
+                    <option value="ema_200_diff_pct">Sort: 200-EMA %</option>
+                    <option value="margin_of_safety_pct">Sort: MoS %</option>
+                </select>
+            </div>
+
+            <div id="wl-pane-list" class="wl-pane-list"></div>
+        </aside>
+    </div>
+
+    <!-- Structured Trade Plan & Cycle Notes Modal -->
+    <div id="note-modal" class="modal hidden">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <div>
+                    <h2 id="modal-title">Trade Plan &amp; Evaluation Notes</h2>
+                    <p id="modal-subtitle" class="subtitle"></p>
+                </div>
+                <button class="btn-close" onclick="closeNoteModal()">×</button>
+            </div>
+            <form id="note-form" onsubmit="event.preventDefault(); saveNotePlan();">
+                <input type="hidden" id="note-wl-name">
+                <input type="hidden" id="note-symbol">
+
+                <div class="form-section-title">1. Action &amp; Core Plan</div>
+                <div class="form-grid-4">
+                    <div class="field">
+                        <label>Signal</label>
+                        <select id="f-signal" class="select">
+                            <option value="">-- None --</option>
+                            <option value="Buy">Buy</option>
+                            <option value="Accumulate">Accumulate</option>
+                            <option value="Hold">Hold</option>
+                            <option value="Sell">Sell</option>
+                            <option value="Watch">Watch</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>Entry Price (₹)</label>
+                        <input type="number" step="0.01" id="f-entry-price" class="input">
+                    </div>
+                    <div class="field">
+                        <label>Current Avg Price (₹)</label>
+                        <input type="number" step="0.01" id="f-avg-price" class="input">
+                    </div>
+                    <div class="field">
+                        <label>Stop Loss (₹)</label>
+                        <input type="number" step="0.01" id="f-stop-loss" class="input">
+                    </div>
+                </div>
+
+                <div class="form-grid-3">
+                    <div class="field">
+                        <label>Averaging Plan (Ladders)</label>
+                        <input type="text" id="f-averaging-plan" class="input"
+                            placeholder="e.g. 30% @ 200-EMA, 30% -10%">
+                    </div>
+                    <div class="field">
+                        <label>Averaging Time Window</label>
+                        <input type="text" id="f-averaging-time" class="input" placeholder="e.g. Next 3-6 months">
+                    </div>
+                    <div class="field">
+                        <label>Holding Time Horizon</label>
+                        <select id="f-holding-time" class="select">
+                            <option value="">-- Select --</option>
+                            <option value="Swing (1-3m)">Swing (1-3m)</option>
+                            <option value="Short (3-6m)">Short (3-6m)</option>
+                            <option value="Medium (6-24m)">Medium (6-24m)</option>
+                            <option value="Long (2-5y)">Long (2-5y)</option>
+                            <option value="Core (5y+)">Core (5y+)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-section-title">2. Target Prices (TP1 / TP2 / TP3) &amp; Timelines</div>
+                <div class="form-grid-2">
+                    <div class="field"><label>TP1 Price Range</label><input type="text" id="f-tp1-price" class="input"
+                            placeholder="e.g. 1650 - 1720"></div>
+                    <div class="field"><label>TP1 Target Date / Window</label><input type="text" id="f-tp1-date"
+                            class="input" placeholder="e.g. Q1 2027"></div>
+                    <div class="field"><label>TP2 Price Range</label><input type="text" id="f-tp2-price" class="input"
+                            placeholder="e.g. 1850 - 1950"></div>
+                    <div class="field"><label>TP2 Target Date / Window</label><input type="text" id="f-tp2-date"
+                            class="input" placeholder="e.g. Q3 2027"></div>
+                    <div class="field"><label>TP3 Price Range</label><input type="text" id="f-tp3-price" class="input"
+                            placeholder="e.g. 2200+"></div>
+                    <div class="field"><label>TP3 Target Date / Window</label><input type="text" id="f-tp3-date"
+                            class="input" placeholder="e.g. FY28"></div>
+                </div>
+
+                <div class="form-section-title">3. Cyclicality &amp; Cycle Timing</div>
+                <div class="form-grid-4">
+                    <div class="field">
+                        <label>Sector Cyclicality</label>
+                        <select id="f-cycle-sector" class="select">
+                            <option value="">Auto-Detect</option>
+                            <option value="Cyclical">Cyclical</option>
+                            <option value="Deep Cyclical">Deep Cyclical</option>
+                            <option value="Semi-Cyclical">Semi-Cyclical</option>
+                            <option value="Defensive">Defensive</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>Cycle Phase</label>
+                        <select id="f-cycle-phase" class="select">
+                            <option value="">Auto-Detect</option>
+                            <option value="Contraction / Trough">Contraction / Trough</option>
+                            <option value="Early Expansion">Early Expansion</option>
+                            <option value="Mid Cycle">Mid Cycle</option>
+                            <option value="Late Peak">Late Peak</option>
+                            <option value="Steady Compounder">Steady Compounder</option>
+                        </select>
+                    </div>
+                    <div class="field"><label>Cycle Start Est.</label><input type="text" id="f-cycle-start"
+                            class="input" placeholder="e.g. Nov 2026"></div>
+                    <div class="field"><label>Cycle End Est.</label><input type="text" id="f-cycle-end" class="input"
+                            placeholder="e.g. Mar 2028"></div>
+                </div>
+
+                <div class="form-section-title">4. Thesis, Technicals &amp; Exit Plan</div>
+                <div class="form-grid-3">
+                    <div class="field"><label>Technical Notes (200-EMA, S/R)</label><textarea id="f-tech-notes"
+                            class="textarea" rows="3"></textarea></div>
+                    <div class="field"><label>Fundamental Notes (Intrinsic, Moat)</label><textarea id="f-fund-notes"
+                            class="textarea" rows="3"></textarea></div>
+                    <div class="field"><label>Exit Plan &amp; Triggers</label><textarea id="f-exit-plan"
+                            class="textarea" rows="3"></textarea></div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeNoteModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Plan &amp; Notes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- TradingView-Style Indicators, Metrics & Strategies Catalog Modal -->
+    <div id="indicators-catalog-modal" class="modal hidden">
+        <div class="modal-dialog" style="max-width: 820px; padding: 0; overflow: hidden;">
+            <div
+                style="display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--border);">
+                <h2 style="font-size:16px;">Indicators, metrics, and strategies</h2>
+                <button class="btn-close" onclick="closeIndicatorsCatalog()">×</button>
+            </div>
+            <div style="padding:10px 18px;border-bottom:1px solid var(--border);">
+                <input type="text" id="ind-catalog-search" class="input"
+                    placeholder="🔍 Search indicators, overlays, strategies..." style="width:100%;"
+                    oninput="renderIndicatorsCatalog()">
+            </div>
+            <div style="display:grid;grid-template-columns:190px 1fr;min-height:380px;max-height:60vh;">
+                <div
+                    style="border-right:1px solid var(--border);padding:10px;display:flex;flex-direction:column;gap:4px;background:var(--bg-elevated);">
+                    <div style="font-size:10px;color:var(--text-muted);font-weight:700;padding:4px 8px;">PERSONAL</div>
+                    <button class="cat-nav-btn active" data-cat="Favorites" onclick="setIndCatalogCat('Favorites')">★
+                        Favorites</button>
+                    <button class="cat-nav-btn" data-cat="My Scripts" onclick="setIndCatalogCat('My Scripts')">👤 My
+                        Scripts</button>
+                    <div style="font-size:10px;color:var(--text-muted);font-weight:700;padding:8px 8px 4px;">BUILT-IN
+                    </div>
+                    <button class="cat-nav-btn" data-cat="ALL" onclick="setIndCatalogCat('ALL')">▤ All
+                        Indicators</button>
+                    <button class="cat-nav-btn" data-cat="Technicals" onclick="setIndCatalogCat('Technicals')">📈
+                        Technicals</button>
+                    <button class="cat-nav-btn" data-cat="Strategies" onclick="setIndCatalogCat('Strategies')">⚡
+                        Strategies</button>
+                    <div style="margin-top:auto;padding-top:10px;border-top:1px solid var(--border);">
+                        <button class="btn btn-primary btn-sm" style="width:100%;"
+                            onclick="closeIndicatorsCatalog(); openIndicatorStudio();">ƒx Open Script Studio</button>
+                    </div>
+                </div>
+                <div style="padding:12px 16px;overflow-y:auto;">
+                    <div style="display:flex;gap:6px;margin-bottom:10px;" id="ind-kind-pills">
+                        <button class="wl-tab active" data-kind="ALL" onclick="setIndCatalogKind('ALL')">All</button>
+                        <button class="wl-tab" data-kind="Indicator"
+                            onclick="setIndCatalogKind('Indicator')">Indicators</button>
+                        <button class="wl-tab" data-kind="Strategy"
+                            onclick="setIndCatalogKind('Strategy')">Strategies</button>
+                    </div>
+                    <div id="ind-catalog-rows" style="display:flex;flex-direction:column;gap:4px;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Indicator Studio (Pine-like Script Editor) Modal -->
+    <div id="indicator-modal" class="modal hidden">
+        <div class="modal-dialog" style="max-width: 960px;">
+            <div class="modal-header">
+                <div>
+                    <h2>ƒx Indicator Studio (Pine-Style Script Editor)</h2>
+                    <p class="subtitle">Write custom indicators using <code>open, high, low, close, volume</code>,
+                        <code>ta.ema/sma/rsi/macd/atr</code>, <code>plot()</code> &amp; <code>hline()</code></p>
+                </div>
+                <button class="btn-close" onclick="closeIndicatorStudio()">×</button>
+            </div>
+            <div style="display:grid; grid-template-columns: 260px 1fr; gap: 14px;">
+                <div style="border-right:1px solid var(--border); padding-right:12px;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                        <strong style="font-size:12px;color:var(--blue);">SAVED INDICATORS</strong>
+                        <button class="btn btn-secondary btn-sm" onclick="newIndicatorDraft()">+ New</button>
+                    </div>
+                    <div id="indicator-list" style="display:flex;flex-direction:column;gap:6px;"></div>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:10px;">
+                    <div class="form-grid-2">
+                        <div class="field"><label>Indicator Name</label><input type="text" id="ind-name" class="input"
+                                placeholder="e.g. My EMA Cross"></div>
+                        <div class="field"><label>ID (slug)</label><input type="text" id="ind-id" class="input"
+                                placeholder="e.g. my_ema_cross"></div>
+                    </div>
+                    <div class="field">
+                        <label>Script (Python / Pine-style DSL)</label>
+                        <textarea id="ind-code" class="textarea mono" rows="10"
+                            style="font-size:12px;line-height:1.5;"></textarea>
+                    </div>
+                    <div id="ind-error" style="color:var(--red);font-size:12px;display:none;"></div>
+                    <div style="display:flex;justify-content:flex-end;gap:8px;">
+                        <button class="btn btn-danger btn-sm" onclick="deleteCurrentIndicator()">Delete</button>
+                        <button class="btn btn-secondary" onclick="saveAndApplyIndicator(false)">Test Run</button>
+                        <button class="btn btn-primary" onclick="saveAndApplyIndicator(true)">Save &amp; Plot on
+                            Chart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Drawing Modal -->
+    <div id="edit-drawing-modal" class="modal hidden">
+        <div class="modal-dialog" style="max-width: 480px;">
+            <div class="modal-header">
+                <div>
+                    <h2 id="ed-title">Edit Drawing</h2>
+                    <p id="ed-subtitle" class="subtitle"></p>
+                </div>
+                <button class="btn-close" onclick="closeEditDrawingModal()">×</button>
+            </div>
+            <form onsubmit="event.preventDefault(); saveEditedDrawing();">
+                <input type="hidden" id="ed-id">
+                <input type="hidden" id="ed-type">
+                <div class="form-grid-2">
+                    <div class="field"><label>Label / Text</label><input type="text" id="ed-label" class="input"></div>
+                    <div class="field"><label>Color</label><input type="color" id="ed-color" class="input"
+                            style="height:32px;padding:2px;"></div>
+                </div>
+                <div class="form-grid-2">
+                    <div class="field">
+                        <label>Line Style</label>
+                        <select id="ed-style" class="select">
+                            <option value="solid">Solid</option>
+                            <option value="dashed">Dashed</option>
+                            <option value="dotted">Dotted</option>
+                        </select>
+                    </div>
+                    <div class="field" id="ed-price-wrap"><label>Price (₹)</label><input type="number" step="0.01"
+                            id="ed-price" class="input"></div>
+                    <div class="field" id="ed-date-wrap"><label>Date</label><input type="text" id="ed-date"
+                            class="input"></div>
+                </div>
+                <div class="form-grid-3" style="margin-bottom:8px;">
+                    <div class="field">
+                        <label>Opacity (<span id="ed-opacity-val">90%</span>)</label>
+                        <input type="range" min="0.1" max="1" step="0.05" id="ed-opacity"
+                            oninput="document.getElementById('ed-opacity-val').textContent=Math.round(this.value*100)+'%'">
+                    </div>
+                    <div class="field">
+                        <label>Layer Order (Z)</label>
+                        <div style="display:flex;gap:4px;">
+                            <input type="number" id="ed-z" class="input" style="width:65px;">
+                            <button type="button" class="btn btn-secondary btn-sm"
+                                onclick="document.getElementById('ed-z').value=99" title="Bring to Front">Front</button>
+                            <button type="button" class="btn btn-secondary btn-sm"
+                                onclick="document.getElementById('ed-z').value=1" title="Send to Back">Back</button>
+                        </div>
+                    </div>
+                    <div class="field" style="justify-content:flex-end;">
+                        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;padding-bottom:6px;">
+                            <input type="checkbox" id="ed-locked"> 🔒 Lock Object
+                        </label>
+                    </div>
+                </div>
+                <div class="form-grid-2" id="ed-p1-wrap">
+                    <div class="field"><label>Point 1 Date</label><input type="text" id="ed-p1-date" class="input">
+                    </div>
+                    <div class="field"><label>Point 1 Price (₹)</label><input type="number" step="0.01" id="ed-p1-price"
+                            class="input"></div>
+                </div>
+                <div class="form-grid-2" id="ed-p2-wrap">
+                    <div class="field"><label>Point 2 Date</label><input type="text" id="ed-p2-date" class="input">
+                    </div>
+                    <div class="field"><label>Point 2 Price (₹)</label><input type="number" step="0.01" id="ed-p2-price"
+                            class="input"></div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-danger" onclick="deleteEditingDrawing()">Delete</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeEditDrawingModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Apply Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Chart & Platform Configurations Modal -->
+    <div id="config-modal" class="modal hidden">
+        <div class="modal-dialog" style="max-width: 640px;">
+            <div class="modal-header">
+                <div>
+                    <h2>⚙ Chart &amp; Platform Configurations</h2>
+                    <p class="subtitle">Switch between open-source &amp; TradingView charting engines and set workspace defaults</p>
+                </div>
+                <button class="btn-close" onclick="closeConfigModal()">×</button>
+            </div>
+            <form onsubmit="event.preventDefault(); saveConfigModal();">
+                <div class="form-section-title">Charting Platform / Engine</div>
+                <div class="field" style="margin-bottom:12px;">
+                    <select id="cfg-engine" class="select" onchange="updateCfgEngineDesc()">
+                        <option value="lightweight">TradingView Lightweight Charts (Open-Source Apache 2.0)</option>
+                        <option value="echarts">Apache ECharts (Open-Source · Full Interactive Drawings &amp; Fibs)</option>
+                        <option value="tradingview_widget">TradingView Hosted Widget (tv.js · Built-in TV Tools)</option>
+                        <option value="plotly">Plotly.js (Open-Source Scientific / Quant OHLC)</option>
+                    </select>
+                    <p id="cfg-engine-desc" style="font-size:11.5px;color:var(--text-muted);margin-top:6px;"></p>
+                </div>
+
+                <div class="form-section-title">Candle &amp; Layout Defaults</div>
+                <div class="form-grid-3">
+                    <div class="field">
+                        <label>Bullish Candle Color</label>
+                        <input type="color" id="cfg-up-color" class="input" style="height:34px;padding:2px;" value="#10b981">
+                    </div>
+                    <div class="field">
+                        <label>Bearish Candle Color</label>
+                        <input type="color" id="cfg-down-color" class="input" style="height:34px;padding:2px;" value="#ef4444">
+                    </div>
+                    <div class="field">
+                        <label>Default Panes</label>
+                        <select id="cfg-panes" class="select">
+                            <option value="1">1 Pane</option>
+                            <option value="2">2 Panes</option>
+                            <option value="4">4 Panes</option>
+                            <option value="6">6 Panes</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-grid-3">
+                    <div class="field">
+                        <label>Default Scale Mode</label>
+                        <select id="cfg-scale" class="select">
+                            <option value="auto">Auto (Linear)</option>
+                            <option value="log">Logarithmic (L)</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>Default Timeframe</label>
+                        <select id="cfg-tf" class="select">
+                            <option value="1m|1m">1m</option>
+                            <option value="5m|5m">5m</option>
+                            <option value="15m|15m">15m</option>
+                            <option value="1h|60m">1H</option>
+                            <option value="3m|1d">3M</option>
+                            <option value="6m|1d">6M</option>
+                            <option value="1y|1d">1Y</option>
+                            <option value="2y|1d">2Y</option>
+                            <option value="5y|1d">5Y</option>
+                            <option value="max|1d">MAX</option>
+                        </select>
+                    </div>
+                    <div class="field" style="justify-content:flex-end;">
+                        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;padding-bottom:6px;">
+                            <input type="checkbox" id="cfg-subpanes" checked> Show Volume / RSI Pane
+                        </label>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeConfigModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save &amp; Apply Engine</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="/static/watchlist_ux.js?v=20261203_2"></script>
+</body>
+
+</html>

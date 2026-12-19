@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AZQ Screener — AnalyticsZoneQ NSE Technical &amp; Breakout Screener</title>
+  <link rel="icon" type="image/jpeg" href="/static/azq_rocket_logo.jpg" />
+  <script src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
+  <style>
+    :root {
+      --bg: #0b0f17; --surface: #111827; --surface-2: #1e293b; --border: #243047;
+      --text: #e2e8f0; --muted: #94a3b8; --accent: #38bdf8; --green: #10b981; --red: #ef4444; --amber: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Inter, Segoe UI, system-ui, sans-serif; background: var(--bg); color: var(--text); font-size: 13px; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; padding: 10px 18px; background: var(--surface); border-bottom: 1px solid var(--border); gap: 12px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .badge-brand { background: #1e3a8a; color: #bae6fd; font-weight: 700; padding: 4px 9px; border-radius: 6px; font-size: 11px; letter-spacing: .5px; }
+    .controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .btn { padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); cursor: pointer; font-size: 12px; font-weight: 600; text-decoration: none; }
+    .btn:hover { border-color: var(--accent); }
+    .btn-primary { background: #2563eb; border-color: #3b82f6; color: #fff; }
+    .tabs { display: flex; gap: 6px; padding: 10px 18px; background: #0d1320; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+    .tab-btn { padding: 7px 14px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface); color: var(--muted); cursor: pointer; font-weight: 600; font-size: 12px; }
+    .tab-btn.active { background: #1d4ed8; color: #fff; border-color: #3b82f6; }
+    .wrap { padding: 14px 18px; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px; margin-bottom: 12px; }
+    .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
+    .kpi .lbl { font-size: 11px; color: var(--muted); display: block; }
+    .kpi .val { font-size: 20px; font-weight: 700; margin-top: 2px; display: block; }
+    .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 10px; margin-bottom: 12px; }
+    input, select { background: #0b0f17; color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 6px 8px; font-size: 12px; }
+    .table-box { overflow: auto; max-height: 68vh; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; white-space: nowrap; }
+    th, td { padding: 7px 9px; border-bottom: 1px solid #1e293b; text-align: left; }
+    th { position: sticky; top: 0; background: #0f172a; color: #94a3b8; font-weight: 600; cursor: pointer; z-index: 2; }
+    th:hover { color: #fff; }
+    tr:hover td { background: rgba(56,189,248,0.06); }
+    .pill { padding: 2px 7px; border-radius: 999px; font-size: 11px; font-weight: 700; display: inline-block; }
+    .p-sbuy { background: #065f46; color: #6ee7b7; }
+    .p-buy { background: #14532d; color: #86efac; }
+    .p-hold { background: #0c4a6e; color: #7dd3fc; }
+    .p-watch { background: #78350f; color: #fde68a; }
+    .p-sell { background: #7f1d1d; color: #fca5a5; }
+    .p-ssell { background: #991b1b; color: #fecaca; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; margin-bottom: 12px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 12px; }
+    .card h3 { margin: 0 0 8px 0; font-size: 13px; color: var(--accent); }
+    .kv { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px solid #1e293b; }
+    .kv:last-child { border-bottom: none; }
+    a.ext { color: var(--accent); text-decoration: none; font-weight: 600; }
+    .clear-wrap { position: relative; display: inline-flex; align-items: center; }
+    .clear-wrap input { padding-right: 24px !important; }
+    .clear-x { position: absolute; right: 6px; background: none; border: none; color: #64748b; cursor: pointer; font-size: 12px; padding: 0 3px; line-height: 1; }
+    .clear-x:hover { color: #f87171; }
+    .combo-wrap { position: relative; display: inline-block; }
+    .combo-menu { position: absolute; top: 100%; left: 0; right: 0; max-height: 260px; overflow-y: auto; background: #0f172a; border: 1px solid var(--accent); border-radius: 6px; z-index: 50; display: none; margin-top: 2px; box-shadow: 0 10px 25px rgba(0,0,0,0.5); }
+    .combo-item { padding: 6px 10px; cursor: pointer; font-size: 12px; border-bottom: 1px solid #1e293b; }
+    .combo-item:hover { background: #1e3a8a; color: #fff; }
+    .brand-link { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; padding: 3px 8px 3px 3px; border-radius: 10px; transition: transform .2s, background .2s; }
+    .brand-link:hover { transform: scale(1.03); background: rgba(34,197,94,0.08); }
+    .brand-logo-main { width: 72px; height: 42px; border-radius: 8px; object-fit: cover; border: 1px solid #22c55e; box-shadow: 0 0 12px rgba(34,197,94,0.35); background: #070b11; }
+    .emblem-btn { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; padding: 3px 8px; border-radius: 8px; border: 1px solid transparent; transition: transform .2s, border-color .2s; }
+    .emblem-btn:hover { transform: scale(1.04); border-color: #38bdf8; background: rgba(56,189,248,0.08); }
+    .emblem-img { width: 34px; height: 34px; border-radius: 8px; object-fit: cover; border: 1.5px solid #38bdf8; box-shadow: 0 0 10px rgba(56,189,248,0.4); }
+    .emblem-cap { font-size: 9px; font-weight: 700; color: #93c5fd; letter-spacing: 0.04em; white-space: nowrap; }
+    @keyframes azqTitleGlow { 0% { opacity: 0; transform: translateY(10px) scale(0.95); } 40% { opacity: 1; transform: translateY(0) scale(1.03); } 100% { opacity: 1; transform: scale(1); } }
+    #azqSplash { position: fixed; inset: 0; z-index: 10000; background: rgba(8,12,20,0.92); backdrop-filter: blur(8px); display: none; flex-direction: column; align-items: center; justify-content: center; gap: 16px; }
+    #azqSplash img { width: 118px; height: 118px; border-radius: 22px; object-fit: cover; border: 2px solid #38bdf8; box-shadow: 0 0 36px rgba(16,185,129,0.55); transition: opacity .18s, transform .25s; }
+    #azqSplash .splash-title { font-size: 28px; font-weight: 800; letter-spacing: 0.04em; background: linear-gradient(90deg,#38bdf8,#10b981,#eab308); -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: azqTitleGlow 0.9s ease-out; }
+    #azqSplash .splash-sub { font-size: 12px; color: #94a3b8; letter-spacing: 0.18em; text-transform: uppercase; }
+    .azq-modal { position: fixed; inset: 0; z-index: 10001; background: rgba(8,12,20,0.85); backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; padding: 16px; }
+    .azq-modal.hidden { display: none; }
+    .azq-modal-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; width: 100%; max-width: 560px; text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,0.6); }
+  </style>
+</head>
+<body>
+  <div id="azqSplash">
+    <img id="azqSplashImg" src="/static/azq_logo.jpg" alt="AZQ Emblem" />
+    <div class="splash-title">AnalyticsZoneQ · AZQ</div>
+    <div class="splash-sub">Question · Queue · Quant</div>
+  </div>
+  <header class="topbar">
+    <div class="brand">
+      <div id="azqLogoBtn" class="brand-link" title="Click to view AZQ Logo">
+        <img src="/static/azq_rocket_logo.jpg" alt="AZQ Logo" class="brand-logo-main" />
+        <div>
+          <strong style="font-size:16px;">AZQ <span style="color:#4ade80;">Screener</span></strong>
+          <div style="font-size:11px;color:var(--muted);">AnalyticsZoneQ · NSE Technical Analysis, EMA Ribbon &amp; Breakout Screener</div>
+        </div>
+      </div>
+    </div>
+    <div class="controls">
+      <span class="pill p-hold">🔒 Strict Read-Only</span>
+      <div style="display:inline-flex;gap:3px;background:#0b0f17;padding:2px;border-radius:6px;border:1px solid var(--border);">
+        <button type="button" id="mktIndiaBtn" class="btn btn-primary" style="padding:4px 10px;font-size:12px;">🇮🇳 India</button>
+        <button type="button" id="mktUsBtn" class="btn" style="padding:4px 10px;font-size:12px;">🇺🇸 US / Global</button>
+      </div>
+      <label style="font-size:12px;">Timeframe:
+        <select id="globalTf">
+          <option value="DAILY" selected>DAILY (500d · 21/34/55/89/200)</option>
+          <option value="WEEKLY">WEEKLY (1800d · 21/34/55/89/200)</option>
+          <option value="INTRADAY_15M">INTRADAY 15m (5/8/13/21/200 + VWAP/SMC)</option>
+        </select>
+      </label>
+      <button class="btn btn-primary" id="btnRefreshScan">⟳ Refresh Scan</button>
+      <button class="btn" id="btnExportCsv">⬇ Export CSV</button>
+      <a href="/" class="btn">← Watchlist Intelligence</a>
+      <div id="azqEmblemBtn" class="emblem-btn" title="Click to play AnalyticsZoneQ Emblem Showcase">
+        <img src="/static/azq_logo.jpg" alt="AnalyticsZoneQ Emblem" class="emblem-img" />
+        <span class="emblem-cap">AnalyticsZoneQ · AZQ</span>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="stocks">Breakout Screener (Stocks)</button>
+    <button class="tab-btn" data-tab="indices">Indices Screener</button>
+    <button class="tab-btn" data-tab="technical">Technical Analysis Deep-Dive</button>
+    <button class="tab-btn" data-tab="history">Signal History &amp; Live Snapshot</button>
+    <button class="tab-btn" data-tab="universe">Universe Manager</button>
+    <button class="tab-btn" data-tab="rules">Rulebook &amp; Legend</button>
+  </nav>
+
+  <main class="wrap">
+    <!-- 1. BREAKOUT SCREENER (STOCKS) -->
+    <section id="tab-stocks" class="panel active">
+      <div class="kpi-row" id="stocksKpis"></div>
+      <div class="filter-bar">
+        <span class="clear-wrap"><input id="fSearch" type="text" placeholder="Search stock or ticker..." style="width:190px;" /><button type="button" class="clear-x" data-clear="fSearch" title="Clear">✕</button></span>
+        <select id="fSector"><option value="">All Sectors</option></select>
+        <select id="fSignal">
+          <option value="">All Signals</option>
+          <option value="STRONG BUY">STRONG BUY</option><option value="BUY">BUY</option>
+          <option value="HOLD">HOLD</option><option value="WATCH / NEUTRAL">WATCH / NEUTRAL</option>
+          <option value="SELL">SELL</option><option value="STRONG SELL">STRONG SELL</option>
+        </select>
+        <select id="fStack">
+          <option value="">All EMA Stacks</option>
+          <option value="BULLISH STACK">BULLISH STACK</option>
+          <option value="BEARISH STACK">BEARISH STACK</option>
+          <option value="MIXED / CONSOLIDATING">MIXED / CONSOLIDATING</option>
+        </select>
+        <select id="fVerdict">
+          <option value="">All Verdicts</option>
+          <option value="CONFIRMED BREAKOUT">CONFIRMED BREAKOUT</option>
+          <option value="EARLY BREAKOUT (STACK FORMING)">EARLY BREAKOUT</option>
+          <option value="BULLISH TREND (WATCH R)">BULLISH TREND</option>
+          <option value="CONSOLIDATING / NEUTRAL">CONSOLIDATING</option>
+          <option value="BEARISH / BELOW EMA 89">BEARISH / BELOW EMA 89</option>
+        </select>
+        <select id="fRsiZone">
+          <option value="">All RSI Zones</option>
+          <option value="OVERBOUGHT">OVERBOUGHT (>=70)</option>
+          <option value="BULLISH MOMENTUM">BULLISH (55-70)</option>
+          <option value="NEUTRAL">NEUTRAL (45-55)</option>
+          <option value="WEAK">WEAK (30-45)</option>
+          <option value="OVERSOLD">OVERSOLD (<=30)</option>
+        </select>
+        <input id="fMinVol" type="number" step="0.1" min="0" placeholder="Min Vol (e.g. 1.2)" style="width:125px;" />
+        <label style="display:flex;align-items:center;gap:4px;"><input id="fAbove21" type="checkbox" /> Above EMA 21</label>
+        <button class="btn" id="btnClearFilters">Clear</button>
+        <span id="stocksStatus" style="color:var(--muted);margin-left:auto;"></span>
+      </div>
+      <div class="table-box">
+        <table>
+          <thead>
+            <tr>
+              <th data-sort="name">Stock Name</th><th data-sort="ticker">Ticker</th><th data-sort="sector">Sector</th>
+              <th data-sort="close">Close</th><th data-sort="ema21">EMA 21</th><th data-sort="ema34">EMA 34</th>
+              <th data-sort="ema55">EMA 55</th><th data-sort="ema89">EMA 89</th><th data-sort="ema200">EMA 200</th><th data-sort="vwap">VWAP</th><th data-sort="trade_signal">Trade Signal</th>
+              <th data-sort="smc_signal">SMC / OB</th><th data-sort="buildup">Buildup</th>
+              <th data-sort="price_vs_ema21_pct">Price &gt; EMA 21?</th><th data-sort="ema_stack">EMA Stack</th>
+              <th data-sort="ema_spread_pct">21-89 Spread</th><th data-sort="high_52w">52W High</th>
+              <th data-sort="low_52w">52W Low</th><th data-sort="high_20p">20P High</th><th data-sort="low_20p">20P Low</th>
+              <th data-sort="ema_cross">EMA 21/89 Cross</th><th data-sort="rsi">RSI (14)</th>
+              <th data-sort="rsi_zone">RSI Zone</th><th data-sort="vol_ratio">Vol Ratio</th>
+              <th data-sort="breakout_verdict">Breakout Verdict</th><th>Links</th>
+            </tr>
+          </thead>
+          <tbody id="stocksBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 2. INDICES SCREENER -->
+    <section id="tab-indices" class="panel">
+      <div class="kpi-row" id="indicesKpis"></div>
+      <div class="filter-bar">
+        <span class="clear-wrap"><input id="ixSearch" type="text" placeholder="Search index..." style="width:200px;" /><button type="button" class="clear-x" data-clear="ixSearch" title="Clear">✕</button></span>
+        <select id="ixSignal">
+          <option value="">All Signals</option>
+          <option value="STRONG BUY">STRONG BUY</option><option value="BUY">BUY</option>
+          <option value="HOLD">HOLD</option><option value="WATCH / NEUTRAL">WATCH / NEUTRAL</option>
+          <option value="SELL">SELL</option><option value="STRONG SELL">STRONG SELL</option>
+        </select>
+        <select id="ixStack">
+          <option value="">All EMA Stacks</option>
+          <option value="BULLISH STACK">BULLISH STACK</option>
+          <option value="BEARISH STACK">BEARISH STACK</option>
+          <option value="MIXED / CONSOLIDATING">MIXED / CONSOLIDATING</option>
+        </select>
+        <span id="indicesStatus" style="color:var(--muted);margin-left:auto;"></span>
+      </div>
+      <div class="table-box">
+        <table>
+          <thead>
+            <tr>
+              <th>Index Name</th><th>Ticker</th><th>Close</th><th>EMA 21</th><th>EMA 34</th><th>EMA 55</th><th>EMA 89</th><th>EMA 200</th><th>VWAP</th>
+              <th>Trade Signal</th><th>SMC / OB</th><th>Buildup</th><th>Price &gt; EMA 21?</th><th>EMA Stack</th><th>21-89 Spread</th>
+              <th>52W High</th><th>52W Low</th><th>20P High</th><th>20P Low</th><th>EMA Cross</th>
+              <th>RSI (14)</th><th>RSI Zone</th><th>Breakout Verdict</th><th>Links</th>
+            </tr>
+          </thead>
+          <tbody id="indicesBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 3. TECHNICAL ANALYSIS DEEP-DIVE -->
+    <section id="tab-technical" class="panel">
+      <div class="filter-bar">
+        <label>Asset Type:
+          <select id="taAssetType"><option value="Stocks">Stocks</option><option value="Indices">Indices</option></select>
+        </label>
+        <label>Ticker:
+          <div class="combo-wrap">
+            <span class="clear-wrap">
+              <input id="taTicker" type="text" placeholder="Type to narrow & pick (e.g. ITC)..." style="width:250px;" autocomplete="off" />
+              <button type="button" class="clear-x" data-clear="taTicker" title="Clear">✕</button>
+            </span>
+            <div id="taDropdown" class="combo-menu"></div>
+          </div>
+        </label>
+        <label>Pattern:
+          <select id="taPattern"><option value="both">Both (Candles + EMA Ribbon)</option><option value="line">EMA Ribbon Line</option><option value="candles">Candles Only</option></select>
+        </label>
+        <button class="btn btn-primary" id="taLoadBtn">Load Deep-Dive</button>
+        <button class="btn" id="taToggleRsiBtn" title="Hide RSI & Expand Main Chart (or double-click chart)">⤢ Hide RSI / Expand</button>
+        <span id="taLinks" style="margin-left:auto;"></span>
+      </div>
+      <div id="taHeaderBanner" class="card" style="display:none;margin-bottom:12px;border-left:4px solid #38bdf8;background:linear-gradient(90deg,rgba(56,189,248,0.08),rgba(17,24,39,0.95));"></div>
+      <div class="grid-2" id="taCards"></div>
+      <div class="card" style="margin-bottom:12px;">
+        <div id="taChartMain" style="height:380px;"></div>
+        <div id="taChartRsi" style="height:130px;margin-top:6px;"></div>
+      </div>
+      <div class="table-box" style="max-height:320px;">
+        <table>
+          <thead>
+            <tr><th>Date</th><th>Open</th><th>High</th><th>Low</th><th>Close</th><th>Volume</th><th>EMA 21</th><th>EMA 34</th><th>EMA 55</th><th>EMA 89</th><th>Gain</th><th>Loss</th><th>RSI (14)</th></tr>
+          </thead>
+          <tbody id="taHistBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4. SIGNAL HISTORY & LIVE SNAPSHOT -->
+    <section id="tab-history" class="panel">
+      <div class="kpi-row" id="histKpis"></div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>State-Change Log Table</h3>
+          <div class="table-box" style="max-height:460px;">
+            <table>
+              <thead><tr><th>Timestamp</th><th>Type</th><th>Ticker</th><th>Prev</th><th>New</th><th>Entry / Exit Cue</th><th>Close</th><th>EMA 21 / 89</th><th>RSI</th><th>Verdict</th></tr></thead>
+              <tbody id="histEventsBody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Live Current Signal Snapshot (All Screened)</h3>
+          <div class="table-box" style="max-height:460px;">
+            <table>
+              <thead><tr><th>Ticker</th><th>Signal</th></tr></thead>
+              <tbody id="histSnapBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. UNIVERSE MANAGER -->
+    <section id="tab-universe" class="panel">
+      <div class="grid-2">
+        <div class="card">
+          <h3>Base Stocks List <span id="uStocksCount" class="pill p-hold">0 Stocks</span></h3>
+          <span class="clear-wrap" style="width:100%;margin-bottom:8px;"><input id="uStockSearch" placeholder="🔍 Filter stocks (name, ticker, sector)..." style="width:100%;" /><button type="button" class="clear-x" data-clear="uStockSearch" title="Clear">✕</button></span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+            <span class="clear-wrap"><input id="uStockName" placeholder="Stock Name" /><button type="button" class="clear-x" data-clear="uStockName">✕</button></span>
+            <span class="clear-wrap"><input id="uStockTicker" placeholder="NSE Ticker (e.g. TCS)" /><button type="button" class="clear-x" data-clear="uStockTicker">✕</button></span>
+            <span class="clear-wrap"><input id="uStockSector" placeholder="Sector" /><button type="button" class="clear-x" data-clear="uStockSector">✕</button></span>
+            <button class="btn btn-primary" id="btnAddStock">Add Stock</button>
+          </div>
+          <div class="table-box" style="max-height:380px;">
+            <table><thead><tr><th>Name</th><th>Ticker</th><th>Sector</th><th>Action</th></tr></thead><tbody id="uStocksBody"></tbody></table>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Indices India <span id="uIndicesCount" class="pill p-hold">0 Indices</span></h3>
+          <span class="clear-wrap" style="width:100%;margin-bottom:8px;"><input id="uIxSearch" placeholder="🔍 Filter indices (name, TV, GF)..." style="width:100%;" /><button type="button" class="clear-x" data-clear="uIxSearch" title="Clear">✕</button></span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+            <span class="clear-wrap"><input id="uIxTv" placeholder="TV Symbol (e.g. NIFTY)" /><button type="button" class="clear-x" data-clear="uIxTv">✕</button></span>
+            <span class="clear-wrap"><input id="uIxGf" placeholder="GF Symbol (INDEXNSE:...)" /><button type="button" class="clear-x" data-clear="uIxGf">✕</button></span>
+            <span class="clear-wrap"><input id="uIxName" placeholder="Index Name" /><button type="button" class="clear-x" data-clear="uIxName">✕</button></span>
+            <button class="btn btn-primary" id="btnAddIndex">Add Index</button>
+          </div>
+          <div class="table-box" style="max-height:380px;">
+            <table><thead><tr><th>Name</th><th>TV</th><th>Exchange Symbol</th><th>Action</th></tr></thead><tbody id="uIndicesBody"></tbody></table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. RULEBOOK & LEGEND -->
+    <section id="tab-rules" class="panel">
+      <div class="card">
+        <h3>Signal &amp; Breakout Rulebook (Exact Screened Stocks List Logic)</h3>
+        <div class="kv"><span><span class="pill p-sbuy">STRONG BUY</span></span><span>Confirmed Breakout OR (Bullish EMA Stack + Close &gt; EMA 21 + RSI &gt;= 60)</span></div>
+        <div class="kv"><span><span class="pill p-buy">BUY</span></span><span>Early Breakout OR (Bullish EMA Stack + Close &gt; EMA 21 + RSI &gt;= 50)</span></div>
+        <div class="kv"><span><span class="pill p-hold">HOLD</span></span><span>Bullish EMA Stack (cooling RSI) OR (Close &gt; EMA 21 + RSI &gt;= 45)</span></div>
+        <div class="kv"><span><span class="pill p-watch">WATCH / NEUTRAL</span></span><span>Mixed EMAs or sideways consolidation without clear direction</span></div>
+        <div class="kv"><span><span class="pill p-sell">SELL</span></span><span>Bearish Verdict (Close &lt; EMA 89) OR (Close &lt; EMA 89 &amp; EMA 21 &lt; EMA 89)</span></div>
+        <div class="kv"><span><span class="pill p-ssell">STRONG SELL</span></span><span>Bearish EMA Stack (21 &lt; 34 &lt; 55 &lt; 89) + Close &lt; EMA 89 + RSI &lt; 45</span></div>
+        <div class="kv"><span><strong>CONFIRMED BREAKOUT</strong></span><span>Bullish Stack + Close &gt; 20P High + (Volume &gt;= 1.2x for Stocks, or RSI &gt;= 55 for Indices)</span></div>
+        <div class="kv"><span><strong>EARLY BREAKOUT</strong></span><span>Close &gt; 20P High + (Volume &gt;= 1.2x or RSI &gt;= 55), EMAs still aligning</span></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- AZQ LOGO LIGHTBOX MODAL -->
+  <div id="azqLogoModal" class="azq-modal hidden">
+    <div class="azq-modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <h2 style="margin:0;font-size:16px;">AZQ Screener · AnalyticsZoneQ</h2>
+        <button id="closeAzqLogoBtn" class="btn" style="padding:3px 9px;">&times;</button>
+      </div>
+      <img src="/static/azq_rocket_logo.jpg" alt="AZQ Rocket Logo" style="width:100%;max-height:340px;object-fit:contain;border-radius:12px;border:1px solid #22c55e;background:#070b11;margin:8px 0;" />
+      <p style="font-size:12px;color:var(--muted);margin:4px 0 0 0;">AZQ Screener — NSE Technical Analysis &amp; Breakout Engine</p>
+    </div>
+  </div>
+
+  <!-- MASTER UNIVERSE REMOVAL CONFIRMATION MODAL (IN-WEBSITE) -->
+  <div id="uniConfirmModal" class="azq-modal hidden">
+    <div class="azq-modal-card" style="max-width:440px;text-align:left;border:1px solid #ef4444;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <h3 style="margin:0;color:#fca5a5;font-size:15px;">⚠ Confirm Master List Removal</h3>
+        <button id="uniConfirmCloseBtn" class="btn" style="padding:2px 8px;">&times;</button>
+      </div>
+      <p id="uniConfirmMsg" style="font-size:13px;color:var(--text);margin:8px 0 14px 0;line-height:1.45;"></p>
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button id="uniConfirmCancelBtn" class="btn">Cancel</button>
+        <button id="uniConfirmOkBtn" class="btn" style="background:#991b1b;border-color:#ef4444;color:#fff;">Confirm Remove</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/screener.js?v=9"></script>
+  <script>
+    (function () {
+      const logos = ["/static/azq_logo.jpg","/static/azq_logo_10.jpg","/static/azq_logo_10_smooth.jpg","/static/azq_logo_12.jpg","/static/azq_logo_vector_1797523791069.jpg"];
+      document.getElementById("azqLogoBtn")?.addEventListener("click", () => document.getElementById("azqLogoModal")?.classList.remove("hidden"));
+      document.getElementById("closeAzqLogoBtn")?.addEventListener("click", () => document.getElementById("azqLogoModal")?.classList.add("hidden"));
+      document.getElementById("azqLogoModal")?.addEventListener("click", (e) => { if (e.target.id === "azqLogoModal") e.target.classList.add("hidden"); });
+      document.getElementById("azqEmblemBtn")?.addEventListener("click", () => {
+        const splash = document.getElementById("azqSplash");
+        const img = document.getElementById("azqSplashImg");
+        if (!splash || !img) return;
+        splash.style.display = "flex";
+        let idx = 0;
+        img.src = logos[0];
+        const cycle = setInterval(() => {
+          idx += 1;
+          if (idx < logos.length) {
+            img.style.transform = "scale(1.06)";
+            img.src = logos[idx];
+            setTimeout(() => { img.style.transform = "scale(1)"; }, 120);
+          } else {
+            clearInterval(cycle);
+            splash.style.display = "none";
+          }
+        }, 1050);
+      });
+    })();
+  </script>
+</body>
+</html>

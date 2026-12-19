@@ -1,0 +1,1 @@
+{"name":"mutual_funds","description":"Retrieve mutual fund data from Coin (Zerodha's mutual fund platform). Use mode=holdings to get all mutual fund holdings.","parameters":{"properties":{"mode":{"description":"Operation mode: holdings=mutual fund holdings via Coin","enum":["holdings"],"type":"string"}},"required":["mode"],"type":"object"}}

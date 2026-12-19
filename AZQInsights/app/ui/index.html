@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AZQ — Live CE/PE OI &amp; 10s / 15s / 30s Changes</title>
+  <link rel="icon" type="image/jpeg" href="/static/azq_logo.jpg" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="/static/azq_logo.jpg" alt="AZQ Logo" width="32" height="32" style="border-radius:7px;display:block;object-fit:cover;" />
+      <h1>AnalyticsZoneQ <span style="font-size:12px;color:#38bdf8;">AZQ</span></h1>
+      <span class="pill-ro">STRICT READ-ONLY</span>
+    </div>
+    <div class="controls">
+      <a href="/banknifty-spread" class="btn btn-secondary" style="text-decoration:none;color:#93c5fd;">BANKNIFTY ±300 Spreads &rarr;</a>
+      <span id="sourceBadge" class="badge badge-demo">DEMO: Simulated Feed</span>
+      <label class="ctrl-label">
+        Refresh:
+        <select id="intervalSelect">
+          <option value="5000">5s (fast tick)</option>
+          <option value="10000" selected>10s</option>
+          <option value="15000">15s</option>
+          <option value="30000">30s</option>
+        </select>
+      </label>
+      <span id="countdown" class="countdown">Next: 10s</span>
+      <button id="toggleBtn" class="btn btn-secondary">Pause</button>
+      <button id="refreshNowBtn" class="btn btn-secondary">Refresh Now</button>
+      <button id="connectBtn" class="btn btn-primary">Connect Kotak Neo</button>
+    </div>
+  </header>
+
+  <section class="kpi-strip">
+    <div class="kpi">
+      <span class="kpi-label">Underlying / Spot</span>
+      <span id="kpiSpot" class="kpi-val">—</span>
+    </div>
+    <div class="kpi">
+      <span class="kpi-label">Total CE OI</span>
+      <span id="kpiCeOi" class="kpi-val ce-text">—</span>
+    </div>
+    <div class="kpi">
+      <span class="kpi-label">Total PE OI</span>
+      <span id="kpiPeOi" class="kpi-val pe-text">—</span>
+    </div>
+    <div class="kpi">
+      <span class="kpi-label">Overall PCR</span>
+      <span id="kpiPcr" class="kpi-val">—</span>
+    </div>
+    <div class="kpi">
+      <span class="kpi-label">Max CE OI (Resistance)</span>
+      <span id="kpiRes" class="kpi-val ce-text">—</span>
+    </div>
+    <div class="kpi">
+      <span class="kpi-label">Max PE OI (Support)</span>
+      <span id="kpiSup" class="kpi-val pe-text">—</span>
+    </div>
+  </section>
+
+  <main class="table-wrap">
+    <div class="table-header-note">
+      <span>Simultaneous rolling OI deltas computed over <strong>10s</strong>, <strong>15s</strong>, and <strong>30s</strong> windows</span>
+      <span id="lastUpdated">Last updated: —</span>
+    </div>
+    <table class="oi-table">
+      <thead>
+        <tr>
+          <th colspan="5" class="group-ce">CALLS (CE)</th>
+          <th colspan="2" class="group-mid">STRIKE</th>
+          <th colspan="5" class="group-pe">PUTS (PE)</th>
+        </tr>
+        <tr>
+          <th>ΔOI 30s</th>
+          <th>ΔOI 15s</th>
+          <th>ΔOI 10s</th>
+          <th>CE OI</th>
+          <th>CE LTP</th>
+          <th>STRIKE</th>
+          <th>PCR</th>
+          <th>PE LTP</th>
+          <th>PE OI</th>
+          <th>ΔOI 10s</th>
+          <th>ΔOI 15s</th>
+          <th>ΔOI 30s</th>
+        </tr>
+      </thead>
+      <tbody id="oiBody">
+        <tr><td colspan="12" class="loading">Loading option chain...</td></tr>
+      </tbody>
+    </table>
+  </main>
+
+  <div id="authModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>Connect Kotak Neo Trade API v2</h2>
+        <button id="closeModalBtn" class="btn-close">&times;</button>
+      </div>
+      <p class="modal-sub">Strict read-only connection — choose Direct Token or 2-step TOTP + MPIN.</p>
+      <div style="display:flex;gap:8px;margin-bottom:12px;">
+        <button id="tabTokenBtn" class="btn btn-primary" type="button">Direct Token</button>
+        <button id="tabTotpBtn" class="btn btn-secondary" type="button">TOTP + MPIN</button>
+      </div>
+      <div id="panelToken" class="form-grid">
+        <label>Auth Token <input id="inpAuthToken" type="password" placeholder="Paste Kotak Neo Auth / Access Token" /></label>
+        <label>Sid (optional) <input id="inpSid" type="text" placeholder="Session ID (if separate)" /></label>
+        <label>Consumer Key (optional) <input id="inpTokConsumerKey" type="password" placeholder="Consumer Key (if required)" /></label>
+        <label>Base URL (optional) <input id="inpBaseUrl" type="text" value="https://mis.kotaksecurities.com" /></label>
+      </div>
+      <div id="panelTotp" class="form-grid hidden" style="display:none;">
+        <label>Consumer Key <input id="inpConsumerKey" type="password" placeholder="Kotak Neo Consumer Key" /></label>
+        <label>Mobile Number <input id="inpMobile" type="text" placeholder="+919876543210" /></label>
+        <label>UCC <input id="inpUcc" type="text" placeholder="Unique Client Code" /></label>
+        <label>6-Digit TOTP <input id="inpTotp" type="text" placeholder="123456" /></label>
+        <label>6-Digit MPIN <input id="inpMpin" type="password" placeholder="123456" /></label>
+      </div>
+      <div id="authStatusMsg" class="auth-msg"></div>
+      <div class="modal-actions">
+        <button id="authSubmitBtn" class="btn btn-primary">Connect &amp; Go Live</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+{
+  "api_version": "v2",
+  "official_references": {
+    "python_sdk": "https://github.com/Kotak-Neo/kotak-neo-python",
+    "rest_docs": "https://github.com/Kotak-Neo/Kotak-Neo/blob/main/docs/trading-apis.md",
+    "pypi_package": "kotakneoapi"
+  },
+  "auth_flow": {
+    "step_1_totp_login": {
+      "method": "POST",
+      "path": "/login/1.0/tradeApiLogin",
+      "headers": ["Authorization", "neo-fin-key", "Content-Type"],
+      "body": ["mobileNumber", "ucc", "totp"]
+    },
+    "step_2_mpin_validate": {
+      "method": "POST",
+      "path": "/login/1.0/tradeApiValidate",
+      "headers": ["Authorization", "neo-fin-key", "sid", "Auth", "Content-Type"],
+      "body": ["mpin"]
+    }
+  },
+  "readonly_endpoints": {
+    "holdings": {"method": "GET", "path": "/portfolio/v1/holdings"},
+    "positions": {"method": "GET", "path": "/quick/user/positions"},
+    "limits": {"method": "POST", "path": "/quick/user/limits"},
+    "margin_check": {"method": "POST", "path": "/quick/user/check-margin"},
+    "order_book": {"method": "GET", "path": "/quick/user/orders"},
+    "order_detail": {"method": "GET", "path": "/quick/user/orders/{order_no}"},
+    "order_history": {"method": "POST", "path": "/quick/order/history"},
+    "trade_book": {"method": "GET", "path": "/quick/user/trades"},
+    "quotes": {"method": "GET", "path": "/script-details/1.0/quotes/neosymbol/{exchange_segment}|{symbol}/{filter_name}"},
+    "scrip_master": {"method": "GET", "path": "/script-details/1.0/masterscrip/file-paths"}
+  },
+  "blocked_mutation_endpoints": [
+    "/quick/order/rule/ms/place",
+    "/quick/order/vr/modify",
+    "/quick/order/cancel",
+    "/quick/order/bo/exit",
+    "/quick/order/co/exit"
+  ]
+}

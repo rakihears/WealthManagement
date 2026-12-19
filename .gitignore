@@ -1,0 +1,48 @@
+# Python & Virtual Environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+venv/
+.venv/
+env/
+
+# Environment & Secrets
+.env
+.env.*
+*.key
+*.pem
+*credentials*.json
+*secret*.json
+
+# Databases, Backups, Logs & Runtime Data
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.duckdb
+*.duckdb.wal
+backups/
+logs/
+*.log
+AZQScreener/data/*.db*
+AZQInsights/data/*.db*
+CommonChartKit/data/
+
+# Segregated Workspaces & Nested Repos
+Kaalakanitham/
+WealthMgmt/
+data/
+
+# Vercel & Node
+.vercel/
+node_modules/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

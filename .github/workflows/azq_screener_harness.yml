@@ -1,0 +1,23 @@
+name: AZQScreener Production Harness & Security Gate
+
+on:
+  push:
+    paths:
+      - 'AZQScreener/**'
+      - '.agents/rules/kite_mcp_safety.md'
+  pull_request:
+    paths:
+      - 'AZQScreener/**'
+
+jobs:
+  kitemcp-harness:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Dependencies
+        run: pip install fastapi httpx pydantic pytest ruff yfinance
+      - name: Run AZQScreener 3-Stage Production Harness
+        run: python AZQScreener/scripts/harness.py

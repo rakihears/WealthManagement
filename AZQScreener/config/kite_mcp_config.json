@@ -1,0 +1,47 @@
+{
+  "server": "kite",
+  "mode": "strict_read_only",
+  "zero_money_transactions": true,
+  "tool_permissions": {
+    "orders": {
+      "default": "deny",
+      "allowed_modes": ["list", "history", "trades", "all_trades", "approval_status"],
+      "blocked_modes": ["place", "modify", "cancel", "permissions"]
+    },
+    "gtt": {
+      "default": "deny",
+      "allowed_modes": ["list"],
+      "blocked_modes": ["place", "modify", "delete"]
+    },
+    "alerts": {
+      "default": "deny",
+      "allowed_modes": ["get"],
+      "blocked_modes": ["create", "modify", "delete"]
+    },
+    "portfolio": {
+      "default": "ask",
+      "allowed_modes": ["profile", "margins", "holdings", "positions"],
+      "blocked_modes": []
+    },
+    "mutual_funds": {
+      "default": "allow",
+      "allowed_modes": ["holdings"],
+      "blocked_modes": []
+    },
+    "market": {
+      "default": "allow",
+      "allowed_modes": ["quote", "ltp", "ohlc", "historical", "search_instruments"],
+      "blocked_modes": []
+    },
+    "session": {
+      "default": "allow",
+      "allowed_modes": ["status", "logout"],
+      "blocked_modes": []
+    },
+    "help": {
+      "default": "allow",
+      "allowed_modes": ["*"],
+      "blocked_modes": []
+    }
+  }
+}

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <defs>
+    <linearGradient id="azqGrad" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="55%" stop-color="#6366f1" />
+      <stop offset="100%" stop-color="#a855f7" />
+    </linearGradient>
+    <linearGradient id="azqPulse" x1="16" y1="44" x2="50" y2="18" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#10b981" />
+      <stop offset="100%" stop-color="#34d399" />
+    </linearGradient>
+  </defs>
+  <!-- Dark obsidian squircle backing -->
+  <rect x="3" y="3" width="58" height="58" rx="15" fill="#0f172a" stroke="url(#azqGrad)" stroke-width="2.5" />
+  <!-- Q orbital ring -->
+  <circle cx="32" cy="31" r="18" stroke="url(#azqGrad)" stroke-width="2.4" stroke-dasharray="92 18" stroke-linecap="round" />
+  <!-- A apex + Z diagonal quant wave -->
+  <path d="M19 42 L29 18 L35 32 L45 18" stroke="url(#azqPulse)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+  <!-- Q tail / breakout vector -->
+  <path d="M40 39 L51 50" stroke="#38bdf8" stroke-width="3.4" stroke-linecap="round" />
+  <circle cx="45" cy="18" r="3" fill="#34d399" />
+</svg>

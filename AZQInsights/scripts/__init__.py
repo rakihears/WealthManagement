@@ -1,0 +1,1 @@
+"""AZQInsights CLI scripts."""

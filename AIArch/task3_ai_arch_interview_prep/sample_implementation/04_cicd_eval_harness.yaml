@@ -1,0 +1,42 @@
+# Stages 15-19: Production CI/CD Quality Gate, Evaluation Harnesses & Canary Rollout
+name: ai-architecture-cicd-gate
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  eval-and-redteam-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pull Versioned Golden Dataset (DVC)
+        run: dvc pull datasets/golden_eval_v3.dvc
+
+      - name: Harness 1 - RAGAS & DeepEval Regression Gate
+        run: |
+          python -m evals.run_ragas \
+            --dataset datasets/golden_eval_v3.jsonl \
+            --min-recall-20 0.95 \
+            --min-faithfulness 0.95
+
+      - name: Harness 2 - MCP & Temporal ERP Sandbox Replay
+        run: pytest tests/erp_sandbox/ --verify-idempotency --verify-hitl-gate
+
+      - name: Harness 3 - Voice ASR WER & Latency Check
+        run: python -m evals.voice_benchmark --max-wer 0.05 --max-p95-ms 800
+
+      - name: Harness 4 - Garak & Promptfoo Security Red-Team
+        run: npx promptfoo@latest eval -c tests/security/redteam.yaml --fail-on-rbac-leak
+
+  register-and-canary-deploy:
+    needs: eval-and-redteam-gate
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Register Model & Prompt Version in MLflow
+        run: python -m mlops.register_release --registry-uri $MLFLOW_TRACKING_URI
+
+      - name: Progressive Canary Rollout via Argo Rollouts (5% -> 25% -> 100%)
+        run: kubectl argo rollouts set image ai-orchestrator vllm-agent=$IMAGE_TAG

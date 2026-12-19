@@ -379,7 +379,7 @@ def _fetch_symbol_candles(
     if tf_u in ("INTRADAY_15M", "15M", "INTRADAY"):
         tf_key, bars, period, interval = "15m", 300, "1mo", "15m"
     elif tf_u == "WEEKLY":
-        tf_key, bars, period, interval = "1w", 260, "5y", "1wk"
+        tf_key, bars, period, interval = "1w", 156, "3y", "1wk"
     else:
         tf_key, bars, period, interval = "1d", 360, "2y", "1d"
     if is_us:
@@ -500,6 +500,13 @@ def _detect_recent_transitions(
     return out
 
 
+def _build_in_tv_url(symbol: str) -> str:
+    """Build TradingView India URL, preserving existing exchange prefixes (e.g. BSE:, MCX:)."""
+    sym = (symbol or "").strip()
+    qualified = sym if ":" in sym else f"NSE:{sym}"
+    return f"https://in.tradingview.com/chart/?symbol={qualified}"
+
+
 def _scan_one_stock(item: Dict[str, str], timeframe: str) -> Dict[str, Any]:
     ticker = item["ticker"]
     candles = _fetch_symbol_candles(ticker, timeframe=timeframe, is_index=False)
@@ -511,7 +518,7 @@ def _scan_one_stock(item: Dict[str, str], timeframe: str) -> Dict[str, Any]:
         "name": item["name"],
         "ticker": ticker,
         "sector": item.get("sector", ""),
-        "tv_url": f"https://in.tradingview.com/chart/?symbol=NSE:{ticker}",
+        "tv_url": _build_in_tv_url(ticker),
         "nse_url": f"https://www.nseindia.com/get-quotes/equity?symbol={ticker}",
         "_transitions": transitions,
         **metrics,
@@ -531,7 +538,7 @@ def _scan_one_index(item: Dict[str, str], timeframe: str) -> Dict[str, Any]:
         "ticker": tv_sym,
         "gf_symbol": gf_sym,
         "sector": "Index",
-        "tv_url": f"https://in.tradingview.com/chart/?symbol=NSE:{tv_sym}",
+        "tv_url": _build_in_tv_url(tv_sym),
         "nse_url": f"https://www.nseindia.com/market-data/live-equity-market?symbol={item['name'].upper()}",
         "_transitions": transitions,
         **metrics,
@@ -778,7 +785,7 @@ def get_technical_deep_dive(
         "ticker": meta.get("ticker", tkr),
         "sector": meta.get("sector", "Index" if is_idx else ""),
         "timeframe": timeframe.upper(),
-        "tv_url": f"https://in.tradingview.com/chart/?symbol=NSE:{meta.get('ticker', tkr)}",
+        "tv_url": _build_in_tv_url(meta.get('ticker', tkr)),
         "nse_url": f"https://www.nseindia.com/get-quotes/equity?symbol={meta.get('ticker', tkr)}",
         "metrics": metrics,
         "candles": candles,

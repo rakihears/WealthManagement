@@ -378,15 +378,22 @@
     taMainChart = LightweightCharts.createChart(mainEl, { ...chartOpts, height: hMain });
     taRsiChart = LightweightCharts.createChart(rsiEl, { ...chartOpts, height: 130 });
     const candles = d.candles || [];
+    const markers = (d.chart_markers || []).slice().sort((a, b) => a.time - b.time);
+    let markerTarget = null;
     if (pat !== "line") {
       const cs = taMainChart.addCandlestickSeries({ upColor: "#10b981", downColor: "#ef4444", borderVisible: false, wickUpColor: "#10b981", wickDownColor: "#ef4444" });
       cs.setData(candles);
+      markerTarget = cs;
     }
     if (pat !== "candles") {
-      [["ema21", "#38bdf8"], ["ema34", "#22c55e"], ["ema55", "#f59e0b"], ["ema89", "#ef4444"]].forEach(([k, col]) => {
+      [["ema21", "#38bdf8"], ["ema34", "#22c55e"], ["ema55", "#f59e0b"], ["ema89", "#ef4444"]].forEach(([k, col], idx) => {
         const s = taMainChart.addLineSeries({ color: col, lineWidth: 1.6, priceLineVisible: false });
         s.setData(candles.map((c, i) => ({ time: c.time, value: d.series[k][i] })).filter((x) => x.value !== null));
+        if (!markerTarget && idx === 0) markerTarget = s;
       });
+    }
+    if (markerTarget && markers.length && typeof markerTarget.setMarkers === "function") {
+      markerTarget.setMarkers(markers);
     }
     const rs = taRsiChart.addLineSeries({ color: "#a855f7", lineWidth: 1.8 });
     rs.setData(candles.map((c, i) => (d.series.rsi[i] !== null ? { time: c.time, value: d.series.rsi[i] } : null)).filter(Boolean));

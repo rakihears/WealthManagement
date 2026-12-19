@@ -279,8 +279,13 @@ async def fetch_yahoo_chart_async(
         return []
 
 
-app = FastAPI(title="AnalyticsZoneQ & Kite Screener (Vercel)", version="1.0.0")
+app = FastAPI(title="AnalyticsZoneQ AZQ Screener (Vercel)", version="1.0.0")
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
+
+
+@app.get("/health")
+async def health_check():
+    return {"status": "ok", "service": "AZQ Screener (Vercel)"}
 
 
 @app.get("/")
@@ -340,7 +345,7 @@ async def api_scan(
                     "name": it["name"],
                     "ticker": tkr,
                     "sector": "Index" if is_idx else it.get("sector", ""),
-                    "tv_url": f"https://www.tradingview.com/chart/?symbol={tkr if is_us else 'NSE:' + tkr}",
+                    "tv_url": f"https://www.tradingview.com/chart/?symbol={tkr if (is_us or ':' in tkr) else 'NSE:' + tkr}",
                     "nse_url": f"https://finance.yahoo.com/quote/{tkr}" if is_us else f"https://www.nseindia.com/get-quotes/equity?symbol={tkr}",
                     **m,
                 }
@@ -403,13 +408,47 @@ async def api_technical(
         candles = _fallback_candles(tkr, 25000.0 if is_idx else 1500.0)
     m = evaluate_technical_metrics(candles, is_index=is_idx, timeframe=timeframe)
     series = m.pop("_series", {"ema21": [], "ema34": [], "ema55": [], "ema89": [], "rsi": []})
+    chart_markers = []
+    e21_s, e34_s, e55_s, e89_s, rsi_s = series.get("ema21", []), series.get("ema34", []), series.get("ema55", []), series.get("ema89", []), series.get("rsi", [])
+    highs_list = [float(c["high"]) for c in candles]
+    prev_sig = ""
+    for i in range(20, len(candles)):
+        if i >= len(e21_s) or i >= len(e89_s):
+            break
+        cv, e1, e2, e3, e4 = float(candles[i]["close"]), e21_s[i], e34_s[i], e55_s[i], e89_s[i]
+        rv = float(rsi_s[i]) if (i < len(rsi_s) and rsi_s[i] is not None) else 50.0
+        h20 = max(highs_list[max(0, i - 20):i]) if i > 0 else highs_list[0]
+        bull, bear = (e1 > e2 > e3 > e4), (e1 < e2 < e3 < e4)
+        if (bull and cv > h20 and rv >= 55.0) or (bull and cv > e1 and rv >= 60.0):
+            sig = "STRONG BUY"
+        elif (cv > h20 and rv >= 55.0) or (bull and cv > e1 and rv >= 50.0):
+            sig = "BUY"
+        elif bear and cv < e4 and rv < 45.0:
+            sig = "STRONG SELL"
+        elif cv < e4 and e1 < e4:
+            sig = "SELL"
+        elif bull or (cv > e1 and rv >= 45.0):
+            sig = "HOLD"
+        else:
+            sig = "WATCH"
+        if sig != "WATCH" and (sig != prev_sig or i == len(candles) - 1):
+            is_b, is_h = "BUY" in sig, sig == "HOLD"
+            chart_markers.append({
+                "time": candles[i]["time"],
+                "position": "belowBar" if is_b else "aboveBar",
+                "color": "#10b981" if sig == "STRONG BUY" else ("#34d399" if is_b else ("#f59e0b" if is_h else ("#ef4444" if sig == "STRONG SELL" else "#f87171"))),
+                "shape": "arrowUp" if is_b else ("circle" if is_h else "arrowDown"),
+                "text": sig,
+            })
+        prev_sig = sig
+    dt_fmt = "%Y-%m-%d %H:%M" if timeframe.upper() == "INTRADAY_15M" else "%Y-%m-%d"
     hist_table = []
     for i in range(len(candles) - 1, max(-1, len(candles) - 121), -1):
         c = candles[i]
         prev_c = candles[i - 1]["close"] if i > 0 else c["close"]
         diff = c["close"] - prev_c
         hist_table.append({
-            "date": datetime.fromtimestamp(c["time"], tz=timezone.utc).strftime("%Y-%m-%d"),
+            "date": datetime.fromtimestamp(c["time"], tz=timezone.utc).strftime(dt_fmt),
             **c,
             "ema21": series["ema21"][i] if i < len(series["ema21"]) else None,
             "ema34": series["ema34"][i] if i < len(series["ema34"]) else None,
@@ -419,17 +458,19 @@ async def api_technical(
             "loss": round(max(0.0, -diff), 2),
             "rsi": series["rsi"][i] if i < len(series["rsi"]) else None,
         })
+    sym_out = meta.get("ticker", tkr)
     return {
         "asset_type": "Indices" if is_idx else "Stocks",
         "name": meta.get("name", tkr),
-        "ticker": meta.get("ticker", tkr),
+        "ticker": sym_out,
         "sector": meta.get("sector", ""),
         "timeframe": timeframe.upper(),
-        "tv_url": f"https://in.tradingview.com/chart/?symbol=NSE:{meta.get('ticker', tkr)}",
-        "nse_url": f"https://www.nseindia.com/get-quotes/equity?symbol={meta.get('ticker', tkr)}",
+        "tv_url": f"https://in.tradingview.com/chart/?symbol={sym_out if (is_us or ':' in sym_out) else 'NSE:' + sym_out}",
+        "nse_url": f"https://www.nseindia.com/get-quotes/equity?symbol={sym_out}",
         "metrics": m,
         "candles": candles,
         "series": series,
+        "chart_markers": chart_markers,
         "history_table": hist_table,
     }
 

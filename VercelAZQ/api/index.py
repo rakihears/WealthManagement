@@ -79,6 +79,11 @@ async def azq_screener_js():
     return FileResponse(str(KITE_UI_DIR / "screener.js"))
 
 
+@app.get("/health")
+async def health_check():
+    return {"status": "ok", "service": "AnalyticsZoneQ (AZQ)"}
+
+
 @app.get("/api/info")
 async def api_info():
     return {

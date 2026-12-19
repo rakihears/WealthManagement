@@ -360,6 +360,57 @@ def evaluate_technical_metrics(
     }
 
 
+def compute_chart_signal_markers(
+    candles: List[Dict[str, Any]],
+    series: Dict[str, List[Any]],
+) -> List[Dict[str, Any]]:
+    """Build TradingView Lightweight Charts Buy/Sell/Hold markers across bar transitions."""
+    if len(candles) < 25:
+        return []
+    e21_s = series.get("ema21") or []
+    e34_s = series.get("ema34") or []
+    e55_s = series.get("ema55") or []
+    e89_s = series.get("ema89") or []
+    rsi_s = series.get("rsi") or []
+    markers: List[Dict[str, Any]] = []
+    prev_sig = ""
+    highs = [float(c["high"]) for c in candles]
+    last_idx = len(candles) - 1
+    for i in range(20, len(candles)):
+        if i >= len(e21_s) or i >= len(e89_s):
+            break
+        c_val = float(candles[i]["close"])
+        e1, e2, e3, e4 = e21_s[i], e34_s[i], e55_s[i], e89_s[i]
+        rsi_v = float(rsi_s[i]) if (i < len(rsi_s) and rsi_s[i] is not None) else 50.0
+        hi_20 = max(highs[max(0, i - 20):i]) if i > 0 else highs[0]
+        bull_stack = e1 > e2 > e3 > e4
+        bear_stack = e1 < e2 < e3 < e4
+        if (bull_stack and c_val > hi_20 and rsi_v >= 55.0) or (bull_stack and c_val > e1 and rsi_v >= 60.0):
+            sig = "STRONG BUY"
+        elif (c_val > hi_20 and rsi_v >= 55.0) or (bull_stack and c_val > e1 and rsi_v >= 50.0):
+            sig = "BUY"
+        elif bear_stack and c_val < e4 and rsi_v < 45.0:
+            sig = "STRONG SELL"
+        elif c_val < e4 and e1 < e4:
+            sig = "SELL"
+        elif bull_stack or (c_val > e1 and rsi_v >= 45.0):
+            sig = "HOLD"
+        else:
+            sig = "WATCH"
+        if sig != "WATCH" and (sig != prev_sig or i == last_idx):
+            is_buy = "BUY" in sig
+            is_hold = sig == "HOLD"
+            markers.append({
+                "time": candles[i]["time"],
+                "position": "belowBar" if is_buy else "aboveBar",
+                "color": "#10b981" if sig == "STRONG BUY" else ("#34d399" if is_buy else ("#f59e0b" if is_hold else ("#ef4444" if sig == "STRONG SELL" else "#f87171"))),
+                "shape": "arrowUp" if is_buy else ("circle" if is_hold else "arrowDown"),
+                "text": sig,
+            })
+        prev_sig = sig
+    return markers
+
+
 def _is_nse_market_open() -> bool:
     ist = timezone(timedelta(hours=5, minutes=30))
     now = datetime.now(ist)
@@ -756,6 +807,7 @@ def get_technical_deep_dive(
     candles = _fetch_symbol_candles(meta["ticker"], timeframe=timeframe, is_index=is_idx, gf_symbol=gf_sym, is_us=is_us)
     metrics = evaluate_technical_metrics(candles, is_index=is_idx, timeframe=timeframe)
     series = metrics.pop("_series", {"ema21": [], "ema34": [], "ema55": [], "ema89": [], "rsi": []})
+    chart_markers = compute_chart_signal_markers(candles, series)
 
     history_table: List[Dict[str, Any]] = []
     for i in range(len(candles) - 1, max(-1, len(candles) - 121), -1):
@@ -790,5 +842,6 @@ def get_technical_deep_dive(
         "metrics": metrics,
         "candles": candles,
         "series": series,
+        "chart_markers": chart_markers,
         "history_table": history_table,
     }

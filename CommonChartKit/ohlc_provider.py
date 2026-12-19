@@ -238,7 +238,7 @@ def fetch_yahoo_ohlcv(
     try:
         db_res = get_ts_store().get_ohlcv_bars("yahoo", db_sym, timeframe, limit=bars)
         db_candles = db_res["candles"]
-        if len(db_candles) >= min(bars, 20) and (time.time() - db_res["latest_updated_at"]) < ttl:
+        if len(db_candles) >= bars and (time.time() - db_res["latest_updated_at"]) < ttl:
             _OHLC_CACHE[cache_key] = (db_res["latest_updated_at"], db_candles)
             _LAST_FETCH_HTTP[("yahoo_finance", sym)] = (False, 200, "db_cache")
             return db_candles[-bars:]
@@ -317,7 +317,7 @@ def fetch_yahoo_ohlcv(
             except Exception:
                 pass
             _OHLC_CACHE[cache_key] = (time.time(), candles)
-        return candles[-bars:] if candles else db_candles[-bars:]
+        return candles[-bars:] if candles else (db_candles[-bars:] if len(db_candles) >= bars else [])
     except Exception as exc:
         _trip_circuit("yahoo_finance", sym, 503, str(exc))
         _LAST_FETCH_HTTP[("yahoo_finance", sym)] = (True, 503, str(exc))

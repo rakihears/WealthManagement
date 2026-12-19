@@ -396,17 +396,24 @@
         </select>
         <span id="csTickBadge" style="font-size:11px;font-weight:700;color:#34d399;padding:3px 7px;border:1px solid #10b981;border-radius:999px;">● TICK 2s</span>
       </div>
-      <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
-        <button class="btn btn-secondary cs-ov-btn" data-ov="intraday_5_8_13_21">5/8/13/21 Intraday</button>
-        <button class="btn btn-secondary cs-ov-btn" data-ov="swing_21_34_55_89_200">21/34/55/89/200 Swing</button>
-        <button class="btn btn-secondary cs-ov-btn" data-ov="ema20">EMA 20</button>
-        <button class="btn btn-secondary cs-ov-btn" data-ov="ema50">EMA 50</button>
-        <button class="btn btn-secondary cs-ov-btn" data-ov="ema200">EMA 200</button>
-        <button class="btn btn-secondary cs-ov-btn" data-ov="vwap_line">VWAP</button>
-        <button class="btn btn-secondary cs-ov-btn" data-ov="smc_order_blocks">SMC OB</button>
-        <button class="btn btn-secondary cs-ov-btn" data-ov="supertrend_10_3">SuperTrend</button>
-        <button class="btn btn-secondary cs-ov-btn" data-ov="atr_channel">ATR Band</button>
-        <button class="btn btn-secondary cs-ov-btn" data-ov="pivots">Pivots</button>
+      <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;position:relative;">
+        <div style="position:relative;display:inline-block;">
+          <button type="button" class="btn btn-secondary" id="csIndMenuBtn">📊 Indicators (2) ▾</button>
+          <div id="csIndMenu" style="display:none;position:absolute;top:100%;left:0;margin-top:4px;z-index:999;min-width:250px;background:#0f172a;border:1px solid #334155;border-radius:10px;padding:10px;box-shadow:0 12px 32px rgba(0,0,0,0.65);font-size:12px;">
+            <div style="font-size:10px;text-transform:uppercase;letter-spacing:0.06em;color:#38bdf8;font-weight:700;margin-bottom:4px;">Moving Averages &amp; Trend</div>
+            <label style="display:flex;align-items:center;gap:6px;padding:3px 0;cursor:pointer;"><input type="checkbox" class="cs-ov-chk" data-ov="intraday_5_8_13_21" /> 5/8/13/21 Intraday EMA</label>
+            <label style="display:flex;align-items:center;gap:6px;padding:3px 0;cursor:pointer;"><input type="checkbox" class="cs-ov-chk" data-ov="swing_21_34_55_89_200" /> 21/34/55/89/200 Swing EMA</label>
+            <label style="display:flex;align-items:center;gap:6px;padding:3px 0;cursor:pointer;"><input type="checkbox" class="cs-ov-chk" data-ov="ema20" checked /> EMA 20</label>
+            <label style="display:flex;align-items:center;gap:6px;padding:3px 0;cursor:pointer;"><input type="checkbox" class="cs-ov-chk" data-ov="ema50" checked /> EMA 50</label>
+            <label style="display:flex;align-items:center;gap:6px;padding:3px 0;cursor:pointer;"><input type="checkbox" class="cs-ov-chk" data-ov="ema200" /> EMA 200</label>
+            <label style="display:flex;align-items:center;gap:6px;padding:3px 0;cursor:pointer;"><input type="checkbox" class="cs-ov-chk" data-ov="vwap_line" /> VWAP</label>
+            <div style="font-size:10px;text-transform:uppercase;letter-spacing:0.06em;color:#a855f7;font-weight:700;margin:8px 0 4px 0;border-top:1px solid #1e293b;padding-top:6px;">Signals, SMC &amp; Bands</div>
+            <label style="display:flex;align-items:center;gap:6px;padding:3px 0;cursor:pointer;"><input type="checkbox" class="cs-ov-chk" data-ov="smc_order_blocks" /> SMC Order Blocks</label>
+            <label style="display:flex;align-items:center;gap:6px;padding:3px 0;cursor:pointer;"><input type="checkbox" class="cs-ov-chk" data-ov="supertrend_10_3" /> SuperTrend (10,3)</label>
+            <label style="display:flex;align-items:center;gap:6px;padding:3px 0;cursor:pointer;"><input type="checkbox" class="cs-ov-chk" data-ov="atr_channel" /> ATR Channel</label>
+            <label style="display:flex;align-items:center;gap:6px;padding:3px 0;cursor:pointer;"><input type="checkbox" class="cs-ov-chk" data-ov="pivots" /> Pivot Points</label>
+          </div>
+        </div>
         <button class="btn btn-secondary" id="csToggleSubBtn" title="Hide bottom RSI/Oscillator pane and expand main chart (or double-click chart)">⤢ Hide RSI / Expand</button>
         <button class="btn btn-secondary" id="csFullscreenBtn" title="Toggle Full Screen">⛶ Full Screen</button>
         <button class="btn btn-secondary" id="csOpenStudioBtn">ƒx Pine Editor</button>
@@ -686,6 +693,7 @@ plot(ta.ema(close, 21), title='EMA 21', color='#f59e0b', overlay=True)</textarea
   </div>
 
   <script src="/static/suite.js?v=16"></script>
-  <script src="/static/chart_studio.js?v=7"></script>
+  <script src="/static/common/azq_chart_widget.js?v=1"></script>
+  <script src="/static/chart_studio.js?v=8"></script>
 </body>
 </html>

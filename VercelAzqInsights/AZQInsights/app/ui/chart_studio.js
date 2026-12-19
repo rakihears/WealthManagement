@@ -9,11 +9,25 @@
   let subSeriesList = [];
   let activeOverlays = new Set(["ema20", "ema50"]);
   let activeDrawTool = "cursor";
-  let pendingPoint = null;
+  let drawCtrl = null;
   let lastCandles = [];
   let priceLines = [];
   let subHidden = false;
   let lastSourceLabel = "primary_feed";
+
+  function ensureDrawCtrl() {
+    if (!drawCtrl && window.AZQChartWidget) {
+      drawCtrl = window.AZQChartWidget.createDrawingController({
+        baseUrl: BASE,
+        getSymbol: getSym,
+        getMainChart: () => mainChart,
+        getMainSeries: () => mainSeries,
+        getCandles: () => lastCandles,
+        getHudEl: () => document.getElementById("csHud"),
+      });
+    }
+    return drawCtrl;
+  }
 
   function ensureCharts() {
     const mainEl = document.getElementById("csMainChart");
@@ -34,22 +48,57 @@
       };
       mainChart = LightweightCharts.createChart(mainEl, { ...opts, height: 430 });
       subChart = LightweightCharts.createChart(subEl, { ...opts, height: 150 });
+      let syncingRange = false;
       mainChart.timeScale().subscribeVisibleLogicalRangeChange((range) => {
-        if (range && subChart) subChart.timeScale().setVisibleLogicalRange(range);
+        if (syncingRange || !range || !subChart) return;
+        syncingRange = true;
+        try { subChart.timeScale().setVisibleLogicalRange(range); } catch (_) {}
+        syncingRange = false;
       });
+      subChart.timeScale().subscribeVisibleLogicalRangeChange((range) => {
+        if (syncingRange || !range || !mainChart) return;
+        syncingRange = true;
+        try { mainChart.timeScale().setVisibleLogicalRange(range); } catch (_) {}
+        syncingRange = false;
+      });
+      let syncingCross = false;
       mainChart.subscribeCrosshairMove((param) => {
-        if (!param || !param.time || !mainSeries) return;
-        const bar = param.seriesData.get(mainSeries);
-        if (!bar) return;
+        if (syncingCross) return;
+        syncingCross = true;
         const hud = document.getElementById("csHud");
-        if (bar.open !== undefined) {
-          const chg = bar.close - bar.open;
-          const pct = bar.open ? (chg / bar.open) * 100 : 0;
-          const cls = chg >= 0 ? "#34d399" : "#f87171";
-          hud.innerHTML = `<strong>${getSym()}</strong> [${lastSourceLabel}] | O: ${bar.open} H: ${bar.high} L: ${bar.low} C: <span style="color:${cls}">${bar.close} (${chg >= 0 ? "+" : ""}${chg.toFixed(2)} / ${pct.toFixed(2)}%)</span>`;
-        } else if (bar.value !== undefined) {
-          hud.innerHTML = `<strong>${getSym()}</strong> [${lastSourceLabel}] | Price: ${bar.value}`;
+        if (param && param.time !== undefined && mainSeries) {
+          const bar = param.seriesData.get(mainSeries);
+          if (bar) {
+            if (bar.open !== undefined) {
+              const chg = bar.close - bar.open;
+              const pct = bar.open ? (chg / bar.open) * 100 : 0;
+              const cls = chg >= 0 ? "#34d399" : "#f87171";
+              hud.innerHTML = `<strong>${getSym()}</strong> [${lastSourceLabel}] | Candles: <strong>${lastCandles.length}</strong> | O: ${bar.open} H: ${bar.high} L: ${bar.low} C: <span style="color:${cls}">${bar.close} (${chg >= 0 ? "+" : ""}${chg.toFixed(2)} / ${pct.toFixed(2)}%)</span>`;
+            } else if (bar.value !== undefined) {
+              hud.innerHTML = `<strong>${getSym()}</strong> [${lastSourceLabel}] | Candles: <strong>${lastCandles.length}</strong> | Price: ${bar.value}`;
+            }
+          }
+          if (subSeriesList[0] && typeof subChart.setCrosshairPosition === "function") {
+            const subPt = subSeriesList[0].dataByIndex ? null : undefined;
+            try { subChart.setCrosshairPosition(0, param.time, subSeriesList[0]); } catch (_) {}
+          }
+        } else if (typeof subChart.clearCrosshairPosition === "function") {
+          try { subChart.clearCrosshairPosition(); } catch (_) {}
         }
+        syncingCross = false;
+      });
+      subChart.subscribeCrosshairMove((param) => {
+        if (syncingCross) return;
+        syncingCross = true;
+        if (param && param.time !== undefined && mainSeries && typeof mainChart.setCrosshairPosition === "function") {
+          const bar = lastCandles.find((c) => c.time === param.time);
+          if (bar) {
+            try { mainChart.setCrosshairPosition(bar.close, param.time, mainSeries); } catch (_) {}
+          }
+        } else if (typeof mainChart.clearCrosshairPosition === "function") {
+          try { mainChart.clearCrosshairPosition(); } catch (_) {}
+        }
+        syncingCross = false;
       });
       mainChart.subscribeClick(onChartClick);
       window.addEventListener("resize", () => {
@@ -104,62 +153,13 @@
   }
 
   async function onChartClick(param) {
-    if (activeDrawTool === "cursor" || !param || !param.point || !mainSeries) return;
-    const price = mainSeries.coordinateToPrice(param.point.y);
-    if (price === null || price === undefined) return;
-    const sym = getSym();
-
-    if (activeDrawTool === "hline") {
-      await fetch(`${BASE}/api/v1/azq/chart/drawings/${sym}`, {
-        method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ type: "hline", price: Number(price.toFixed(2)), label: `S/R ${price.toFixed(1)}`, color: "#f59e0b" }),
-      });
-      await loadDrawings();
-      return;
-    }
-
-    if (activeDrawTool === "trendline" || activeDrawTool === "fib") {
-      if (!pendingPoint) {
-        pendingPoint = { time: param.time || (lastCandles[lastCandles.length - 1]?.time), price: Number(price.toFixed(2)) };
-        document.getElementById("csHud").textContent = `Click 2nd point on chart to complete ${activeDrawTool}...`;
-      } else {
-        const p2 = { time: param.time || (lastCandles[lastCandles.length - 1]?.time), price: Number(price.toFixed(2)) };
-        await fetch(`${BASE}/api/v1/azq/chart/drawings/${sym}`, {
-          method: "POST", headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            type: activeDrawTool, price: pendingPoint.price, price2: p2.price,
-            time1: Number(pendingPoint.time), time2: Number(p2.time),
-            color: activeDrawTool === "fib" ? "#a855f7" : "#38bdf8",
-          }),
-        });
-        pendingPoint = null;
-        await loadDrawings();
-      }
-    }
+    const dc = ensureDrawCtrl();
+    if (dc) return dc.handleClick(param);
   }
 
   async function loadDrawings() {
-    if (!mainSeries) return;
-    priceLines.forEach((pl) => mainSeries.removePriceLine(pl));
-    priceLines = [];
-    const sym = getSym();
-    const drawings = await fetch(`${BASE}/api/v1/azq/chart/drawings/${sym}`).then((r) => r.json());
-    for (const d of drawings) {
-      if (d.type === "hline" && d.price) {
-        priceLines.push(mainSeries.createPriceLine({ price: d.price, color: d.color || "#f59e0b", lineWidth: 1, title: d.label || "S/R" }));
-      } else if (d.type === "fib" && d.price && d.price2) {
-        const hi = Math.max(d.price, d.price2), lo = Math.min(d.price, d.price2);
-        [0, 0.236, 0.382, 0.5, 0.618, 0.786, 1].forEach((lvl) => {
-          const px = Number((hi - (hi - lo) * lvl).toFixed(2));
-          priceLines.push(mainSeries.createPriceLine({ price: px, color: "#a855f7", lineStyle: 2, lineWidth: 1, title: `Fib ${(lvl * 100).toFixed(1)}%` }));
-        });
-      } else if (d.type === "trendline" && d.time1 && d.time2 && d.price && d.price2) {
-        const tl = mainChart.addLineSeries({ color: d.color || "#38bdf8", lineWidth: 2, priceLineVisible: false });
-        const pts = [{ time: d.time1, value: d.price }, { time: d.time2, value: d.price2 }].sort((a, b) => a.time - b.time);
-        if (pts[0].time !== pts[1].time) tl.setData(pts);
-        overlaySeriesList.push(tl);
-      }
-    }
+    const dc = ensureDrawCtrl();
+    if (dc) return dc.renderDrawings();
   }
 
   async function runScriptOnChart(code, times) {
@@ -270,6 +270,16 @@
     }
 
     await loadDrawings();
+    if (lastCandles.length) {
+      const b = lastCandles[lastCandles.length - 1];
+      const hud = document.getElementById("csHud");
+      if (hud) {
+        const chg = b.close - b.open;
+        const pct = b.open ? (chg / b.open) * 100 : 0;
+        const cls = chg >= 0 ? "#34d399" : "#f87171";
+        hud.innerHTML = `<strong>${getSym()}</strong> [${lastSourceLabel}] | Candles: <strong>${lastCandles.length}</strong> | O: ${b.open} H: ${b.high} L: ${b.low} C: <span style="color:${cls}">${b.close} (${chg >= 0 ? "+" : ""}${chg.toFixed(2)} / ${pct.toFixed(2)}%)</span>`;
+      }
+    }
     mainChart.timeScale().fitContent();
     loadDerivativesStrip();
   }
@@ -335,26 +345,38 @@
     }
   }
 
-  document.querySelectorAll(".cs-ov-btn").forEach((btn) => {
-    if (activeOverlays.has(btn.dataset.ov)) btn.className = "btn btn-primary cs-ov-btn";
-    btn.addEventListener("click", () => {
-      if (activeOverlays.has(btn.dataset.ov)) { activeOverlays.delete(btn.dataset.ov); btn.className = "btn btn-secondary cs-ov-btn"; }
-      else { activeOverlays.add(btn.dataset.ov); btn.className = "btn btn-primary cs-ov-btn"; }
+  if (window.AZQChartWidget) {
+    window.AZQChartWidget.initGroupedMenu("csIndMenuBtn", "csIndMenu");
+  }
+  const updateIndMenuBadge = () => {
+    const btn = document.getElementById("csIndMenuBtn");
+    if (btn) btn.textContent = `📊 Indicators (${activeOverlays.size}) ▾`;
+  };
+  document.querySelectorAll(".cs-ov-chk").forEach((chk) => {
+    chk.checked = activeOverlays.has(chk.dataset.ov);
+    chk.addEventListener("change", () => {
+      if (chk.checked) activeOverlays.add(chk.dataset.ov);
+      else activeOverlays.delete(chk.dataset.ov);
+      updateIndMenuBadge();
       loadChart();
     });
   });
+  updateIndMenuBadge();
 
   document.querySelectorAll(".cs-draw-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       activeDrawTool = btn.dataset.draw;
-      pendingPoint = null;
+      const dc = ensureDrawCtrl();
+      if (dc) dc.setTool(activeDrawTool);
       document.querySelectorAll(".cs-draw-btn").forEach((b) => (b.className = "btn btn-secondary cs-draw-btn"));
       btn.className = "btn btn-primary cs-draw-btn";
     });
   });
 
   document.getElementById("csClearDrawBtn").addEventListener("click", async () => {
-    await fetch(`${BASE}/api/v1/azq/chart/drawings/${getSym()}`, { method: "DELETE" });
+    const dc = ensureDrawCtrl();
+    if (dc) await dc.clearAll();
+    else await fetch(`${BASE}/api/v1/azq/chart/drawings/${getSym()}`, { method: "DELETE" });
     loadChart();
   });
 

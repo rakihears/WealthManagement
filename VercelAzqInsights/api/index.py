@@ -42,6 +42,11 @@ app.add_middleware(
 )
 
 app.include_router(kotak_neo_router, prefix="/api/v1/azq")
+@app.get("/static/common/azq_chart_widget.js")
+async def azq_common_chart_widget_js():
+    return FileResponse(str(BASE_DIR / "CommonChartKit" / "ui" / "azq_chart_widget.js"))
+
+
 app.mount("/static", StaticFiles(directory=str(UI_DIR)), name="azq_static")
 
 

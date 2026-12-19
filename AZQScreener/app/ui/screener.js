@@ -436,6 +436,7 @@
         e2: d.series.ema34?.[i],
         e3: d.series.ema55?.[i],
         e4: d.series.ema89?.[i],
+        subVal: d.series.rsi?.[i],
         rsi: d.series.rsi?.[i],
       });
     });
@@ -448,51 +449,50 @@
     };
     if (candles.length) renderHud(barByTime.get(candles[candles.length - 1].time));
 
-    let syncingRange = false;
-    taMainChart.timeScale().subscribeVisibleLogicalRangeChange((range) => {
-      if (syncingRange || !range) return;
-      syncingRange = true;
-      taRsiChart.timeScale().setVisibleLogicalRange(range);
-      syncingRange = false;
+    document.querySelectorAll(".ta-tf-btn").forEach((b) => {
+      b.classList.toggle("btn-primary", b.dataset.tf === tf);
     });
-    taRsiChart.timeScale().subscribeVisibleLogicalRangeChange((range) => {
-      if (syncingRange || !range) return;
-      syncingRange = true;
-      taMainChart.timeScale().setVisibleLogicalRange(range);
-      syncingRange = false;
-    });
+    const updateTaIndBadge = () => {
+      const btn = document.getElementById("taIndMenuBtn");
+      const n = ["taShowEmas", "taShowSignals", "taShowRsi"].filter((id) => document.getElementById(id)?.checked !== false).length;
+      if (btn) btn.textContent = `📊 Indicators (${n}) ▾`;
+    };
+    updateTaIndBadge();
+    if (emaChk) emaChk.onchange = () => { applyChartToggles(); updateTaIndBadge(); };
+    if (sigChk) sigChk.onchange = () => { applyChartToggles(); updateTaIndBadge(); };
+    if (rsiChk) {
+      rsiChk.checked = !taRsiHidden;
+      rsiChk.onchange = () => { taRsiHidden = !rsiChk.checked; syncTaChartHeights(); updateTaIndBadge(); };
+    }
 
-    let syncingCross = false;
-    taMainChart.subscribeCrosshairMove((param) => {
-      if (syncingCross) return;
-      syncingCross = true;
-      if (param && param.time !== undefined && barByTime.has(param.time)) {
-        const b = barByTime.get(param.time);
-        renderHud(b);
-        if (b.rsi !== null && b.rsi !== undefined && typeof taRsiChart.setCrosshairPosition === "function") {
-          taRsiChart.setCrosshairPosition(b.rsi, param.time, rs);
-        }
-      } else {
-        if (candles.length) renderHud(barByTime.get(candles[candles.length - 1].time));
-        if (typeof taRsiChart.clearCrosshairPosition === "function") taRsiChart.clearCrosshairPosition();
+    if (window.AZQChartWidget) {
+      window.AZQChartWidget.linkCharts(
+        taMainChart,
+        taRsiChart,
+        () => cs || emaSeriesList[0],
+        () => rs,
+        barByTime,
+        candles,
+        renderHud
+      );
+      if (!window._taDrawState) window._taDrawState = { ticker: "RELIANCE", candles: [], mainChart: null, mainSeries: null };
+      window._taDrawState.ticker = d.ticker || "RELIANCE";
+      window._taDrawState.candles = candles;
+      window._taDrawState.mainChart = taMainChart;
+      window._taDrawState.mainSeries = cs || emaSeriesList[0];
+      if (!window._taDrawCtrl) {
+        window._taDrawCtrl = window.AZQChartWidget.createDrawingController({
+          baseUrl: window.location.protocol === "file:" ? "http://127.0.0.1:8010" : "",
+          getSymbol: () => window._taDrawState.ticker,
+          getMainChart: () => window._taDrawState.mainChart,
+          getMainSeries: () => window._taDrawState.mainSeries,
+          getCandles: () => window._taDrawState.candles,
+          getHudEl: () => document.getElementById("taOhlcHud"),
+        });
       }
-      syncingCross = false;
-    });
-    taRsiChart.subscribeCrosshairMove((param) => {
-      if (syncingCross) return;
-      syncingCross = true;
-      const targetS = cs || emaSeriesList[0];
-      if (param && param.time !== undefined && barByTime.has(param.time) && targetS) {
-        const b = barByTime.get(param.time);
-        renderHud(b);
-        if (typeof taMainChart.setCrosshairPosition === "function") {
-          taMainChart.setCrosshairPosition(b.close, param.time, targetS);
-        }
-      } else if (typeof taMainChart.clearCrosshairPosition === "function") {
-        taMainChart.clearCrosshairPosition();
-      }
-      syncingCross = false;
-    });
+      taMainChart.subscribeClick((p) => window._taDrawCtrl.handleClick(p));
+      window._taDrawCtrl.renderDrawings();
+    }
 
     taMainChart.timeScale().fitContent();
     taRsiChart.timeScale().fitContent();
@@ -614,6 +614,27 @@
       }
     });
   }
+  if (window.AZQChartWidget) {
+    window.AZQChartWidget.initGroupedMenu("taIndMenuBtn", "taIndMenu");
+  }
+  document.querySelectorAll(".ta-tf-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const gf = document.getElementById("globalTf");
+      if (gf) gf.value = btn.dataset.tf;
+      scanAll(false);
+      loadTechnicalDeepDive();
+    });
+  });
+  document.querySelectorAll(".ta-draw-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (window._taDrawCtrl) window._taDrawCtrl.setTool(btn.dataset.draw);
+      document.querySelectorAll(".ta-draw-btn").forEach((b) => b.classList.remove("btn-primary"));
+      btn.classList.add("btn-primary");
+    });
+  });
+  document.getElementById("taClearDrawBtn")?.addEventListener("click", async () => {
+    if (window._taDrawCtrl) await window._taDrawCtrl.clearAll();
+  });
   const taToggleBtn = document.getElementById("taToggleRsiBtn");
   if (taToggleBtn) taToggleBtn.addEventListener("click", toggleTaRsi);
   const taMainEl = document.getElementById("taChartMain");

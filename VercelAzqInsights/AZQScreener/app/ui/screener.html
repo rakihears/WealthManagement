@@ -249,11 +249,31 @@
           <div id="taOhlcHud" style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;font-family:ui-monospace,monospace;">
             <span style="color:var(--muted);">Move cursor over chart for bar OHLCV</span>
           </div>
-          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
             <span id="taCandleCount" class="pill p-hold">Candles: —</span>
-            <label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;"><input type="checkbox" id="taShowEmas" checked /> EMA Script</label>
-            <label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;"><input type="checkbox" id="taShowSignals" checked /> Buy/Sell/Hold Signals</label>
-            <label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;"><input type="checkbox" id="taShowRsi" checked /> RSI Pane</label>
+            <div style="display:inline-flex;gap:2px;background:#0b0f17;padding:2px;border-radius:6px;border:1px solid var(--border);">
+              <button type="button" class="btn ta-tf-btn" data-tf="DAILY" style="padding:3px 7px;font-size:11px;">1D</button>
+              <button type="button" class="btn ta-tf-btn" data-tf="WEEKLY" style="padding:3px 7px;font-size:11px;">1W</button>
+              <button type="button" class="btn ta-tf-btn" data-tf="MONTHLY" style="padding:3px 7px;font-size:11px;">1M</button>
+              <button type="button" class="btn ta-tf-btn" data-tf="INTRADAY_15M" style="padding:3px 7px;font-size:11px;">15m</button>
+            </div>
+            <div style="position:relative;display:inline-block;">
+              <button type="button" class="btn" id="taIndMenuBtn" style="padding:4px 9px;font-size:11px;">📊 Indicators (3) ▾</button>
+              <div id="taIndMenu" style="display:none;position:absolute;top:100%;right:0;margin-top:4px;z-index:999;min-width:225px;background:#0f172a;border:1px solid #334155;border-radius:10px;padding:10px;box-shadow:0 12px 32px rgba(0,0,0,0.65);font-size:12px;">
+                <div style="font-size:10px;text-transform:uppercase;letter-spacing:0.06em;color:#38bdf8;font-weight:700;margin-bottom:4px;">Moving Averages</div>
+                <label style="display:flex;align-items:center;gap:6px;padding:3px 0;cursor:pointer;"><input type="checkbox" id="taShowEmas" checked /> EMA Script (Auto TF)</label>
+                <div style="font-size:10px;text-transform:uppercase;letter-spacing:0.06em;color:#a855f7;font-weight:700;margin:8px 0 4px 0;border-top:1px solid #1e293b;padding-top:6px;">Signals &amp; Oscillators</div>
+                <label style="display:flex;align-items:center;gap:6px;padding:3px 0;cursor:pointer;"><input type="checkbox" id="taShowSignals" checked /> Buy/Sell/Hold Markers</label>
+                <label style="display:flex;align-items:center;gap:6px;padding:3px 0;cursor:pointer;"><input type="checkbox" id="taShowRsi" checked /> RSI (14) Subpane</label>
+              </div>
+            </div>
+            <div style="display:inline-flex;gap:3px;align-items:center;">
+              <button type="button" class="btn btn-primary ta-draw-btn" data-draw="cursor" style="padding:3px 7px;font-size:11px;">↖</button>
+              <button type="button" class="btn ta-draw-btn" data-draw="hline" style="padding:3px 7px;font-size:11px;">― H-Line</button>
+              <button type="button" class="btn ta-draw-btn" data-draw="trendline" style="padding:3px 7px;font-size:11px;">╱ Trend</button>
+              <button type="button" class="btn ta-draw-btn" data-draw="fib" style="padding:3px 7px;font-size:11px;">Fib</button>
+              <button type="button" class="btn" id="taClearDrawBtn" style="padding:3px 7px;font-size:11px;">✕</button>
+            </div>
           </div>
         </div>
         <div id="taChartMain" style="height:380px;"></div>
@@ -369,7 +389,8 @@
     </div>
   </div>
 
-  <script src="/static/screener.js?v=10"></script>
+  <script src="/static/common/azq_chart_widget.js?v=1"></script>
+  <script src="/static/screener.js?v=11"></script>
   <script>
     (function () {
       const logos = ["/static/azq_logo.jpg","/static/azq_logo_10.jpg","/static/azq_logo_10_smooth.jpg","/static/azq_logo_12.jpg","/static/azq_logo_vector_1797523791069.jpg"];

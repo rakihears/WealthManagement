@@ -303,6 +303,11 @@ async def serve_screener_js():
     return FileResponse(str(PUBLIC_DIR / "screener.js"), headers={"Cache-Control": "no-store"})
 
 
+@app.get("/static/common/azq_chart_widget.js")
+async def serve_common_widget_js():
+    return FileResponse(str(PUBLIC_DIR / "azq_chart_widget.js"), headers={"Cache-Control": "no-store"})
+
+
 @app.get("/api/v1/azq/screener/universe")
 async def api_universe():
     return load_universe()

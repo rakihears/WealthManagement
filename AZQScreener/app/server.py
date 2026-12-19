@@ -39,6 +39,13 @@ app.add_middleware(
 
 app.include_router(kite_watchlist_router, prefix="/api/v1/azq")
 app.include_router(kite_watchlist_router, prefix="/api/kite-watchlist")
+
+
+@app.get("/static/common/azq_chart_widget.js")
+async def azq_common_chart_widget_js():
+    return FileResponse(str(ROOT_DIR / "CommonChartKit" / "ui" / "azq_chart_widget.js"))
+
+
 app.mount("/static", StaticFiles(directory=str(UI_DIR)), name="kite_ui_static")
 
 

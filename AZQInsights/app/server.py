@@ -46,6 +46,11 @@ async def azq_common_chart_widget_js():
     return FileResponse(str(ROOT_DIR / "CommonChartKit" / "ui" / "azq_chart_widget.js"))
 
 
+@app.get("/static/screener.js")
+async def azq_screener_js():
+    return FileResponse(str(ROOT_DIR / "AZQScreener" / "app" / "ui" / "screener.js"))
+
+
 app.mount("/static", StaticFiles(directory=str(UI_DIR)), name="kotak_ui_static")
 
 
@@ -80,11 +85,6 @@ async def azq_suite_page():
 @app.get("/screener")
 async def azq_screener_page():
     return FileResponse(str(ROOT_DIR / "AZQScreener" / "app" / "ui" / "screener.html"))
-
-
-@app.get("/static/screener.js")
-async def azq_screener_js():
-    return FileResponse(str(ROOT_DIR / "AZQScreener" / "app" / "ui" / "screener.js"))
 
 
 @app.get("/api/info")

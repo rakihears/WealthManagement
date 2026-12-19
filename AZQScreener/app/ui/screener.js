@@ -432,6 +432,7 @@
     candles.forEach((c, i) => {
       barByTime.set(c.time, {
         ...c,
+        prevClose: i > 0 ? candles[i - 1].close : c.open,
         e1: d.series.ema21?.[i],
         e2: d.series.ema34?.[i],
         e3: d.series.ema55?.[i],
@@ -443,9 +444,12 @@
     const renderHud = (bar) => {
       const hud = document.getElementById("taOhlcHud");
       if (!hud || !bar) return;
-      const chg = bar.close - bar.open;
+      const basePx = bar.prevClose || bar.open;
+      const chg = bar.close - basePx;
+      const pct = basePx ? (chg / basePx) * 100 : 0;
       const col = chg >= 0 ? "#34d399" : "#f87171";
-      hud.innerHTML = `<span>O:<strong style="color:${col}">${bar.open}</strong></span><span>H:<strong style="color:${col}">${bar.high}</strong></span><span>L:<strong style="color:${col}">${bar.low}</strong></span><span>C:<strong style="color:${col}">${bar.close}</strong></span><span>Vol:<strong>${bar.volume ?? 0}</strong></span><span style="color:#38bdf8;">EMA${emaLabels[0]}:${fmt(bar.e1)}</span><span style="color:#a855f7;">RSI:${fmt(bar.rsi)}</span>`;
+      const sign = chg >= 0 ? "+" : "";
+      hud.innerHTML = `<span>O:<strong style="color:${col}">${bar.open}</strong></span><span>H:<strong style="color:${col}">${bar.high}</strong></span><span>L:<strong style="color:${col}">${bar.low}</strong></span><span>C:<strong style="color:${col}">${bar.close} (${sign}${chg.toFixed(2)} / ${sign}${pct.toFixed(2)}%)</strong></span><span>Vol:<strong>${bar.volume ?? 0}</strong></span><span style="color:#38bdf8;">EMA${emaLabels[0]}:${fmt(bar.e1)}</span><span style="color:#a855f7;">RSI:${fmt(bar.rsi)}</span>`;
     };
     if (candles.length) renderHud(barByTime.get(candles[candles.length - 1].time));
 
@@ -535,7 +539,15 @@
     const { kind, ticker } = pendingUniDelete;
     closeUniConfirm();
     await fetch(`${API}/screener/universe/${kind}/${encodeURIComponent(ticker)}`, { method: "DELETE" });
-    loadUniverse();
+    const backWlBtn = document.getElementById("btnBackWatchlist");
+  if (backWlBtn) {
+    if (window.location.hostname.includes("azq-screener.vercel.app")) {
+      backWlBtn.href = "https://azq-insights.vercel.app/";
+    } else if (window.location.port === "8010") {
+      backWlBtn.href = "http://127.0.0.1:8011/";
+    }
+  }
+  loadUniverse();
   });
   window.delStock = (t, name) => openUniConfirm(currentMarket === "US" ? "us-stocks" : "stocks", t, name);
   window.delIndex = (t, name) => openUniConfirm(currentMarket === "US" ? "us-indices" : "indices", t, name);
@@ -654,16 +666,40 @@
       method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ name: document.getElementById("uStockName").value, ticker: document.getElementById("uStockTicker").value, sector: document.getElementById("uStockSector").value }),
     });
-    loadUniverse();
+    const backWlBtn = document.getElementById("btnBackWatchlist");
+  if (backWlBtn) {
+    if (window.location.hostname.includes("azq-screener.vercel.app")) {
+      backWlBtn.href = "https://azq-insights.vercel.app/";
+    } else if (window.location.port === "8010") {
+      backWlBtn.href = "http://127.0.0.1:8011/";
+    }
+  }
+  loadUniverse();
   });
   document.getElementById("btnAddIndex").addEventListener("click", async () => {
     await fetch(`${API}/screener/universe/indices`, {
       method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ tv_symbol: document.getElementById("uIxTv").value, gf_symbol: document.getElementById("uIxGf").value, name: document.getElementById("uIxName").value }),
     });
-    loadUniverse();
+    const backWlBtn = document.getElementById("btnBackWatchlist");
+  if (backWlBtn) {
+    if (window.location.hostname.includes("azq-screener.vercel.app")) {
+      backWlBtn.href = "https://azq-insights.vercel.app/";
+    } else if (window.location.port === "8010") {
+      backWlBtn.href = "http://127.0.0.1:8011/";
+    }
+  }
+  loadUniverse();
   });
 
+  const backWlBtn = document.getElementById("btnBackWatchlist");
+  if (backWlBtn) {
+    if (window.location.hostname.includes("azq-screener.vercel.app")) {
+      backWlBtn.href = "https://azq-insights.vercel.app/";
+    } else if (window.location.port === "8010") {
+      backWlBtn.href = "http://127.0.0.1:8011/";
+    }
+  }
   loadUniverse();
   scanAll(false);
 })();

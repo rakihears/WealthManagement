@@ -47,6 +47,11 @@ async def azq_common_chart_widget_js():
     return FileResponse(str(BASE_DIR / "CommonChartKit" / "ui" / "azq_chart_widget.js"))
 
 
+@app.get("/static/screener.js")
+async def azq_screener_js():
+    return FileResponse(str(KITE_UI_DIR / "screener.js"))
+
+
 app.mount("/static", StaticFiles(directory=str(UI_DIR)), name="azq_static")
 
 
@@ -77,11 +82,6 @@ async def banknifty_spread_page():
 @app.get("/screener")
 async def azq_screener_page():
     return FileResponse(str(KITE_UI_DIR / "screener.html"))
-
-
-@app.get("/static/screener.js")
-async def azq_screener_js():
-    return FileResponse(str(KITE_UI_DIR / "screener.js"))
 
 
 @app.get("/health")

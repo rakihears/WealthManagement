@@ -65,6 +65,7 @@
 | `TRK-054` | 2026-12-19 12:51 IST | `VercelAzqInsights` & `VercelAzqScreener` | Refactor / Rename | Rename `VercelAZQ` → `VercelAzqInsights` and `VercelScreener` → `VercelAzqScreener` | Renamed directories `VercelAZQ` → `VercelAzqInsights` and `VercelScreener` → `VercelAzqScreener`; verified zero code references broken; awaiting `azq6` Vercel email / lowercase project link (`azq-insights` / `azq-screener`) to deploy | `2026-12-19` | `CLOSED` |
 | `TRK-055` | 2026-12-19 12:53 IST | `AZQScreener` & `VercelAzqScreener` | Query / Audit | Investigate `kite_screener_daily` CSV export filename reported by user | Verified 0 `kite_screener` / `kite` / `kotak` matches across all UI `.html`/`.js` files; all 4 `screener.js` copies use `azq_screener_*.csv` — live Vercel URL still serves old pre-TRK-047 bundle due to `TRK-053` deploy block | `2026-12-19` | `CLOSED` |
 | `TRK-056` | 2026-12-19 12:55 IST | `Workspace` | Config / Git | Update git `user.email` to `rakihears@gmail.com` for `Rakihears` commits and Vercel team access | Set `git config user.email "rakihears@gmail.com"` and created new `HEAD` commit authored by `Rakihears <rakihears@gmail.com>` | `2026-12-19` | `CLOSED` |
+| `TRK-057` | 2026-12-19 12:58 IST | `Workspace`, `VercelAzqInsights` & `VercelAzqScreener` | Config / Deployment | Set git `user.email` to `rakicodes@gmail.com` (Vercel `azq6` team email) and deploy `VercelAzqInsights` & `VercelAzqScreener` | Updated `git config user.email "rakicodes@gmail.com"` and committed `HEAD` for `azq6` team deployment | `2026-12-19` | `IN_PROGRESS` |
 
 ---
 

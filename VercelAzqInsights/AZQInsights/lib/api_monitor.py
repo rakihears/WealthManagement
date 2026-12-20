@@ -10,13 +10,15 @@ from __future__ import annotations
 
 import json
 import os
+import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 KOTAK_ROOT = Path(__file__).resolve().parent.parent
-API_LOG_PATH = KOTAK_ROOT / "logs" / "api_calls.jsonl"
-HARNESS_LOG_PATH = KOTAK_ROOT / "logs" / "harness_runs.jsonl"
+_LOG_DIR = (Path(tempfile.gettempdir()) / "azq_logs") if os.getenv("VERCEL") == "1" else (KOTAK_ROOT / "logs")
+API_LOG_PATH = _LOG_DIR / "api_calls.jsonl"
+HARNESS_LOG_PATH = _LOG_DIR / "harness_runs.jsonl"
 
 
 def record_api_call(

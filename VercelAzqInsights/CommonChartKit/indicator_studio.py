@@ -11,13 +11,47 @@ from __future__ import annotations
 import ast
 import json
 import math
+from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
+IST = timezone(timedelta(hours=5, minutes=30))
 KITE_ROOT = Path(__file__).resolve().parent.parent
 INDICATORS_FILE = KITE_ROOT / "data" / "indicators.json"
 
 DEFAULT_PRESETS: List[Dict[str, Any]] = [
+    {
+        "id": "intraday_15m_ma_sr",
+        "name": "Intraday <=15m (5/8/13/21 EMA + VWAP + S/R)",
+        "timeframe_scope": "INTRADAY",
+        "version": "1.0.0",
+        "enabled": False,
+        "code": (
+            "plot(ta.ema(close, 5), title='EMA 5', color='#22c55e', overlay=True)\n"
+            "plot(ta.ema(close, 8), title='EMA 8', color='#f59e0b', overlay=True)\n"
+            "plot(ta.ema(close, 13), title='EMA 13', color='#eab308', overlay=True)\n"
+            "plot(ta.ema(close, 21), title='EMA 21', color='#ef4444', overlay=True)\n"
+            "plot(ta.vwap(), title='VWAP', color='#38bdf8', overlay=True)\n"
+            "res, sup = ta.sr_levels(15)\n"
+            "plot(res, title='15m Resistance', color='#f472b6', overlay=True)\n"
+            "plot(sup, title='15m Support', color='#2dd4bf', overlay=True)\n"
+        ),
+    },
+    {
+        "id": "daily_breakout_monthly_confirm",
+        "name": "Daily Breakout + Monthly Confirmation (21/34/55/89/200 + S/R)",
+        "timeframe_scope": "DAILY",
+        "version": "1.0.0",
+        "enabled": False,
+        "code": (
+            "plot(ta.ema(close, 21), title='21 EMA', color='#22c55e', overlay=True)\n"
+            "plot(ta.ema(close, 55), title='55 EMA', color='#eab308', overlay=True)\n"
+            "plot(ta.ema(close, 200), title='200 EMA', color='#3b82f6', overlay=True)\n"
+            "res, sup = ta.sr_levels(20)\n"
+            "plot(res, title='Daily Resistance (20P)', color='#f59e0b', overlay=True)\n"
+            "plot(sup, title='Daily Support (20P)', color='#38bdf8', overlay=True)\n"
+        ),
+    },
     {
         "id": "intraday_5_8_13_21",
         "name": "Intraday 15m (5/8/13/21 + VWAP)",
@@ -544,3 +578,77 @@ def evaluate_indicator_script(
     }
     exec(compile(code, "<indicator_studio>", "exec"), env, env)
     return {"plots": plots, "hlines": hlines}
+
+
+def bump_semver(ver: str) -> str:
+    parts = (ver or "1.0.0").split(".")
+    if len(parts) == 3 and all(p.isdigit() for p in parts):
+        return f"{parts[0]}.{parts[1]}.{int(parts[2]) + 1}"
+    return "1.0.1"
+
+
+def normalize_tf_scope(tf: str) -> str:
+    t = (tf or "").strip().upper()
+    if t in {"1M_INT", "1M", "3M", "5M", "15M", "INTRADAY", "INTRADAY_15M"} or t.endswith("M"):
+        return "INTRADAY"
+    if t in {"1W", "WEEKLY"}:
+        return "WEEKLY"
+    if t in {"1MO", "MONTHLY"}:
+        return "MONTHLY"
+    return "DAILY"
+
+
+def select_indicators_for_timeframe(indicators: List[Dict[str, Any]], tf: str) -> List[Dict[str, Any]]:
+    scope = normalize_tf_scope(tf)
+    return [
+        ind for ind in indicators
+        if (ind.get("timeframe_scope", "ALL").upper() in {scope, "ALL"})
+    ]
+
+
+def save_versioned_indicator(
+    indicators_file: Path,
+    indicator_id: str,
+    name: str,
+    code: str,
+    timeframe_scope: str = "ALL",
+    note: str = "Updated indicator",
+) -> Dict[str, Any]:
+    """Create or update a named indicator with semantic versioning and change history."""
+    validate_indicator_ast(code)
+    items: List[Dict[str, Any]] = []
+    if indicators_file.exists():
+        items = json.loads(indicators_file.read_text(encoding="utf-8"))
+    now_ist = datetime.now(IST).strftime("%Y-%m-%d %H:%M:%S IST")
+    target = next((x for x in items if x.get("id") == indicator_id), None)
+    if target is None:
+        target = {
+            "id": indicator_id,
+            "name": name,
+            "timeframe_scope": timeframe_scope.upper(),
+            "version": "1.0.0",
+            "updated_at": now_ist,
+            "enabled": True,
+            "code": code,
+            "history": [{"version": "1.0.0", "updated_at": now_ist, "timeframe_scope": timeframe_scope.upper(), "note": note, "code": code}],
+        }
+        items.append(target)
+    else:
+        hist = list(target.get("history") or [])
+        hist.append({
+            "version": target.get("version", "1.0.0"),
+            "updated_at": target.get("updated_at", now_ist),
+            "timeframe_scope": target.get("timeframe_scope", "ALL"),
+            "note": note,
+            "code": target.get("code", ""),
+        })
+        new_ver = bump_semver(str(target.get("version", "1.0.0")))
+        target["name"] = name or target.get("name", indicator_id)
+        target["timeframe_scope"] = timeframe_scope.upper()
+        target["version"] = new_ver
+        target["updated_at"] = now_ist
+        target["code"] = code
+        target["history"] = hist[-20:]
+    indicators_file.parent.mkdir(parents=True, exist_ok=True)
+    indicators_file.write_text(json.dumps(items, indent=2), encoding="utf-8")
+    return target

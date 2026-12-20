@@ -1140,6 +1140,24 @@ async function loadMonitorLogs() {
         <td>${l.latency_ms} ms</td><td>${l.caller}</td>
         <td style="text-align:left;color:#f87171;">${l.error || "—"}</td>
       </tr>`).join("") || '<tr><td colspan="8" class="loading">No API calls logged yet.</td></tr>';
+
+    try {
+      const ipData = await fetch(`${API_BASE}/api/v1/azq/observability/ips`).then((r) => r.json());
+      const rl = ipData.rate_limit || {};
+      const enEl = document.getElementById("insObsEnabled");
+      const maxEl = document.getElementById("insObsMax");
+      const winEl = document.getElementById("insObsWin");
+      if (enEl && document.activeElement !== enEl) enEl.checked = !!rl.enabled;
+      if (maxEl && document.activeElement !== maxEl) maxEl.value = rl.max_requests ?? 120;
+      if (winEl && document.activeElement !== winEl) winEl.value = rl.window_seconds ?? 60;
+      const obsBody = document.getElementById("insObsBody");
+      if (obsBody) {
+        const rows = ipData.ips || [];
+        obsBody.innerHTML = rows.length
+          ? rows.map((r) => `<tr><td><code>${r.ip}</code></td><td><strong>${r.total_requests}</strong></td><td>${r.req_10s}/10s</td><td>${r.req_window}</td><td><strong>${r.freq_per_min}/min</strong></td><td class="${r.utilization_pct >= 80 ? "ce-text" : "pe-text"}">${r.utilization_pct}%</td><td class="${r.rate_limited_count > 0 ? "ce-text" : ""}">${r.rate_limited_count}</td><td>${r.avg_latency_ms} ms</td><td><code>${r.last_method} ${r.last_path}</code></td><td>${r.last_status}</td><td>${r.last_seen_ist}</td></tr>`).join("")
+          : '<tr><td colspan="11" class="loading">No incoming IP traffic recorded yet.</td></tr>';
+      }
+    } catch (_) {}
   } catch (e) {
     document.getElementById("monitorBody").innerHTML = `<tr><td colspan="8" class="ce-text">${e.message}</td></tr>`;
   } finally {
@@ -1155,6 +1173,22 @@ document.getElementById("saveSourceBtn").addEventListener("click", async () => {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ active }),
   });
+  loadMonitorLogs();
+});
+document.getElementById("insApplyRlBtn")?.addEventListener("click", async () => {
+  await fetch(`${API_BASE}/api/v1/azq/observability/rate-limit`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      enabled: document.getElementById("insObsEnabled")?.checked,
+      max_requests: Number(document.getElementById("insObsMax")?.value || 120),
+      window_seconds: Number(document.getElementById("insObsWin")?.value || 60),
+    }),
+  });
+  loadMonitorLogs();
+});
+document.getElementById("insResetObsBtn")?.addEventListener("click", async () => {
+  await fetch(`${API_BASE}/api/v1/azq/observability/reset`, { method: "POST" });
   loadMonitorLogs();
 });
 

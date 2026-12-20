@@ -341,6 +341,7 @@ async def delete_symbol_layout(symbol: str, name: str):
 # ---------- Breakout & EMA Screener (Screened Stocks List) ----------
 
 from AZQScreener.lib.screener_engine import (  # noqa: E402
+    compute_bullish_sectors,
     get_technical_deep_dive,
     load_signal_history,
     load_universe,
@@ -383,6 +384,41 @@ async def screener_technical(
 @router.get("/screener/history")
 async def screener_history():
     return load_signal_history()
+
+
+@router.get("/screener/bullish-sectors")
+async def screener_bullish_sectors(
+    timeframe: str = Query("DAILY"),
+    market: str = Query("IN"),
+    refresh: bool = Query(False),
+):
+    return compute_bullish_sectors(timeframe=timeframe, market=market, force_refresh=refresh)
+
+
+@router.get("/observability/ips")
+async def screener_observability_ips() -> Dict[str, Any]:
+    from CommonChartKit.ip_observability import get_ip_observability_snapshot
+
+    return get_ip_observability_snapshot()
+
+
+@router.post("/observability/rate-limit")
+async def screener_observability_rate_limit(payload: Dict[str, Any]) -> Dict[str, Any]:
+    from CommonChartKit.ip_observability import update_rate_limit_config
+
+    return update_rate_limit_config(
+        enabled=payload.get("enabled"),
+        max_requests=payload.get("max_requests"),
+        window_seconds=payload.get("window_seconds"),
+    )
+
+
+@router.post("/observability/reset")
+async def screener_observability_reset() -> Dict[str, Any]:
+    from CommonChartKit.ip_observability import reset_ip_observability
+
+    reset_ip_observability()
+    return {"status": "reset"}
 
 
 @router.get("/screener/universe")

@@ -20,6 +20,7 @@ if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
 from AZQScreener.app.router import router as kite_watchlist_router  # noqa: E402
+from CommonChartKit.ip_observability import ip_observability_middleware  # noqa: E402
 
 UI_DIR = Path(__file__).resolve().parent / "ui"
 
@@ -37,6 +38,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+app.middleware("http")(ip_observability_middleware)
 app.include_router(kite_watchlist_router, prefix="/api/v1/azq")
 app.include_router(kite_watchlist_router, prefix="/api/kite-watchlist")
 
@@ -44,6 +46,11 @@ app.include_router(kite_watchlist_router, prefix="/api/kite-watchlist")
 @app.get("/static/common/azq_chart_widget.js")
 async def azq_common_chart_widget_js():
     return FileResponse(str(ROOT_DIR / "CommonChartKit" / "ui" / "azq_chart_widget.js"))
+
+
+@app.get("/static/common/azq_nav_shell.js")
+async def azq_common_nav_shell_js():
+    return FileResponse(str(ROOT_DIR / "CommonChartKit" / "ui" / "azq_nav_shell.js"))
 
 
 app.mount("/static", StaticFiles(directory=str(UI_DIR)), name="kite_ui_static")

@@ -849,3 +849,80 @@ def get_technical_deep_dive(
         "chart_markers": chart_markers,
         "history_table": history_table,
     }
+
+
+def compute_bullish_sectors(
+    timeframe: str = "DAILY",
+    market: str = "IN",
+    force_refresh: bool = False,
+) -> Dict[str, Any]:
+    """Compute Bullish Sectors Screener (Indices & Stocks) matching the Bullish Sectors sheet."""
+    is_us = market.upper() == "US"
+    idx_scope = "us_indices" if is_us else "indices"
+    stk_scope = "us_stocks" if is_us else "stocks"
+
+    idx_scan = run_screener_scan(scope=idx_scope, timeframe=timeframe, force_refresh=force_refresh)
+    stk_scan = run_screener_scan(scope=stk_scope, timeframe=timeframe, force_refresh=force_refresh)
+
+    def _is_qualified(r: Dict[str, Any]) -> bool:
+        sig = (r.get("trade_signal") or "").upper()
+        pct_21 = float(r.get("price_vs_ema21_pct") or 0.0)
+        rsi_v = float(r.get("rsi") or 0.0)
+        return sig in ("BUY", "STRONG BUY") and pct_21 > 0.0 and rsi_v > 55.0
+
+    bull_indices = [r for r in idx_scan.get("rows", []) if _is_qualified(r)]
+    bull_indices.sort(key=lambda r: float(r.get("rsi") or 0.0), reverse=True)
+
+    sec_map: Dict[str, List[Dict[str, Any]]] = {}
+    for r in stk_scan.get("rows", []):
+        sec = (r.get("sector") or "Other").strip() or "Other"
+        sec_map.setdefault(sec, []).append(r)
+
+    sector_rows: List[Dict[str, Any]] = []
+    for sec in sorted(sec_map.keys()):
+        all_in_sec = sec_map[sec]
+        bulls = [r for r in all_in_sec if _is_qualified(r)]
+        tot = len(all_in_sec)
+        b_cnt = len(bulls)
+        breadth = round((b_cnt / tot) * 100.0, 1) if tot else 0.0
+        sb_cnt = sum(1 for r in bulls if r.get("trade_signal") == "STRONG BUY")
+        buy_cnt = sum(1 for r in bulls if r.get("trade_signal") == "BUY")
+        brk_cnt = sum(1 for r in bulls if r.get("breakout_verdict") == "CONFIRMED BREAKOUT")
+        avg_rsi = round(sum(float(r.get("rsi") or 0.0) for r in bulls) / b_cnt, 1) if b_cnt else 0.0
+        vols = [float(r.get("vol_ratio")) for r in bulls if r.get("vol_ratio") is not None]
+        avg_vol = round(sum(vols) / len(vols), 2) if vols else 0.0
+        avg_e21 = round(sum(float(r.get("price_vs_ema21_pct") or 0.0) for r in bulls) / b_cnt, 2) if b_cnt else 0.0
+        sector_rows.append({
+            "sector": sec,
+            "bullish_stocks": b_cnt,
+            "total_stocks": tot,
+            "breadth_pct": breadth,
+            "strong_buy_count": sb_cnt,
+            "buy_count": buy_cnt,
+            "confirmed_breakouts": brk_cnt,
+            "avg_bullish_rsi": avg_rsi,
+            "avg_bullish_vol": avg_vol,
+            "avg_price_vs_ema21_pct": avg_e21,
+        })
+
+    bullish_sec_count = sum(1 for s in sector_rows if s["bullish_stocks"] > 0)
+    top_sec = max(sector_rows, key=lambda s: (s["breadth_pct"], s["bullish_stocks"]), default=None)
+    avg_idx_rsi = round(
+        sum(float(r.get("rsi") or 0.0) for r in bull_indices) / len(bull_indices), 1
+    ) if bull_indices else 0.0
+
+    return {
+        "market": "US" if is_us else "IN",
+        "timeframe": timeframe.upper(),
+        "criteria": "Trade Signal = BUY or STRONG BUY | Price > EMA 21 | RSI (14) > 55",
+        "kpis": {
+            "total_bullish_indices": len(bull_indices),
+            "bullish_stock_sectors": bullish_sec_count,
+            "total_sectors": len(sector_rows),
+            "top_sector_name": top_sec["sector"] if top_sec else "—",
+            "top_sector_breadth_pct": top_sec["breadth_pct"] if top_sec else 0.0,
+            "avg_bullish_rsi_indices": avg_idx_rsi,
+        },
+        "bullish_indices": bull_indices,
+        "sector_summary": sector_rows,
+    }

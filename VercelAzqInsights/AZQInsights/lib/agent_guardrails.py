@@ -9,13 +9,17 @@ AZQInsights/logs/security_audit.jsonl.
 from __future__ import annotations
 
 import json
+import json
+import os
+import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict
 
 KOTAK_ROOT = Path(__file__).resolve().parent.parent
 CONFIG_PATH = KOTAK_ROOT / "config" / "kotak_neo_mcp_config.json"
-AUDIT_LOG_PATH = KOTAK_ROOT / "logs" / "security_audit.jsonl"
+_LOG_DIR = (Path(tempfile.gettempdir()) / "azq_logs") if os.getenv("VERCEL") == "1" else (KOTAK_ROOT / "logs")
+AUDIT_LOG_PATH = _LOG_DIR / "security_audit.jsonl"
 
 MUTATION_KEYWORDS = ("place", "modify", "cancel", "exit_cover", "exit_bracket", "delete", "create")
 

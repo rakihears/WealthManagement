@@ -217,4 +217,27 @@ def create_chart_router(
 
         return restore_if_empty_or_merge()
 
+    @r.get("/observability/ips")
+    async def observability_ips() -> Dict[str, Any]:
+        from CommonChartKit.ip_observability import get_ip_observability_snapshot
+
+        return get_ip_observability_snapshot()
+
+    @r.post("/observability/rate-limit")
+    async def observability_rate_limit(payload: Dict[str, Any]) -> Dict[str, Any]:
+        from CommonChartKit.ip_observability import update_rate_limit_config
+
+        return update_rate_limit_config(
+            enabled=payload.get("enabled"),
+            max_requests=payload.get("max_requests"),
+            window_seconds=payload.get("window_seconds"),
+        )
+
+    @r.post("/observability/reset")
+    async def observability_reset() -> Dict[str, Any]:
+        from CommonChartKit.ip_observability import reset_ip_observability
+
+        reset_ip_observability()
+        return {"status": "reset"}
+
     return r

@@ -41,4 +41,11 @@ For any work, tests, or deployment of the **Kaalakanitham (காலக்கண
   - User Request summary, Action Taken / Root Cause & Fix, Created/Enhanced date, and Status (`OPEN` / `IN_PROGRESS` / `ENHANCED` / `CLOSED`)
 - **Pre-Backup Rule**: Run `python -m CommonChartKit.backup_manager dump` before any reset or destructive operation.
 
+---
+
+## 5. LOCAL-FIRST DEVELOPMENT & GIT/VERCEL DEPLOYMENT FREEZE RULE (STRICT)
+- **Rule File**: `.agents/rules/deployment_freeze_rule.md`
+- **Strict Requirement**: Develop, test, and freeze all changes **locally first**. **Never** push to GitHub or deploy to Vercel without explicit user confirmation after discussion.
+
+
 

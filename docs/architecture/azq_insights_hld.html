@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AZQ Insights — Interactive High-Level Design (HLD)</title>
+  <style>
+    :root { --bg:#060911; --panel:#0d1424; --border:#1e293b; --cyan:#38bdf8; --emerald:#34d399; --amber:#fbbf24; --purple:#c084fc; --text:#f1f5f9; --muted:#94a3b8; }
+    * { box-sizing:border-box; }
+    body { margin:0; padding:18px 24px; background:radial-gradient(circle at 20% 10%, #0f1b33 0%, var(--bg) 55%); color:var(--text); font-family:Inter,Segoe UI,system-ui,sans-serif; }
+    .hdr { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:14px; }
+    .hdr h1 { margin:0; font-size:22px; background:linear-gradient(90deg,#38bdf8,#34d399); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+    .badges { display:flex; gap:8px; flex-wrap:wrap; }
+    .badge { padding:4px 10px; border-radius:999px; font-size:11px; font-weight:700; border:1px solid; }
+    .b-cp { color:#38bdf8; border-color:#0284c7; background:rgba(56,189,248,0.1); }
+    .b-ap { color:#34d399; border-color:#059669; background:rgba(52,211,153,0.1); }
+    .b-ro { color:#fbbf24; border-color:#d97706; background:rgba(251,191,36,0.1); }
+    .wrap { background:rgba(13,20,36,0.85); border:1px solid var(--border); border-radius:16px; padding:14px; box-shadow:0 0 40px rgba(56,189,248,0.08); overflow-x:auto; }
+    svg { width:100%; min-width:1280px; height:auto; display:block; }
+    .flow-req { stroke-dasharray:10 6; animation:flowFwd 1.4s linear infinite, blinkGlow 2s ease-in-out infinite; }
+    .flow-res { stroke-dasharray:6 6; animation:flowRev 1.6s linear infinite; }
+    @keyframes flowFwd { to { stroke-dashoffset:-32; } }
+    @keyframes flowRev { to { stroke-dashoffset:24; } }
+    @keyframes blinkGlow { 0%,100% { opacity:1; } 50% { opacity:0.55; } }
+    .node { cursor:pointer; transition:filter 0.2s; }
+    .node:hover { filter:drop-shadow(0 0 10px rgba(56,189,248,0.45)); }
+    .detail { margin-top:12px; padding:12px 16px; border-radius:12px; background:#0b1220; border:1px solid #334155; font-size:13px; color:#cbd5e1; display:flex; justify-content:space-between; align-items:center; gap:12px; }
+    .legend { display:flex; gap:16px; font-size:12px; color:var(--muted); margin-top:8px; flex-wrap:wrap; }
+  </style>
+</head>
+<body>
+  <div class="hdr">
+    <div>
+      <h1>AZQ Insights (AnalyticsZoneQ) — Interactive High-Level Architecture &amp; CAP Flow</h1>
+      <div style="font-size:12px;color:var(--muted);margin-top:3px;">Single Point of Reference • Click any component to inspect endpoints, sub-modules &amp; CAP guarantees</div>
+    </div>
+    <div class="badges">
+      <span class="badge b-ro">🔒 Strict Read-Only (zero_money_transactions=true)</span>
+      <span class="badge b-cp">CP Zone: Single-Flight DB + WAL + Backup</span>
+      <span class="badge b-ap">AP Zone: Vercel Edge + L1 Cache + 180s Breaker</span>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <svg viewBox="0 0 1440 860">
+      <defs>
+        <marker id="aCyan" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#38bdf8"/></marker>
+        <marker id="aEm" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#34d399"/></marker>
+        <marker id="aAmb" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#fbbf24"/></marker>
+        <marker id="aPur" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#c084fc"/></marker>
+      </defs>
+
+      <!-- CAP Zone Frames -->
+      <rect x="440" y="20" width="490" height="820" rx="18" fill="rgba(52,211,153,0.03)" stroke="#059669" stroke-dasharray="6 4"/>
+      <text x="460" y="46" fill="#34d399" font-size="12" font-weight="800">AP ZONE — High Availability &amp; Partition Tolerance (L1 Cache • Breaker • Edge)</text>
+
+      <rect x="960" y="20" width="460" height="820" rx="18" fill="rgba(56,189,248,0.03)" stroke="#0284c7" stroke-dasharray="6 4"/>
+      <text x="980" y="46" fill="#38bdf8" font-size="12" font-weight="800">CP ZONE — Consistency &amp; Partition Tolerance (Single-Flight DB • Snapshot)</text>
+
+      <!-- 1. Browser UI -->
+      <g class="node" onclick="showInfo('ui')">
+        <rect x="24" y="68" width="360" height="445" rx="14" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+        <!-- HTML5 / TradingView TV Badge -->
+        <rect x="42" y="84" width="34" height="34" rx="8" fill="#0284c7" opacity="0.25" stroke="#38bdf8"/>
+        <text x="59" y="106" text-anchor="middle" fill="#38bdf8" font-size="13" font-weight="900">TV</text>
+        <text x="86" y="99" fill="#f8fafc" font-size="15" font-weight="800">1. Client UI (suite.html)</text>
+        <text x="86" y="116" fill="#38bdf8" font-size="11">CommonChartKit/ui/azq_chart_widget.js</text>
+        <line x1="42" y1="128" x2="366" y2="128" stroke="#1e293b"/>
+
+        <text x="42" y="152" fill="#34d399" font-size="12" font-weight="700">Derivatives &amp; Options Modules:</text>
+        <text x="42" y="174" fill="#cbd5e1" font-size="11.5">• PE-CE Difference (1m / 3m / 5m / 15m / 1h clusters)</text>
+        <text x="42" y="194" fill="#cbd5e1" font-size="11.5">• Range / Custom Strikes • Auto / Fixed ATM</text>
+        <text x="42" y="214" fill="#cbd5e1" font-size="11.5">• Option Chain (Nifty, BankNifty, MCX Gold/Silver)</text>
+        <text x="42" y="234" fill="#cbd5e1" font-size="11.5">• Options Lab (Gamma, Skew, OI Crossover)</text>
+        <text x="42" y="254" fill="#cbd5e1" font-size="11.5">• Future Lab • Strategy Builder • Simulator</text>
+        <text x="42" y="274" fill="#cbd5e1" font-size="11.5">• AI Analyst • API Monitor • IST/Symbol Timezone</text>
+
+        <line x1="42" y1="290" x2="366" y2="290" stroke="#1e293b"/>
+        <text x="42" y="312" fill="#fbbf24" font-size="12" font-weight="700">Shared Chart Studio (azq_chart_widget.js):</text>
+        <text x="42" y="334" fill="#cbd5e1" font-size="11.5">• Grouped Indicators (N) Menu + Pine/Py Editor</text>
+        <text x="42" y="354" fill="#cbd5e1" font-size="11.5">• Correlated Main ↔ RSI/MACD/Stoch Crosshair</text>
+        <text x="42" y="374" fill="#cbd5e1" font-size="11.5">• Drawing Tools: H-Line, Trendline, Fib, Clear</text>
+        <text x="42" y="394" fill="#cbd5e1" font-size="11.5">• OHLCV + Change% + Candles HUD (1s–5Y)</text>
+        <text x="42" y="414" fill="#94a3b8" font-size="11.5">• /screener Tab Link → AZQ Screener</text>
+        <rect x="42" y="432" width="324" height="62" rx="8" fill="#060911" stroke="#334155"/>
+        <text x="204" y="458" text-anchor="middle" fill="#38bdf8" font-size="12" font-weight="700">Bidirectional HTTP/JSON &amp; Tick Poller</text>
+        <text x="204" y="478" text-anchor="middle" fill="#94a3b8" font-size="11">Default 30s • 1s–30s Chart Tick • 0 Vendor Strings in UI</text>
+      </g>
+
+      <!-- 2. Vercel Edge AP -->
+      <g class="node" onclick="showInfo('vercel')">
+        <rect x="24" y="555" width="360" height="250" rx="14" fill="#0f172a" stroke="#e2e8f0" stroke-width="1.5"/>
+        <polygon points="58,576 74,604 42,604" fill="#ffffff"/>
+        <text x="86" y="589" fill="#f8fafc" font-size="15" font-weight="800">VercelAzqInsights (Serverless)</text>
+        <text x="86" y="606" fill="#38bdf8" font-size="11">https://azq-insights.vercel.app</text>
+        <line x1="42" y1="620" x2="366" y2="620" stroke="#1e293b"/>
+        <text x="42" y="646" fill="#cbd5e1" font-size="12">• Routes: /, /suite, /screener, /static/common/*</text>
+        <text x="42" y="670" fill="#cbd5e1" font-size="12">• Serves AZQInsights + CommonChartKit + AZQScreener</text>
+        <text x="42" y="694" fill="#34d399" font-size="12">• /health → 200 OK • Cache-Control: no-store</text>
+        <text x="42" y="718" fill="#fbbf24" font-size="12">• Local-First Freeze Rule (.agents/rules/)</text>
+        <text x="42" y="742" fill="#94a3b8" font-size="11.5">• Deploy only after local :8011 verification &amp; sign-off</text>
+      </g>
+
+      <!-- 3. FastAPI Gateway -->
+      <g class="node" onclick="showInfo('fastapi')">
+        <rect x="460" y="68" width="450" height="215" rx="14" fill="#0f172a" stroke="#10b981" stroke-width="2"/>
+        <circle cx="495" cy="102" r="18" fill="#059669"/>
+        <path d="M497 89 L487 103 L495 103 L493 115 L503 101 L495 101 Z" fill="#ffffff"/>
+        <text x="524" y="99" fill="#f8fafc" font-size="15" font-weight="800">2. FastAPI Gateway (:8011)</text>
+        <text x="524" y="116" fill="#34d399" font-size="11">AZQInsights/app/server.py + router.py + CommonChartKit/router.py</text>
+        <line x1="478" y1="130" x2="892" y2="130" stroke="#1e293b"/>
+        <text x="478" y="155" fill="#cbd5e1" font-size="12">• Guardrail Middleware: Blocks orders/gtt/alerts mutations (403)</text>
+        <text x="478" y="179" fill="#cbd5e1" font-size="12">• /api/v1/azq/suite/* • /chart/* • /monitor/* • /db/switch</text>
+        <text x="478" y="203" fill="#34d399" font-size="12">• L1 In-Memory TTL Cache (AP) + Single-Flight Coalescing</text>
+        <text x="478" y="227" fill="#fbbf24" font-size="12">• 19/19 Pytest + Ruff/Bandit-S Security Harness</text>
+        <text x="478" y="251" fill="#94a3b8" font-size="11.5">• API Monitor Telemetry Ring Buffer (Latency, HTTP Status, Source)</text>
+      </g>
+
+      <!-- 4. Analytics & Indicator Engine -->
+      <g class="node" onclick="showInfo('analytics')">
+        <rect x="460" y="315" width="450" height="230" rx="14" fill="#0f172a" stroke="#fbbf24" stroke-width="2"/>
+        <circle cx="495" cy="349" r="18" fill="#1e293b" stroke="#fbbf24"/>
+        <text x="495" y="354" text-anchor="middle" fill="#fbbf24" font-size="13" font-weight="900">Py</text>
+        <text x="524" y="346" fill="#f8fafc" font-size="15" font-weight="800">3. Analytics &amp; Pine/Python Studio</text>
+        <text x="524" y="363" fill="#fbbf24" font-size="11">azq_analytics.py • indicator_studio.py • chart_workspace.py</text>
+        <line x1="478" y1="376" x2="892" y2="376" stroke="#1e293b"/>
+        <text x="478" y="400" fill="#cbd5e1" font-size="12">• Black-Scholes IV, Delta, Gamma Exposure, Max Pain, Straddle</text>
+        <text x="478" y="424" fill="#cbd5e1" font-size="12">• PE-CE Time Clustering (1m/3m/5m/15m/1h) &amp; L/SC/S/LU Buildup</text>
+        <text x="478" y="448" fill="#38bdf8" font-size="12">• AST-Sandboxed Pine/Python Engine (EMA, RSI, MACD, SMC OB, VWAP)</text>
+        <text x="478" y="472" fill="#34d399" font-size="12">• Option Payoff Curves, Simulator Replay &amp; AI Analyst</text>
+        <text x="478" y="496" fill="#94a3b8" font-size="11.5">• Persistent Chart Drawings (H-Line, Trendline, Fib) &amp; Layouts</text>
+      </g>
+
+      <!-- 5. MarketDataFacade + Circuit Breaker -->
+      <g class="node" onclick="showInfo('facade')">
+        <rect x="460" y="575" width="450" height="230" rx="14" fill="#0f172a" stroke="#c084fc" stroke-width="2"/>
+        <circle cx="495" cy="609" r="18" fill="#581c87" stroke="#c084fc"/>
+        <path d="M489 609 L496 600 L495 607 L502 607 L494 618 L495 611 Z" fill="#e9d5ff"/>
+        <text x="524" y="606" fill="#f8fafc" font-size="15" font-weight="800">4. MarketDataFacade + Circuit Breaker</text>
+        <text x="524" y="623" fill="#c084fc" font-size="11">CommonChartKit/market_facade.py + ohlc_provider.py</text>
+        <line x1="478" y1="636" x2="892" y2="636" stroke="#1e293b"/>
+        <text x="478" y="660" fill="#cbd5e1" font-size="12">• Adapter Pattern abstracts all external vendor APIs internally:</text>
+        <text x="478" y="684" fill="#34d399" font-size="12">  [primary_feed]  [secondary_feed]  [historical_feed]  [quote_feed]</text>
+        <text x="478" y="708" fill="#fbbf24" font-size="12">• 180s Circuit Breaker on 404 / 429 / Timeout (zero log spam)</text>
+        <text x="478" y="732" fill="#cbd5e1" font-size="12">• Delta-only OHLCV fetch if DB already holds historical bars</text>
+        <text x="478" y="756" fill="#94a3b8" font-size="11.5">• AP Fallback: serves stale DB cache if upstream feed is down</text>
+      </g>
+
+      <!-- 6. CP Zone Storage (3 Distinct Logos - ZERO Postgres Elephant) -->
+      <g class="node" onclick="showInfo('storage')">
+        <rect x="980" y="68" width="420" height="510" rx="14" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+        <text x="1000" y="100" fill="#f8fafc" font-size="15" font-weight="800">5. TimeSeriesStore (CP Storage Layer)</text>
+        <text x="1000" y="118" fill="#38bdf8" font-size="11">CommonChartKit/ts_store.py • Runtime Switchable via /db/switch</text>
+        <line x1="998" y1="130" x2="1382" y2="130" stroke="#1e293b"/>
+
+        <!-- SQLite (Blue Feather) -->
+        <rect x="1000" y="148" width="380" height="104" rx="10" fill="#060911" stroke="#0284c7" stroke-width="1.5"/>
+        <circle cx="1040" cy="200" r="22" fill="#0284c7" opacity="0.2" stroke="#38bdf8"/>
+        <path d="M1031 212 Q1041 186 1054 184 Q1046 200 1036 212 Z" fill="#38bdf8"/>
+        <text x="1076" y="182" fill="#f8fafc" font-size="14" font-weight="800">SQLite (Default Local Store)</text>
+        <text x="1076" y="202" fill="#38bdf8" font-size="11.5">WAL Mode • Single-Flight Atomic UPSERT</text>
+        <text x="1076" y="222" fill="#94a3b8" font-size="11">OHLCV Bars, Option Snapshots, Screener Cache, Drawings</text>
+
+        <!-- DuckDB (Yellow Duck) -->
+        <rect x="1000" y="268" width="380" height="104" rx="10" fill="#060911" stroke="#eab308" stroke-width="1.5"/>
+        <circle cx="1040" cy="320" r="22" fill="#facc15"/>
+        <circle cx="1036" cy="316" r="6" fill="#060911"/>
+        <polygon points="1044,318 1057,322 1044,326" fill="#ea580c"/>
+        <text x="1076" y="302" fill="#f8fafc" font-size="14" font-weight="800">DuckDB (Columnar OLAP Engine)</text>
+        <text x="1076" y="322" fill="#facc15" font-size="11.5">Fast Analytical Scans &amp; Multi-Year Aggregations</text>
+        <text x="1076" y="342" fill="#94a3b8" font-size="11">Hot-switchable via POST /api/v1/azq/db/switch</text>
+
+        <!-- TimescaleDB (Gold Clock-T Logo - NO Postgres Elephant) -->
+        <rect x="1000" y="388" width="380" height="104" rx="10" fill="#060911" stroke="#f59e0b" stroke-width="1.5"/>
+        <circle cx="1040" cy="440" r="22" fill="#f59e0b" opacity="0.2" stroke="#fbbf24" stroke-width="2"/>
+        <path d="M1030 431 L1050 431 M1040 431 L1040 451" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/>
+        <text x="1076" y="422" fill="#f8fafc" font-size="14" font-weight="800">TimescaleDB (Time-Series Hypertables)</text>
+        <text x="1076" y="442" fill="#fbbf24" font-size="11.5">Docker / TIMESCALE_DSN • Partitioned Tick &amp; OHLCV</text>
+        <text x="1076" y="462" fill="#94a3b8" font-size="11">Zero duplicate rows via deterministic primary keys</text>
+
+        <!-- Backup Manager -->
+        <rect x="1000" y="506" width="380" height="56" rx="8" fill="#060911" stroke="#34d399"/>
+        <text x="1190" y="530" text-anchor="middle" fill="#34d399" font-size="12" font-weight="700">backup_manager.py (JSONL Snapshot)</text>
+        <text x="1190" y="548" text-anchor="middle" fill="#94a3b8" font-size="11">729,432+ OHLCV Bars • Auto-Dump &amp; Startup Restore</text>
+      </g>
+
+      <!-- 7. CAP Summary Card -->
+      <g class="node" onclick="showInfo('cap')">
+        <rect x="980" y="605" width="420" height="200" rx="14" fill="#0f172a" stroke="#34d399" stroke-width="2"/>
+        <text x="1000" y="635" fill="#f8fafc" font-size="15" font-weight="800">6. CAP Theorem Guarantee Matrix</text>
+        <line x1="998" y1="648" x2="1382" y2="648" stroke="#1e293b"/>
+        <text x="1000" y="674" fill="#38bdf8" font-size="12" font-weight="700">CP (Writes &amp; State): Single-flight UPSERT + WAL + JSONL</text>
+        <text x="1000" y="696" fill="#94a3b8" font-size="11.5">  Prevents duplicate ticks/bars &amp; race conditions across clients</text>
+        <text x="1000" y="724" fill="#34d399" font-size="12" font-weight="700">AP (Reads &amp; Edge): L1 TTL + Circuit Breaker + Vercel Edge</text>
+        <text x="1000" y="746" fill="#94a3b8" font-size="11.5">  Always responds even if external feed returns 404/429/timeout</text>
+        <text x="1000" y="776" fill="#fbbf24" font-size="11.5">  GitHub Repo: rakihears/WealthManagement (v1.0.0)</text>
+      </g>
+
+      <!-- Animated Bidirectional Request & Response Flows -->
+      <!-- 1: Client -> FastAPI -->
+      <path class="flow-req" d="M384,160 L452,160" stroke="#38bdf8" stroke-width="3" marker-end="url(#aCyan)"/>
+      <text x="418" y="148" text-anchor="middle" fill="#38bdf8" font-size="11" font-weight="800">1. Req</text>
+      <!-- 8: FastAPI -> Client -->
+      <path class="flow-res" d="M452,205 L384,205" stroke="#34d399" stroke-width="2.5" marker-end="url(#aEm)"/>
+      <text x="418" y="224" text-anchor="middle" fill="#34d399" font-size="11" font-weight="800">8. Res</text>
+
+      <!-- 2: FastAPI -> Analytics -->
+      <path class="flow-req" d="M685,283 L685,308" stroke="#34d399" stroke-width="3" marker-end="url(#aEm)"/>
+      <text x="704" y="300" fill="#34d399" font-size="11" font-weight="800">2</text>
+
+      <!-- 3: Analytics -> Facade -->
+      <path class="flow-req" d="M685,545 L685,568" stroke="#c084fc" stroke-width="3" marker-end="url(#aPur)"/>
+      <text x="704" y="562" fill="#c084fc" font-size="11" font-weight="800">3</text>
+
+      <!-- 4: FastAPI <-> CP Store -->
+      <path class="flow-req" d="M910,185 L972,185" stroke="#38bdf8" stroke-width="3" marker-end="url(#aCyan)"/>
+      <text x="941" y="174" text-anchor="middle" fill="#38bdf8" font-size="11" font-weight="800">4. Read/Write</text>
+      <path class="flow-res" d="M972,225 L910,225" stroke="#34d399" stroke-width="2.5" marker-end="url(#aEm)"/>
+      <text x="941" y="244" text-anchor="middle" fill="#34d399" font-size="11" font-weight="800">7. Cached</text>
+
+      <!-- 5: Facade -> CP Store (Upsert Fresh Delta) -->
+      <path class="flow-req" d="M910,660 C945,660 945,450 972,450" fill="none" stroke="#fbbf24" stroke-width="2.5" marker-end="url(#aAmb)"/>
+      <text x="944" y="560" text-anchor="middle" fill="#fbbf24" font-size="11" font-weight="800">5. Delta</text>
+
+      <!-- 6: Vercel <-> FastAPI -->
+      <path class="flow-req" d="M384,650 L452,250" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#aCyan)"/>
+      <text x="415" y="450" fill="#94a3b8" font-size="11" font-weight="700">6. Edge</text>
+    </svg>
+  </div>
+
+  <div class="detail" id="infoBox">
+    <span><strong>Inspector:</strong> Click any component box above to view its modules, endpoints, and CAP role.</span>
+    <span style="color:#38bdf8;font-weight:700;">docs/architecture/azq_insights_hld.html</span>
+  </div>
+  <div class="legend">
+    <span><strong style="color:#38bdf8;">━━▶</strong> Forward Request Flow (Animated)</span>
+    <span><strong style="color:#34d399;">┈┈▶</strong> Return Response Flow (Animated)</span>
+    <span><strong>Logos:</strong> TradingView (TV), FastAPI (Bolt), Python (Py), SQLite (Feather), DuckDB (Duck), TimescaleDB (Gold T), Vercel (Triangle) — zero Postgres elephant</span>
+  </div>
+
+  <script>
+    const INFO = {
+      ui: "Client UI (AZQInsights/app/ui/suite.html + CommonChartKit/ui/azq_chart_widget.js): PE-CE Difference (1m-1h clustering), Option Chain, Options Lab, Future Lab, Strategy Builder, Simulator, AI Analyst, API Monitor, & Chart Studio.",
+      vercel: "VercelAzqInsights (https://azq-insights.vercel.app): Serverless read-only mirror serving /, /suite, /screener, /static/common/azq_chart_widget.js, and /api/v1/azq/*.",
+      fastapi: "FastAPI Gateway (:8011): Enforces zero_money_transactions=true, serves CommonChartKit + AZQInsights routers, L1 TTL cache, and API Monitor telemetry.",
+      analytics: "Analytics & Indicator Studio: Black-Scholes IV/Greeks/Max Pain, PE-CE clustering, L/SC/S/LU buildup, AST-sandboxed Pine/Python scripts, persistent drawings.",
+      facade: "MarketDataFacade + 180s Circuit Breaker: Abstracts primary_feed, secondary_feed, historical_feed, and quote_feed internally; delta-only fetches.",
+      storage: "CP TimeSeriesStore: Runtime-switchable SQLite (WAL), DuckDB (OLAP), or TimescaleDB (Hypertable) + backup_manager.py JSONL snapshots (729,432+ bars).",
+      cap: "CAP Architecture: CP for local atomic UPSERT & backup snapshots; AP for Vercel Edge, L1 TTL cache & 180s Circuit Breaker graceful degradation."
+    };
+    function showInfo(k) {
+      document.getElementById("infoBox").innerHTML = `<span><strong>Selected:</strong> ${INFO[k] || ""}</span><span style="color:#34d399;font-weight:700;">Verified</span>`;
+    }
+  </script>
+</body>
+</html>

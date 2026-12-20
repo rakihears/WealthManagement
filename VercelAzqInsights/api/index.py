@@ -22,6 +22,7 @@ from fastapi.responses import FileResponse  # noqa: E402
 from fastapi.staticfiles import StaticFiles  # noqa: E402
 
 from AZQInsights.app.router import router as kotak_neo_router  # noqa: E402
+from CommonChartKit.ip_observability import ip_observability_middleware  # noqa: E402
 
 ASSETS_DIR = Path(__file__).resolve().parent / "_assets"
 UI_DIR = ASSETS_DIR if (ASSETS_DIR / "suite.html").exists() else (BASE_DIR / "AZQInsights" / "app" / "ui")
@@ -45,6 +46,14 @@ app.include_router(kotak_neo_router, prefix="/api/v1/azq")
 @app.get("/static/common/azq_chart_widget.js")
 async def azq_common_chart_widget_js():
     return FileResponse(str(BASE_DIR / "CommonChartKit" / "ui" / "azq_chart_widget.js"))
+
+
+@app.get("/static/common/azq_nav_shell.js")
+async def azq_common_nav_shell_js():
+    return FileResponse(str(BASE_DIR / "CommonChartKit" / "ui" / "azq_nav_shell.js"))
+
+
+app.middleware("http")(ip_observability_middleware)
 
 
 @app.get("/static/screener.js")

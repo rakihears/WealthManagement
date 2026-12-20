@@ -1,0 +1,94 @@
+services:
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  timescaledb:
+    image: timescale/timescaledb:latest-pg16
+    environment:
+      POSTGRES_USER: azq
+      POSTGRES_PASSWORD: azq_realtime_secret
+      POSTGRES_DB: azq_market
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U azq -d azq_market"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  redpanda:
+    image: redpandadata/redpanda:v24.2.4
+    command:
+      - redpanda
+      - start
+      - --overprovisioned
+      - --smp=1
+      - --memory=512M
+      - --reserve-memory=0M
+      - --node-id=0
+      - --check=false
+      - --kafka-addr=PLAINTEXT://0.0.0.0:9092
+      - --advertise-kafka-addr=PLAINTEXT://redpanda:9092
+    ports:
+      - "9092:9092"
+
+  rust-engine:
+    build:
+      context: ./rust-engine
+    ports:
+      - "8090:8090"
+
+  duckdb-worker:
+    build:
+      context: ./duckdb-worker
+    ports:
+      - "8095:8095"
+    volumes:
+      - ./parquet:/data/parquet
+
+  go-gateway:
+    build:
+      context: ./go-gateway
+    environment:
+      LISTEN_ADDR: ":8080"
+      RUST_ENGINE_URL: "http://rust-engine:8090"
+      DUCKDB_WORKER_URL: "http://duckdb-worker:8095"
+      REDIS_ADDR: "redis:6379"
+      TIMESCALE_DSN: "postgres://azq:azq_realtime_secret@timescaledb:5432/azq_market?sslmode=disable"
+      UI_DIR: "/app/ui"
+      OPENTICK_UI: "/app/opentick/crates/server/src/assets/terminal.html"
+      UNIVERSE_PATH: "/app/universe/screener_universe.json"
+      INDICATORS_PATH: "/app/data/indicators.json"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./ui:/app/ui:ro
+      - ./opentick:/app/opentick:ro
+      - ./data:/app/data
+      - ../CommonChartKit/ui:/app/common:ro
+      - ../AZQScreener/data/screener_universe.json:/app/universe/screener_universe.json:ro
+    depends_on:
+      redis:
+        condition: service_healthy
+      timescaledb:
+        condition: service_healthy
+      rust-engine:
+        condition: service_started
+      duckdb-worker:
+        condition: service_started
+
+  prometheus:
+    image: prom/prometheus:latest
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro

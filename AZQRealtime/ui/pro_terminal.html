@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AZQ Realtime Pro — Go + Rust + OpenTick + TimescaleDB + DuckDB</title>
+  <script src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
+  <style>
+    :root { --bg:#070b12; --card:#0f172a; --border:#1e293b; --text:#e2e8f0; --muted:#94a3b8; --cyan:#38bdf8; --green:#10b981; --red:#ef4444; --amber:#f59e0b; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:Inter,Segoe UI,system-ui,sans-serif; }
+    .bar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding:10px 16px; background:#0b1120; border-bottom:1px solid var(--border); }
+    .controls { display:flex; flex-wrap:wrap; align-items:center; gap:7px; }
+    select, button, input[type="text"] { background:#111827; color:var(--text); border:1px solid #334155; border-radius:7px; padding:5px 9px; font-size:12px; }
+    button { cursor:pointer; }
+    button.primary { background:#1d4ed8; border-color:#3b82f6; color:#fff; font-weight:600; }
+    button.active-tool { background:#0e7490; border-color:#22d3ee; color:#fff; font-weight:700; }
+    .pill { padding:3px 9px; border-radius:999px; font-size:11px; font-weight:700; border:1px solid; }
+    .p-live { color:#34d399; border-color:#059669; background:rgba(16,185,129,0.12); }
+    .p-warn { color:#fbbf24; border-color:#d97706; background:rgba(245,158,11,0.12); }
+    .wrap { padding:12px 16px; }
+    .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:8px; margin-bottom:12px; }
+    .kpi { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:9px 12px; }
+    .kpi .l { font-size:11px; color:var(--muted); }
+    .kpi .v { font-size:15px; font-weight:700; margin-top:2px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:10px 12px; margin-bottom:12px; }
+    .hud { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; padding-bottom:8px; margin-bottom:8px; border-bottom:1px solid var(--border); font-size:12px; font-family:ui-monospace,monospace; }
+    .toolbar { display:flex; flex-wrap:wrap; align-items:center; gap:6px; padding-bottom:8px; margin-bottom:8px; border-bottom:1px solid #162033; font-size:12px; }
+    iframe { width:100%; height:760px; border:1px solid var(--border); border-radius:12px; background:#0b0f17; }
+    .hidden { display:none !important; }
+    .pat-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:8px; margin-top:8px; }
+    .pat-card { background:#0b1120; border:1px solid #1e293b; border-radius:8px; padding:9px 11px; font-size:12px; cursor:pointer; transition:all 0.18s ease; }
+    .pat-card:hover { border-color:#38bdf8; background:#111c33; }
+    .pat-card.glow-active { border-color:#22d3ee; background:#0f213d; box-shadow:0 0 18px rgba(34,211,238,0.55), inset 0 0 8px rgba(56,189,248,0.22); }
+  </style>
+</head>
+<body>
+  <header class="bar">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+      <strong style="font-size:15px;color:#38bdf8;">⚡ AZQ Realtime Pro (Go + Rust + OpenTick)</strong>
+      <span id="wsBadge" class="pill p-live">● WS CONNECTING</span>
+      <span id="srcBadge" class="pill p-warn">SOURCE: —</span>
+      <span class="pill" style="color:#cbd5e1;border-color:#334155;">IST (Asia/Kolkata)</span>
+    </div>
+    <div class="controls">
+      <button id="modeQuantBtn" class="primary">Quant Patterns &amp; Swing Backtest</button>
+      <button id="modeOpenTickBtn">OpenTick 120KB Terminal</button>
+      <select id="rtMarket" title="Market Universe">
+        <option value="IN" selected>🇮🇳 India</option>
+        <option value="US">🇺🇸 US / Global</option>
+      </select>
+      <input id="rtSymFilter" type="text" placeholder="Filter symbol..." style="width:125px;" />
+      <select id="rtSymSelect" style="max-width:185px;" title="Select Stock or Index"></select>
+      <select id="rtTf">
+        <option value="1m">1m</option>
+        <option value="5m" selected>5m</option>
+        <option value="15m">15m</option>
+        <option value="1h">1h</option>
+        <option value="1d">1D</option>
+        <option value="1w">1W</option>
+      </select>
+      <select id="rtDataMode" title="Data Mode: Online fetches live API and saves to TimescaleDB; Offline reads strictly from DB">
+        <option value="online" selected>🌐 Online (Live → DB)</option>
+        <option value="offline">💾 Offline (DB Only)</option>
+      </select>
+      <button id="rtRefreshBtn" class="primary">⟳ Analyze (Rust)</button>
+      <button id="rtArchiveBtn" title="Save current candles to DuckDB + Parquet">💾 Parquet</button>
+      <button id="rtAdminDbBtn" title="Admin DB Explorer &amp; Native DB Interfaces">🔐 Admin DB</button>
+      <a id="lnkInsights" href="http://127.0.0.1:8011/" target="_blank" rel="noopener" class="pill" style="text-decoration:none;color:#38bdf8;border-color:#1e40af;">← Insights</a>
+      <a id="lnkScreener" href="http://127.0.0.1:8010/" target="_blank" rel="noopener" class="pill" style="text-decoration:none;color:#38bdf8;border-color:#1e40af;">← Screener</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="quantView">
+      <div class="kpis" id="rtKpis"></div>
+      <div class="card">
+        <div class="toolbar">
+          <span style="color:var(--muted);font-weight:600;">Draw:</span>
+          <button class="draw-btn active-tool" data-tool="cursor">↖ Cursor</button>
+          <button class="draw-btn" data-tool="trend">╱ Trendline</button>
+          <button class="draw-btn" data-tool="hline">― H-Line</button>
+          <button class="draw-btn" data-tool="fib">☰ Fib (0–100%)</button>
+          <button id="clearDrawBtn">✕ Clear</button>
+          <span style="color:#334155;">|</span>
+          <label><input type="checkbox" id="togPatterns" checked /> Wedges &amp; Patterns</label>
+          <label><input type="checkbox" id="togBacktest" checked /> Swing Entry/Exit</label>
+          <label><input type="checkbox" id="togEmas" checked /> EMA 20/50/200</label>
+          <label><input type="checkbox" id="togVwap" /> VWAP</label>
+          <label><input type="checkbox" id="togVol" checked /> Volume</label>
+          <label><input type="checkbox" id="togRsi" checked /> RSI (14)</label>
+          <select id="splitTfSelect" title="Multi-Chart Split Timeframe">
+            <option value="off" selected>Split TF: Off</option>
+            <option value="1m">Split TF: 1m</option>
+            <option value="5m">Split TF: 5m</option>
+            <option value="15m">Split TF: 15m</option>
+            <option value="1h">Split TF: 1h</option>
+            <option value="1d">Split TF: 1D</option>
+            <option value="1w">Split TF: 1W</option>
+          </select>
+          <span id="drawStatus" style="margin-left:auto;color:#38bdf8;font-size:11px;"></span>
+        </div>
+        <div class="hud">
+          <div id="rtHud">Loading real market candles &amp; Rust quant engine...</div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span id="rtIndBadge" class="pill p-live" style="cursor:pointer;" title="Click to rename or bump indicator version">Indicator: —</span>
+            <div id="rtPeCeHud" style="color:#fbbf24;">PE-CE Diff: —</div>
+          </div>
+        </div>
+        <div id="chartSplitGrid" style="display:grid;grid-template-columns:1fr;gap:10px;">
+          <div>
+            <div id="rtMainChart" style="height:430px;"></div>
+            <div id="rtRsiChart" style="height:130px;margin-top:6px;"></div>
+          </div>
+          <div id="splitPane" class="hidden" style="border-left:1px solid var(--border);padding-left:10px;">
+            <div id="rtSplitHdr" style="font-size:11px;color:#38bdf8;font-weight:700;margin-bottom:4px;">Split Timeframe</div>
+            <div id="rtSplitChart" style="height:410px;"></div>
+            <div id="rtSplitRsiChart" style="height:130px;margin-top:6px;"></div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <strong style="font-size:13px;">Detected Chart Patterns (Bullish/Bearish Wedges, Triangles, Channels, Double Top/Bottom, Equal Low/High)</strong>
+        <div id="rtPatternsList" class="pat-grid">Loading...</div>
+      </div>
+      <div class="card">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+          <strong style="font-size:13px;">📊 Zero-Lookahead Walk-Forward Backtest Report &amp; Upcoming Suggestion</strong>
+          <div style="display:flex;gap:8px;">
+            <a id="wfHtmlBtn" href="/api/v1/realtime/walkforward/report.html" target="_blank" rel="noopener" class="pill p-live" style="text-decoration:none;">📄 View HTML Report</a>
+            <a id="wfPdfBtn" href="/api/v1/realtime/walkforward/report.pdf" target="_blank" rel="noopener" class="pill p-warn" style="text-decoration:none;">📕 View / Download PDF Report</a>
+          </div>
+        </div>
+        <div id="wfSummary" style="font-size:12px;margin-bottom:8px;color:var(--muted);">Running bar-by-bar replay...</div>
+        <div style="max-height:260px;overflow-y:auto;">
+          <table style="width:100%;border-collapse:collapse;font-size:12px;">
+            <thead><tr style="border-bottom:1px solid var(--border);color:#38bdf8;text-align:left;">
+              <th style="padding:5px;">#</th><th style="padding:5px;">Pattern</th><th style="padding:5px;">Bias</th><th style="padding:5px;">Entry</th><th style="padding:5px;">Target</th><th style="padding:5px;">Stop</th><th style="padding:5px;">Outcome</th><th style="padding:5px;">Bars</th><th style="padding:5px;">PnL%</th>
+            </tr></thead>
+            <tbody id="wfTradesBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="openTickView" class="hidden">
+      <iframe id="openTickFrame" src="/opentick" title="OpenTick 120KB Terminal"></iframe>
+    </section>
+
+    <div id="adminDbModal" class="hidden" style="position:fixed;inset:0;background:rgba(2,6,23,0.78);z-index:9800;display:flex;align-items:center;justify-content:center;padding:20px;">
+      <div class="card" style="max-width:780px;width:100%;max-height:85vh;overflow-y:auto;border:1px solid #38bdf8;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <strong style="font-size:15px;color:#38bdf8;">🔐 Admin DB Explorer &amp; Native Interfaces</strong>
+          <button onclick="document.getElementById('adminDbModal').classList.add('hidden')">✕ Close</button>
+        </div>
+        <div id="adminDbBody" style="font-size:12px;">Loading DB status...</div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    let mainChart = null, rsiChart = null, candleSeries = null, volSeries = null, ws = null;
+    let extraSeries = [], priceLines = [], drawnSeries = [];
+    let drawTool = "cursor", pendingPoint = null, lastData = null;
+
+    document.getElementById("modeQuantBtn").onclick = () => {
+      document.getElementById("quantView").classList.remove("hidden");
+      document.getElementById("openTickView").classList.add("hidden");
+      document.getElementById("modeQuantBtn").classList.add("primary");
+      document.getElementById("modeOpenTickBtn").classList.remove("primary");
+    };
+    document.getElementById("modeOpenTickBtn").onclick = () => {
+      document.getElementById("quantView").classList.add("hidden");
+      document.getElementById("openTickView").classList.remove("hidden");
+      document.getElementById("modeOpenTickBtn").classList.add("primary");
+      document.getElementById("modeQuantBtn").classList.remove("primary");
+    };
+
+    document.querySelectorAll(".draw-btn").forEach(btn => {
+      btn.onclick = () => {
+        drawTool = btn.dataset.tool;
+        pendingPoint = null;
+        document.querySelectorAll(".draw-btn").forEach(b => b.classList.remove("active-tool"));
+        btn.classList.add("active-tool");
+        document.getElementById("drawStatus").textContent = drawTool === "cursor" ? "" : `Tool: ${drawTool.toUpperCase()} (click chart)`;
+      };
+    });
+
+    document.getElementById("clearDrawBtn").onclick = () => {
+      drawnSeries.forEach(s => { try { mainChart.removeSeries(s); } catch {} });
+      drawnSeries = [];
+      pendingPoint = null;
+      document.getElementById("drawStatus").textContent = "Drawings cleared";
+    };
+
+    let allMarketItems = [];
+
+    function renderSymOptions(filterText = "") {
+      const sel = document.getElementById("rtSymSelect");
+      const prev = sel.value;
+      const q = filterText.trim().toUpperCase();
+      const filtered = q ? allMarketItems.filter(x => x.sym.includes(q) || x.label.toUpperCase().includes(q)) : allMarketItems;
+      sel.innerHTML = filtered.slice(0, 700).map(x => `<option value="${x.sym}">${x.label}</option>`).join("");
+      if (prev && filtered.some(x => x.sym === prev)) sel.value = prev;
+      else if (filtered.length) sel.value = filtered[0].sym;
+    }
+
+    async function loadUniverse() {
+      const mkt = document.getElementById("rtMarket").value;
+      try {
+        const res = await fetch("/api/v1/realtime/symbols");
+        const u = await res.json();
+        allMarketItems = mkt === "US"
+          ? [
+              ...(u.us_indices || []).map(x => { const s = (x.tv_symbol || x.tv || x.ticker || "").toUpperCase(); return { sym: s, label: `${s} — ${x.name || "US Index"}` }; }),
+              ...(u.us_stocks || []).map(x => { const s = (x.ticker || x.tv_symbol || "").toUpperCase(); return { sym: s, label: `${s} — ${x.name || ""}` }; })
+            ]
+          : [
+              ...(u.indices || []).map(x => { const s = (x.tv_symbol || x.tv || x.ticker || "").toUpperCase(); return { sym: s, label: `${s} — ${x.name || "Index"}` }; }),
+              ...(u.stocks || []).map(x => { const s = (x.ticker || x.tv_symbol || "").toUpperCase(); return { sym: s, label: `${s} — ${x.name || ""}` }; })
+            ];
+        allMarketItems = allMarketItems.filter(x => x.sym);
+        renderSymOptions(document.getElementById("rtSymFilter").value);
+      } catch {}
+    }
+
+    function fmtIst(sec) {
+      const d = new Date(sec * 1000);
+      return d.toLocaleString("en-IN", { timeZone: "Asia/Kolkata", day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", hour12: false });
+    }
+
+    function ensureCharts() {
+      const mainEl = document.getElementById("rtMainChart");
+      const rsiEl = document.getElementById("rtRsiChart");
+      if (!mainChart) {
+        mainChart = LightweightCharts.createChart(mainEl, {
+          layout: { background: { color: "#0b1120" }, textColor: "#cbd5e1" },
+          grid: { vertLines: { color: "#162033" }, horzLines: { color: "#162033" } },
+          localization: { timeFormatter: fmtIst },
+          timeScale: { timeVisible: true, secondsVisible: false, borderColor: "#1e293b" },
+          rightPriceScale: { borderColor: "#1e293b" },
+          crosshair: { mode: LightweightCharts.CrosshairMode.Normal },
+        });
+        candleSeries = mainChart.addCandlestickSeries({
+          upColor: "#10b981", downColor: "#ef4444", borderVisible: false,
+          wickUpColor: "#10b981", wickDownColor: "#ef4444",
+        });
+        mainChart.priceScale("right").applyOptions({ scaleMargins: { top: 0.06, bottom: 0.22 } });
+        volSeries = mainChart.addHistogramSeries({
+          priceFormat: { type: "volume" },
+          priceScaleId: "vol",
+          lastValueVisible: false,
+          priceLineVisible: false,
+        });
+        mainChart.priceScale("vol").applyOptions({ scaleMargins: { top: 0.80, bottom: 0 } });
+
+        mainChart.subscribeClick(param => {
+          if (!param || !param.time || !param.point || drawTool === "cursor") return;
+          const price = candleSeries.coordinateToPrice(param.point.y);
+          if (price == null) return;
+          if (drawTool === "hline") {
+            const line = candleSeries.createPriceLine({ price: +price.toFixed(2), color: "#38bdf8", lineWidth: 1, lineStyle: 2, title: `H-Line ${price.toFixed(2)}` });
+            priceLines.push(line);
+            document.getElementById("drawStatus").textContent = `H-Line @ ${price.toFixed(2)}`;
+            return;
+          }
+          if (!pendingPoint) {
+            pendingPoint = { time: param.time, value: +price.toFixed(2) };
+            document.getElementById("drawStatus").textContent = `Anchor 1 @ ${pendingPoint.value} — click Anchor 2`;
+            return;
+          }
+          const p2 = { time: param.time, value: +price.toFixed(2) };
+          if (drawTool === "trend") {
+            const pts = [pendingPoint, p2].sort((a, b) => a.time - b.time);
+            const s = mainChart.addLineSeries({ color: "#22d3ee", lineWidth: 2, lastValueVisible: false, priceLineVisible: false });
+            s.setData(pts);
+            drawnSeries.push(s);
+            document.getElementById("drawStatus").textContent = "Trendline added";
+          } else if (drawTool === "fib") {
+            const hi = Math.max(pendingPoint.value, p2.value), lo = Math.min(pendingPoint.value, p2.value);
+            [0, 0.382, 0.5, 0.618, 1].forEach(lvl => {
+              const pv = +(hi - (hi - lo) * lvl).toFixed(2);
+              const line = candleSeries.createPriceLine({ price: pv, color: "#a78bfa", lineWidth: 1, lineStyle: 1, title: `Fib ${(lvl * 100).toFixed(1)}%` });
+              priceLines.push(line);
+            });
+            document.getElementById("drawStatus").textContent = "Fib Retracement added";
+          }
+          pendingPoint = null;
+        });
+      }
+      if (!rsiChart) {
+        rsiChart = LightweightCharts.createChart(rsiEl, {
+          layout: { background: { color: "#0b1120" }, textColor: "#94a3b8" },
+          grid: { vertLines: { color: "#162033" }, horzLines: { color: "#162033" } },
+          localization: { timeFormatter: fmtIst },
+          timeScale: { timeVisible: true, borderColor: "#1e293b" },
+          rightPriceScale: { borderColor: "#1e293b" },
+        });
+        mainChart.timeScale().subscribeVisibleLogicalRangeChange(r => {
+          if (r && rsiChart) rsiChart.timeScale().setVisibleLogicalRange(r);
+        });
+        mainChart.subscribeCrosshairMove(param => {
+          if (!param || !param.time || !lastData) return;
+          const bar = param.seriesData.get(candleSeries);
+          if (bar) updateHud(bar, lastData.candles);
+        });
+      }
+    }
+
+    function updateHud(bar, candles) {
+      const prev = candles.length > 1 ? candles[candles.length - 2].close : bar.open;
+      const chg = bar.close - prev;
+      const pct = prev ? (chg / prev) * 100 : 0;
+      const clr = chg >= 0 ? "#34d399" : "#f87171";
+      const match = candles.find(c => c.time === bar.time) || candles[candles.length - 1] || {};
+      const volStr = match.volume != null ? Number(match.volume).toLocaleString("en-IN") : "—";
+      const sym = (document.getElementById("rtSymSelect").value || "BANKNIFTY").trim().toUpperCase();
+      document.getElementById("rtHud").innerHTML =
+        `<b>${sym}</b> (${candles.length} candles) · O: <b>${bar.open}</b> H: <b>${bar.high}</b> L: <b>${bar.low}</b> C: <b style="color:${clr}">${bar.close} (${chg >= 0 ? "+" : ""}${chg.toFixed(2)} / ${pct.toFixed(2)}%)</b> · Vol: <b style="color:#38bdf8">${volStr}</b>`;
+    }
+
+    function clearOverlays() {
+      if (typeof clearPatternFocus === "function") clearPatternFocus();
+      extraSeries.forEach(s => { try { mainChart.removeSeries(s); } catch {} });
+      extraSeries = [];
+      priceLines.forEach(l => { try { candleSeries.removePriceLine(l); } catch {} });
+      priceLines = [];
+      if (candleSeries) candleSeries.setMarkers([]);
+    }
+
+    async function loadAnalyze() {
+      ensureCharts();
+      clearOverlays();
+      const sym = (document.getElementById("rtSymSelect").value || "BANKNIFTY").trim().toUpperCase();
+      const market = document.getElementById("rtMarket").value;
+      const tf = document.getElementById("rtTf").value;
+      const dataMode = document.getElementById("rtDataMode").value;
+      const res = await fetch(`/api/v1/realtime/analyze?symbol=${encodeURIComponent(sym)}&market=${encodeURIComponent(market)}&tf=${encodeURIComponent(tf)}&mode=${encodeURIComponent(dataMode)}`);
+      const d = await res.json();
+      lastData = d;
+      if (d.error && (!d.candles || !d.candles.length)) {
+        document.getElementById("rtHud").innerHTML = `<span style="color:#fbbf24;">${d.error}</span>`;
+      }
+      try {
+        const indRes = await fetch(`/api/v1/realtime/indicators?tf=${encodeURIComponent(tf)}`);
+        const indData = await indRes.json();
+        window.__activeInd = indData.active || null;
+        if (window.__activeInd) {
+          document.getElementById("rtIndBadge").textContent = `📐 ${window.__activeInd.name} (v${window.__activeInd.version} · ${indData.scope})`;
+        } else {
+          document.getElementById("rtIndBadge").textContent = `📐 Scope: ${indData.scope || tf}`;
+        }
+      } catch {}
+      const candles = d.candles || [];
+      candleSeries.setData(candles.map(c => ({ time: c.time, open: c.open, high: c.high, low: c.low, close: c.close })));
+      if (volSeries) {
+        volSeries.setData(document.getElementById("togVol").checked
+          ? candles.map(c => ({ time: c.time, value: c.volume || 0, color: c.close >= c.open ? "rgba(16,185,129,0.45)" : "rgba(239,68,68,0.45)" }))
+          : []);
+      }
+      if (candles.length) updateHud(candles[candles.length - 1], candles);
+
+      const srcEl = document.getElementById("srcBadge");
+      srcEl.textContent = `SOURCE: ${d.source || "unknown"}`;
+      srcEl.className = d.source === "yahoo_finance_live" ? "pill p-live" : "pill p-warn";
+
+      if (document.getElementById("togEmas").checked) {
+        [{ key: "ema20", clr: "#38bdf8" }, { key: "ema50", clr: "#a855f7" }, { key: "ema200", clr: "#f59e0b" }].forEach(e => {
+          const pts = candles.map((c, i) => d[e.key]?.[i] != null ? { time: c.time, value: d[e.key][i] } : null).filter(Boolean);
+          if (pts.length) {
+            const s = mainChart.addLineSeries({ color: e.clr, lineWidth: 1.5, priceLineVisible: false, lastValueVisible: false });
+            s.setData(pts);
+            extraSeries.push(s);
+          }
+        });
+      }
+      if (document.getElementById("togVwap").checked && d.vwap) {
+        const pts = candles.map((c, i) => d.vwap[i] != null ? { time: c.time, value: d.vwap[i] } : null).filter(Boolean);
+        if (pts.length) {
+          const s = mainChart.addLineSeries({ color: "#fbbf24", lineWidth: 1.5, lineStyle: 2, priceLineVisible: false, lastValueVisible: false });
+          s.setData(pts);
+          extraSeries.push(s);
+        }
+      }
+
+      const PALETTE = ["#38bdf8", "#a78bfa", "#fbbf24", "#2dd4bf", "#f472b6", "#60a5fa"];
+      if (document.getElementById("togPatterns").checked && (d.patterns || []).length) {
+        d.patterns.forEach((p, idx) => {
+          const clr = PALETTE[idx % PALETTE.length];
+          const u = mainChart.addLineSeries({ color: clr, lineWidth: 1, lineStyle: 0, priceLineVisible: false, lastValueVisible: false });
+          u.setData(p.upper_line || []);
+          const l = mainChart.addLineSeries({ color: clr, lineWidth: 1, lineStyle: 0, priceLineVisible: false, lastValueVisible: false });
+          l.setData(p.lower_line || []);
+          extraSeries.push(u, l);
+        });
+      }
+
+      const bt = d.backtest || {};
+      const fp = bt.forward_plan || {};
+      if (document.getElementById("togBacktest").checked) {
+        candleSeries.setMarkers(bt.markers || []);
+        if (fp.safe_entry) priceLines.push(candleSeries.createPriceLine({ price: fp.safe_entry, color: "#10b981", lineWidth: 1, lineStyle: 2, title: `SAFE ENTRY ${fp.safe_entry}` }));
+        if (fp.stop_loss) priceLines.push(candleSeries.createPriceLine({ price: fp.stop_loss, color: "#ef4444", lineWidth: 1, lineStyle: 2, title: `STOP ${fp.stop_loss}` }));
+        if (fp.target_1) priceLines.push(candleSeries.createPriceLine({ price: fp.target_1, color: "#38bdf8", lineWidth: 1, lineStyle: 2, title: `T1 ${fp.target_1}` }));
+      }
+
+      const showRsi = document.getElementById("togRsi").checked;
+      document.getElementById("rtRsiChart").style.display = showRsi ? "block" : "none";
+      if (showRsi && rsiChart) {
+        const rsiPts = candles.map((c, i) => d.rsi14?.[i] != null ? { time: c.time, value: d.rsi14[i] } : null).filter(Boolean);
+        rsiChart.removeSeries && rsiChart.__s && rsiChart.removeSeries(rsiChart.__s);
+        const rs = rsiChart.addLineSeries({ color: "#38bdf8", lineWidth: 1.5 });
+        rs.setData(rsiPts);
+        rsiChart.__s = rs;
+      }
+
+      document.getElementById("rtKpis").innerHTML = `
+        <div class="kpi"><div class="l">Backtest Win Rate</div><div class="v" style="color:#10b981;">${bt.win_rate_pct ?? 0}% (${bt.winning_trades ?? 0}/${bt.total_trades ?? 0})</div></div>
+        <div class="kpi"><div class="l">Profit Factor / Return</div><div class="v">${bt.profit_factor ?? 0}x · ${bt.total_return_pct ?? 0}%</div></div>
+        <div class="kpi"><div class="l">Max Drawdown</div><div class="v" style="color:#f87171;">-${bt.max_drawdown_pct ?? 0}%</div></div>
+        <div class="kpi"><div class="l">Forward Swing Plan</div><div class="v" style="color:${fp.bias === "BULLISH_SWING" ? "#34d399" : "#fbbf24"};">${fp.bias || "WAIT"} (${fp.probability_pct ?? 0}%) · Vol ${fp.vol_ratio ?? 1}x ${fp.vol_confirmed ? "✓" : ""}</div></div>
+        <div class="kpi"><div class="l">Safe Entry / SL / T1</div><div class="v">${fp.safe_entry ?? "—"} / ${fp.stop_loss ?? "—"} / ${fp.target_1 ?? "—"}</div></div>
+      `;
+
+      const pats = d.patterns || [];
+      document.getElementById("rtPatternsList").innerHTML = pats.length
+        ? pats.map((p, idx) => {
+            const pClr = PALETTE[idx % PALETTE.length];
+            const isBull = p.bias === "BULLISH";
+            const badgeClr = isBull ? "#10b981" : "#ef4444";
+            const badgeBg = isBull ? "rgba(16,185,129,0.16)" : "rgba(239,68,68,0.16)";
+            const note = p.confirmation_note ? `<div style="margin-top:4px;font-size:11px;color:#cbd5e1;">${p.confirmation_note}</div>` : "";
+            return `<div class="pat-card" data-pat-idx="${idx}" style="border-left:3px solid ${pClr};" onclick="focusPattern(${idx})"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;"><b style="color:${pClr}">${p.name}</b><span style="padding:2px 7px;border-radius:999px;font-size:10px;font-weight:800;color:${badgeClr};background:${badgeBg};border:1px solid ${badgeClr};">${isBull ? "▲ BULLISH" : "▼ BEARISH"} · ${p.confidence}%</span></div><div style="margin-top:4px;">Entry: <b>${p.breakout_price}</b> · Target: <b>${p.target_price}</b> · Stop: <b>${p.stop_loss}</b> <span style="float:right;color:#38bdf8;font-size:11px;">✨ Highlight</span></div>${note}</div>`;
+          }).join("")
+        : "<div class='pat-card'>No converging wedge/triangle detected on current window.</div>";
+
+      const wf = d.walkforward || {};
+      const up = wf.upcoming_suggestion || {};
+      if (up.entry_price && up.action !== "WAIT") {
+        priceLines.push(candleSeries.createPriceLine({ price: up.entry_price, color: "#38bdf8", lineWidth: 2, lineStyle: 2, title: `UPCOMING ${up.action} @ ${up.entry_price}` }));
+        priceLines.push(candleSeries.createPriceLine({ price: up.target_price, color: "#10b981", lineWidth: 2, lineStyle: 2, title: `UPCOMING TARGET ${up.target_price}` }));
+        priceLines.push(candleSeries.createPriceLine({ price: up.stop_loss, color: "#ef4444", lineWidth: 2, lineStyle: 2, title: `UPCOMING STOP ${up.stop_loss}` }));
+        if (candles.length) {
+          const lastT = candles[candles.length - 1].time;
+          const isB = up.action === "BUY_LONG";
+          const curM = document.getElementById("togBacktest").checked ? (bt.markers || []) : [];
+          candleSeries.setMarkers([
+            ...curM,
+            { time: lastT, position: isB ? "belowBar" : "aboveBar", color: "#38bdf8", shape: isB ? "arrowUp" : "arrowDown", text: `UPCOMING ${up.action} (${up.walkforward_assurance_pct ?? 0}% WF)` }
+          ].sort((a, b) => a.time - b.time));
+        }
+      }
+      const qStr = `?symbol=${encodeURIComponent(sym)}&market=${encodeURIComponent(market)}&tf=${encodeURIComponent(tf)}&mode=${encodeURIComponent(dataMode)}`;
+      document.getElementById("wfHtmlBtn").href = `/api/v1/realtime/walkforward/report.html${qStr}`;
+      document.getElementById("wfPdfBtn").href = `/api/v1/realtime/walkforward/report.pdf${qStr}`;
+      document.getElementById("wfSummary").innerHTML =
+        `Signals: <b>${wf.total_signals ?? 0}</b> · <span style="color:#10b981">Succeeded: <b>${wf.succeeded_count ?? 0}</b></span> · <span style="color:#f59e0b">Fake Breakout → Actual Direction: <b>${wf.fake_breakout_recovered_count ?? 0}</b></span> · <span style="color:#ef4444">Failed: <b>${wf.failed_count ?? 0}</b></span> · Success Rate: <b>${wf.success_rate_pct ?? 0}%</b> · Directional Accuracy: <b style="color:#38bdf8">${wf.directional_accuracy_pct ?? 0}%</b><br/><span style="color:#e2e8f0"><b>Upcoming Suggestion:</b> ${up.action || "WAIT"} (${up.pattern_name || "—"}) — ${up.rationale || ""}</span>`;
+      const wfTrades = wf.trades || [];
+      document.getElementById("wfTradesBody").innerHTML = wfTrades.length
+        ? wfTrades.map(tr => {
+            const c = tr.outcome === "SUCCEEDED" ? "#10b981" : tr.outcome === "FAKE_BREAKOUT_RECOVERED" ? "#f59e0b" : tr.outcome === "FAILED" ? "#ef4444" : "#94a3b8";
+            return `<tr style="border-bottom:1px solid #162033;"><td style="padding:4px 5px;">${tr.id}</td><td style="padding:4px 5px;">${tr.pattern_name}</td><td style="padding:4px 5px;">${tr.bias}</td><td style="padding:4px 5px;">${tr.entry_price}</td><td style="padding:4px 5px;">${tr.target_price}</td><td style="padding:4px 5px;">${tr.stop_loss}</td><td style="padding:4px 5px;color:${c};font-weight:700;">${tr.outcome}</td><td style="padding:4px 5px;">${tr.bars_to_outcome}</td><td style="padding:4px 5px;">${tr.pnl_pct}%</td></tr>`;
+          }).join("")
+        : `<tr><td colspan="9" style="padding:8px;color:var(--muted);">No closed walk-forward signals on this window.</td></tr>`;
+
+      connectWS(sym);
+      if (typeof loadSplitChart === "function" && document.getElementById("splitTfSelect")?.value !== "off") {
+        loadSplitChart();
+      }
+    }
+
+    let focusSeries = [], focusLines = [];
+    function clearPatternFocus() {
+      focusSeries.forEach(s => { try { mainChart.removeSeries(s); } catch {} });
+      focusSeries = [];
+      focusLines.forEach(l => { try { candleSeries.removePriceLine(l); } catch {} });
+      focusLines = [];
+    }
+
+    function focusPattern(idx) {
+      if (!lastData || !lastData.patterns || !lastData.patterns[idx]) return;
+      clearPatternFocus();
+      document.querySelectorAll(".pat-card").forEach((el, i) => el.classList.toggle("glow-active", i === idx));
+      const p = lastData.patterns[idx];
+      const isBull = p.bias === "BULLISH";
+      const PALETTE = ["#38bdf8", "#a78bfa", "#fbbf24", "#2dd4bf", "#f472b6", "#60a5fa"];
+      const coreClr = PALETTE[idx % PALETTE.length];
+      const glowClr = coreClr + "55";
+
+      // Glowing outer halo + continuous solid core trendlines for the selected pattern
+      [p.upper_line || [], p.lower_line || []].forEach(pts => {
+        if (pts.length < 2) return;
+        const halo = mainChart.addLineSeries({ color: glowClr, lineWidth: 10, lineStyle: 0, priceLineVisible: false, lastValueVisible: false });
+        halo.setData(pts);
+        const core = mainChart.addLineSeries({ color: coreClr, lineWidth: 3, lineStyle: 0, priceLineVisible: false, lastValueVisible: false });
+        core.setData(pts);
+        focusSeries.push(halo, core);
+      });
+
+      // Explicit ENTRY / HOLD / EXIT dotted horizontal lines (distinct from solid channels)
+      focusLines.push(candleSeries.createPriceLine({ price: p.breakout_price, color: "#22d3ee", lineWidth: 2, lineStyle: 2, title: `ENTRY (${p.breakout_price})` }));
+      focusLines.push(candleSeries.createPriceLine({ price: p.target_price, color: "#10b981", lineWidth: 2, lineStyle: 2, title: `EXIT TARGET (${p.target_price})` }));
+      focusLines.push(candleSeries.createPriceLine({ price: p.stop_loss, color: "#ef4444", lineWidth: 2, lineStyle: 2, title: `STOP LOSS (${p.stop_loss})` }));
+
+      // Dedicated ENTRY / HOLD / EXIT markers on the pattern window
+      const cs = lastData.candles || [];
+      const inWin = cs.filter(c => c.time >= p.start_time && c.time <= p.end_time);
+      const midC = inWin.length ? inWin[Math.floor(inWin.length / 2)] : null;
+      const baseMarkers = document.getElementById("togBacktest").checked ? (lastData.backtest?.markers || []) : [];
+      const patMarkers = [
+        { time: p.start_time, position: isBull ? "belowBar" : "aboveBar", color: "#22d3ee", shape: isBull ? "arrowUp" : "arrowDown", text: `ENTRY ${p.breakout_price}` },
+        ...(midC ? [{ time: midC.time, position: "inBar", color: "#fbbf24", shape: "circle", text: `HOLD (${p.name})` }] : []),
+        { time: p.end_time, position: isBull ? "aboveBar" : "belowBar", color: "#10b981", shape: isBull ? "arrowDown" : "arrowUp", text: `EXIT ${p.target_price}` },
+      ];
+      const merged = [...baseMarkers, ...patMarkers].sort((a, b) => a.time - b.time);
+      candleSeries.setMarkers(merged);
+
+      // Gentle zoom: keep at least ~50% of chart context visible so candles aren't distorted
+      const firstT = cs.length ? cs[0].time : p.start_time;
+      const lastT = cs.length ? cs[cs.length - 1].time : p.end_time;
+      const fullSpan = Math.max(600, lastT - firstT);
+      const span = Math.max(600, p.end_time - p.start_time);
+      const pad = Math.max(Math.round(span * 1.4), Math.round(fullSpan * 0.25));
+      try {
+        mainChart.timeScale().setVisibleRange({ from: Math.max(firstT, p.start_time - pad), to: Math.min(lastT, p.end_time + pad) });
+      } catch {}
+      document.getElementById("drawStatus").textContent = `✨ Highlighted: ${p.name} | Entry ${p.breakout_price} · Exit ${p.target_price} · SL ${p.stop_loss}`;
+    }
+
+    function connectWS(sym) {
+      if (ws) { try { ws.close(); } catch {} }
+      const proto = location.protocol === "https:" ? "wss" : "ws";
+      ws = new WebSocket(`${proto}://${location.host}/ws/ticks/${encodeURIComponent(sym)}`);
+      ws.onopen = () => {
+        document.getElementById("wsBadge").textContent = `● WS LIVE (${sym})`;
+        document.getElementById("wsBadge").className = "pill p-live";
+      };
+      ws.onmessage = ev => {
+        const t = JSON.parse(ev.data);
+        document.getElementById("rtPeCeHud").textContent = `PE-CE Diff: ${(t.pe_ce_diff / 1e5).toFixed(2)} L · PE: ${(t.pe_oi / 1e5).toFixed(2)} L · CE: ${(t.ce_oi / 1e5).toFixed(2)} L`;
+      };
+      ws.onclose = () => {
+        document.getElementById("wsBadge").textContent = "● WS DISCONNECTED";
+        document.getElementById("wsBadge").className = "pill p-warn";
+      };
+    }
+
+    document.getElementById("rtIndBadge").onclick = async () => {
+      const cur = window.__activeInd;
+      if (!cur) return;
+      const newName = prompt("Rename / Version Indicator:", cur.name);
+      if (!newName || !newName.trim()) return;
+      const note = prompt("Version change note:", "Customized indicator rule") || "Updated";
+      const r = await fetch("/api/v1/realtime/indicators/save", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id: cur.id, name: newName.trim(), timeframe_scope: cur.timeframe_scope, code: cur.code, note }),
+      });
+      const out = await r.json();
+      if (out.indicator) {
+        window.__activeInd = out.indicator;
+        document.getElementById("rtIndBadge").textContent = `📐 ${out.indicator.name} (v${out.indicator.version} · ${out.indicator.timeframe_scope})`;
+      }
+    };
+
+    document.getElementById("rtArchiveBtn").onclick = async () => {
+      if (!lastData) return;
+      const res = await fetch("/api/v1/realtime/archive", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ symbol: lastData.symbol, timeframe: lastData.tf, candles: lastData.candles || [] })
+      });
+      const r = await res.json();
+      document.getElementById("drawStatus").textContent = `Parquet saved (${r.rows} rows)`;
+    };
+
+    document.getElementById("rtMarket").onchange = async () => {
+      document.getElementById("rtSymFilter").value = "";
+      await loadUniverse();
+      const sel = document.getElementById("rtSymSelect");
+      const target = document.getElementById("rtMarket").value === "US" ? "AAPL" : "BANKNIFTY";
+      if ([...sel.options].some(o => o.value === target)) sel.value = target;
+      loadAnalyze();
+    };
+    document.getElementById("rtSymFilter").oninput = (e) => {
+      renderSymOptions(e.target.value);
+    };
+    document.getElementById("rtSymSelect").onchange = loadAnalyze;
+    document.getElementById("rtDataMode").onchange = loadAnalyze;
+    document.getElementById("rtAdminDbBtn").onclick = async () => {
+      const m = document.getElementById("adminDbModal");
+      const b = document.getElementById("adminDbBody");
+      m.classList.remove("hidden");
+      let r = await fetch("/api/v1/admin/db/overview");
+      if (r.status === 403) {
+        const k = prompt("Enter AZQ Admin Key to unlock DB Explorer:");
+        if (!k) { b.innerHTML = "<span style='color:#ef4444'>403 Forbidden — Admin key required.</span>"; return; }
+        await fetch("/api/v1/admin/unlock", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ key: k }) });
+        r = await fetch("/api/v1/admin/db/overview");
+      }
+      const ov = await r.json();
+      if (!r.ok) { b.innerHTML = `<span style='color:#ef4444'>${ov.error || "Access denied"}</span>`; return; }
+      const ni = ov.native_interfaces || {};
+      const rows = (ov.stored_candle_series || []).map(s => `<tr><td>${s.symbol}</td><td>${s.tf}</td><td>${s.bars}</td><td>${fmtIst(s.last_ts)}</td></tr>`).join("");
+      b.innerHTML = `
+        <div class="kpis" style="margin-bottom:10px;">
+          <div class="kpi"><div class="l">TimescaleDB Candles</div><div class="v" style="color:#34d399;">${ov.timescale_candles_count ?? 0}</div></div>
+          <div class="kpi"><div class="l">TimescaleDB Ticks</div><div class="v">${ov.timescale_ticks_count ?? 0}</div></div>
+          <div class="kpi"><div class="l">Redis Keys</div><div class="v" style="color:#38bdf8;">${ov.redis_keys ?? 0}</div></div>
+        </div>
+        <div style="margin-bottom:10px;line-height:1.6;">
+          <b>Native Interfaces:</b>
+          <a href="${ni.prometheus_ui || 'http://127.0.0.1:9090/'}" target="_blank" rel="noopener" style="color:#38bdf8;">Prometheus Web UI (:9090)</a> ·
+          <a href="${ni.duckdb_worker || 'http://127.0.0.1:8095/health'}" target="_blank" rel="noopener" style="color:#38bdf8;">DuckDB Worker (:8095)</a><br/>
+          <b>TimescaleDB DSN (pgAdmin/DBeaver/psql):</b> <code>${ni.timescaledb_dsn || ""}</code><br/>
+          <b>Redis:</b> <code>${ni.redis_addr || ""}</code> · <b>Parquet Lake:</b> <code>${ni.parquet_dir || ""}</code>
+        </div>
+        <table style="width:100%;border-collapse:collapse;font-size:12px;">
+          <thead><tr style="border-bottom:1px solid #1e293b;color:#38bdf8;text-align:left;"><th>Symbol</th><th>TF</th><th>Bars in DB</th><th>Last Candle (IST)</th></tr></thead>
+          <tbody>${rows || "<tr><td colspan='4'>No candles saved yet — load a symbol in Online mode first.</td></tr>"}</tbody>
+        </table>`;
+    };
+    document.getElementById("rtRefreshBtn").onclick = loadAnalyze;
+    document.getElementById("rtTf").onchange = loadAnalyze;
+    ["togPatterns", "togBacktest", "togEmas", "togVwap", "togVol", "togRsi"].forEach(id => {
+      document.getElementById(id).onchange = loadAnalyze;
+    });
+
+    let splitChart = null, splitCandle = null, splitRsiChart = null, splitRsiSeries = null;
+    async function loadSplitChart() {
+      const splitTf = document.getElementById("splitTfSelect").value;
+      const grid = document.getElementById("chartSplitGrid");
+      const pane = document.getElementById("splitPane");
+      if (splitTf === "off") {
+        pane.classList.add("hidden");
+        grid.style.gridTemplateColumns = "1fr";
+        return;
+      }
+      pane.classList.remove("hidden");
+      grid.style.gridTemplateColumns = "1fr 1fr";
+      const sym = (document.getElementById("rtSymSelect").value || "BANKNIFTY").trim().toUpperCase();
+      const market = document.getElementById("rtMarket").value;
+      document.getElementById("rtSplitHdr").textContent = `${sym} · ${splitTf.toUpperCase()} (Independent Axis + RSI 14)`;
+      if (!splitChart) {
+        splitChart = LightweightCharts.createChart(document.getElementById("rtSplitChart"), {
+          layout: { background: { color: "#0b1120" }, textColor: "#cbd5e1" },
+          grid: { vertLines: { color: "#162033" }, horzLines: { color: "#162033" } },
+          localization: { timeFormatter: fmtIst },
+          timeScale: { timeVisible: true, borderColor: "#1e293b" },
+          rightPriceScale: { borderColor: "#1e293b" },
+        });
+        splitCandle = splitChart.addCandlestickSeries({ upColor: "#10b981", downColor: "#ef4444", borderVisible: false, wickUpColor: "#10b981", wickDownColor: "#ef4444" });
+        splitRsiChart = LightweightCharts.createChart(document.getElementById("rtSplitRsiChart"), {
+          layout: { background: { color: "#0b1120" }, textColor: "#94a3b8" },
+          grid: { vertLines: { color: "#162033" }, horzLines: { color: "#162033" } },
+          localization: { timeFormatter: fmtIst },
+          timeScale: { timeVisible: true, borderColor: "#1e293b" },
+          rightPriceScale: { borderColor: "#1e293b" },
+        });
+        splitRsiSeries = splitRsiChart.addLineSeries({ color: "#a78bfa", lineWidth: 1.5 });
+        splitChart.timeScale().subscribeVisibleLogicalRangeChange(r => { if (r && splitRsiChart) splitRsiChart.timeScale().setVisibleLogicalRange(r); });
+      }
+      const res = await fetch(`/api/v1/realtime/analyze?symbol=${encodeURIComponent(sym)}&market=${encodeURIComponent(market)}&tf=${encodeURIComponent(splitTf)}`);
+      const d = await res.json();
+      const cs = d.candles || [];
+      splitCandle.setData(cs.map(c => ({ time: c.time, open: c.open, high: c.high, low: c.low, close: c.close })));
+      splitRsiSeries.setData(cs.map((c, i) => d.rsi14?.[i] != null ? { time: c.time, value: d.rsi14[i] } : null).filter(Boolean));
+      splitChart.timeScale().fitContent();
+    }
+    document.getElementById("splitTfSelect").onchange = loadSplitChart;
+
+    loadUniverse().then(() => {
+      const sel = document.getElementById("rtSymSelect");
+      if ([...sel.options].some(o => o.value === "BANKNIFTY")) sel.value = "BANKNIFTY";
+      loadAnalyze();
+      loadSplitChart();
+    });
+  </script>
+  <script src="/common/azq_nav_shell.js?v=1"></script>
+</body>
+</html>

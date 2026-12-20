@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AZQRealtime — Interactive HLD, CAP Zones &amp; Data Flow</title>
+<style>
+  :root {
+    --bg: #050811;
+    --panel: #0b1120;
+    --border: #1e293b;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --cyan: #22d3ee;
+    --green: #34d399;
+    --amber: #fbbf24;
+    --purple: #a78bfa;
+    --rose: #fb7185;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: radial-gradient(circle at top, #0f172a 0%, var(--bg) 65%);
+    color: var(--text);
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
+    padding: 20px;
+  }
+  .hdr {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 12px; padding: 14px 18px; background: var(--panel);
+    border: 1px solid var(--border); border-radius: 12px; margin-bottom: 16px;
+  }
+  .hdr h1 { font-size: 18px; font-weight: 800; letter-spacing: 0.02em; }
+  .hdr h1 span { color: var(--cyan); }
+  .badges { display: flex; gap: 8px; flex-wrap: wrap; }
+  .badge {
+    font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+    border: 1px solid var(--border); background: #0f172a;
+  }
+  .grid { display: grid; grid-template-columns: 1fr 320px; gap: 16px; }
+  @media (max-width: 1100px) { .grid { grid-template-columns: 1fr; } }
+  .canvas-wrap {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+    padding: 14px; overflow-x: auto;
+  }
+  .inspector {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+    padding: 16px; display: flex; flex-direction: column; gap: 12px;
+  }
+  .inspector h2 { font-size: 14px; color: var(--cyan); text-transform: uppercase; letter-spacing: 0.05em; }
+  .ins-card {
+    background: #060b16; border: 1px solid #1e293b; border-radius: 8px; padding: 12px;
+    font-size: 12.5px; line-height: 1.55;
+  }
+  .ins-card strong { color: #f8fafc; }
+  .flow-list { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 12px; }
+  .flow-list li {
+    padding: 8px 10px; border-radius: 8px; background: #060b16; border: 1px solid #1e293b;
+  }
+  .flow-num {
+    display: inline-block; width: 20px; height: 20px; line-height: 20px; text-align: center;
+    border-radius: 999px; background: var(--cyan); color: #020617; font-weight: 800; margin-right: 6px;
+  }
+  svg { width: 100%; min-width: 920px; height: auto; display: block; }
+  .node { cursor: pointer; transition: transform 0.15s ease; }
+  .node:hover rect.box { stroke-width: 2.5; filter: drop-shadow(0 0 8px rgba(34,211,238,0.4)); }
+  .flow-line {
+    fill: none; stroke-width: 2.2; stroke-dasharray: 8 6;
+    animation: dash 1.3s linear infinite;
+  }
+  .flow-resp {
+    fill: none; stroke-width: 2; stroke-dasharray: 4 6;
+    animation: dashRev 1.6s linear infinite;
+  }
+  @keyframes dash { to { stroke-dashoffset: -28; } }
+  @keyframes dashRev { to { stroke-dashoffset: 20; } }
+</style>
+</head>
+<body>
+  <div class="hdr">
+    <h1>AnalyticsZoneQ <span>AZQRealtime</span> — Microservices, CAP Zones &amp; Flow Architecture</h1>
+    <div class="badges">
+      <span class="badge" style="color:#34d399;border-color:#065f46;">● Go + Rust + OpenTick</span>
+      <span class="badge" style="color:#22d3ee;border-color:#155e75;">AP Hot Path (WS + Redis)</span>
+      <span class="badge" style="color:#fbbf24;border-color:#92400e;">CP Durable Ledger (TimescaleDB + Saga)</span>
+      <span class="badge" style="color:#a78bfa;border-color:#5b21b6;">Single-Writer DuckDB + Parquet</span>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="canvas-wrap">
+      <svg viewBox="0 0 1060 640" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arrCyan" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+            <path d="M0,0 L8,4 L0,8 Z" fill="#22d3ee" />
+          </marker>
+          <marker id="arrGreen" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+            <path d="M0,0 L8,4 L0,8 Z" fill="#34d399" />
+          </marker>
+          <marker id="arrAmber" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+            <path d="M0,0 L8,4 L0,8 Z" fill="#fbbf24" />
+          </marker>
+          <marker id="arrPurple" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+            <path d="M0,0 L8,4 L0,8 Z" fill="#a78bfa" />
+          </marker>
+        </defs>
+
+        <!-- CAP ZONES -->
+        <rect x="20" y="20" width="290" height="590" rx="14" fill="rgba(34,211,238,0.04)" stroke="#164e63" stroke-dasharray="6 4"/>
+        <text x="36" y="44" fill="#22d3ee" font-size="12" font-weight="800">CLIENT &amp; UI LAYER (BROWSER / PORT 8010-8011)</text>
+
+        <rect x="330" y="20" width="380" height="590" rx="14" fill="rgba(52,211,153,0.04)" stroke="#065f46" stroke-dasharray="6 4"/>
+        <text x="346" y="44" fill="#34d399" font-size="12" font-weight="800">AP HOT &amp; COMPUTE TIER (GO + RUST + OPENTICK)</text>
+
+        <rect x="730" y="20" width="310" height="590" rx="14" fill="rgba(251,191,36,0.04)" stroke="#78350f" stroke-dasharray="6 4"/>
+        <text x="746" y="44" fill="#fbbf24" font-size="12" font-weight="800">CP DURABLE + ANALYTICAL LAKE + OBSERVABILITY</text>
+
+        <!-- ANIMATED FLOWS -->
+        <!-- 1: Browser -> Go Gateway -->
+        <path d="M 285 135 L 365 135" class="flow-line" stroke="#22d3ee" marker-end="url(#arrCyan)"/>
+        <circle cx="325" cy="122" r="10" fill="#22d3ee"/><text x="325" y="126" text-anchor="middle" font-size="11" font-weight="800" fill="#020617">1</text>
+
+        <!-- 2: Go Gateway WS -> Browser -->
+        <path d="M 365 162 L 285 162" class="flow-resp" stroke="#34d399" marker-end="url(#arrGreen)"/>
+        <circle cx="325" cy="176" r="10" fill="#34d399"/><text x="325" y="180" text-anchor="middle" font-size="11" font-weight="800" fill="#020617">2</text>
+
+        <!-- 3: Go Gateway -> Rust Compute -->
+        <path d="M 520 205 L 520 285" class="flow-line" stroke="#fb7185" marker-end="url(#arrAmber)"/>
+        <circle cx="536" cy="245" r="10" fill="#fb7185"/><text x="536" y="249" text-anchor="middle" font-size="11" font-weight="800" fill="#020617">3</text>
+
+        <!-- 4: Go Gateway -> Redis -->
+        <path d="M 675 110 L 760 110" class="flow-line" stroke="#22d3ee" marker-end="url(#arrCyan)"/>
+        <circle cx="718" cy="96" r="10" fill="#22d3ee"/><text x="718" y="100" text-anchor="middle" font-size="11" font-weight="800" fill="#020617">4</text>
+
+        <!-- 5: Go Saga -> TimescaleDB -->
+        <path d="M 675 160 L 760 225" class="flow-line" stroke="#fbbf24" marker-end="url(#arrAmber)"/>
+        <circle cx="718" cy="206" r="10" fill="#fbbf24"/><text x="718" y="210" text-anchor="middle" font-size="11" font-weight="800" fill="#020617">5</text>
+
+        <!-- 6: Go Gateway -> DuckDB Worker -->
+        <path d="M 675 185 L 760 350" class="flow-line" stroke="#a78bfa" marker-end="url(#arrPurple)"/>
+        <circle cx="718" cy="300" r="10" fill="#a78bfa"/><text x="718" y="304" text-anchor="middle" font-size="11" font-weight="800" fill="#020617">6</text>
+
+        <!-- 7: Go Gateway -> Redpanda -->
+        <path d="M 675 195 L 760 460" class="flow-line" stroke="#34d399" marker-end="url(#arrGreen)"/>
+
+        <!-- NODES -->
+        <!-- Parent Apps -->
+        <g class="node" onclick="inspect('parents')">
+          <rect class="box" x="45" y="78" width="240" height="105" rx="10" fill="#0f172a" stroke="#22d3ee" stroke-width="1.5"/>
+          <circle cx="70" cy="106" r="14" fill="#0891b2"/>
+          <text x="70" y="110" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">UI</text>
+          <text x="95" y="105" fill="#f8fafc" font-size="13" font-weight="800">Pro Terminal + Parent Apps</text>
+          <text x="95" y="122" fill="#94a3b8" font-size="11">:8080/ · :8010 (Screener) · :8011 (Insights)</text>
+          <text x="58" y="148" fill="#34d399" font-size="11">• Quant Patterns + Swing Backtest View</text>
+          <text x="58" y="166" fill="#22d3ee" font-size="11">• ⚡ Realtime Pro Links (Zero Regression)</text>
+        </g>
+
+        <!-- OpenTick -->
+        <g class="node" onclick="inspect('opentick')">
+          <rect class="box" x="45" y="230" width="240" height="105" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+          <rect x="56" y="246" width="28" height="28" rx="6" fill="#0284c7"/>
+          <text x="70" y="264" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">OT</text>
+          <text x="94" y="258" fill="#f8fafc" font-size="13" font-weight="800">OpenTick (120 KB Terminal)</text>
+          <text x="94" y="275" fill="#94a3b8" font-size="11">/opentick · web/engine.js (10/10 tests)</text>
+          <text x="58" y="300" fill="#cbd5e1" font-size="11">• Cloned from RitOnchain/opentick</text>
+          <text x="58" y="318" fill="#cbd5e1" font-size="11">• Embedded Rattle-built Canvas Engine</text>
+        </g>
+
+        <!-- Go Gateway -->
+        <g class="node" onclick="inspect('go')">
+          <rect class="box" x="365" y="75" width="310" height="130" rx="10" fill="#0f172a" stroke="#34d399" stroke-width="1.8"/>
+          <rect x="378" y="90" width="32" height="28" rx="6" fill="#00ADD8"/>
+          <text x="394" y="108" text-anchor="middle" font-size="11" font-weight="900" fill="#020617">GO</text>
+          <text x="420" y="102" fill="#f8fafc" font-size="14" font-weight="800">Go Market Gateway (:8080)</text>
+          <text x="420" y="119" fill="#94a3b8" font-size="11">Gorilla WebSocket Hub · Saga · Circuit Breaker</text>
+          <text x="378" y="145" fill="#cbd5e1" font-size="11">• /ws/ticks/{symbol} live tick + PE-CE diff stream</text>
+          <text x="378" y="163" fill="#cbd5e1" font-size="11">• /api/v1/realtime/analyze &amp; /greeks &amp; /archive</text>
+          <text x="378" y="181" fill="#34d399" font-size="11">• /api/v1/realtime/ingest (Saga + Fallback)</text>
+        </g>
+
+        <!-- Rust Engine -->
+        <g class="node" onclick="inspect('rust')">
+          <rect class="box" x="365" y="285" width="310" height="145" rx="10" fill="#0f172a" stroke="#fb7185" stroke-width="1.8"/>
+          <circle cx="394" cy="312" r="15" fill="#ea580c"/>
+          <text x="394" y="316" text-anchor="middle" font-size="11" font-weight="900" fill="#fff">RS</text>
+          <text x="420" y="308" fill="#f8fafc" font-size="14" font-weight="800">Rust Compute Engine (:8090)</text>
+          <text x="420" y="325" fill="#94a3b8" font-size="11">Rust 1.86 · Axum · Zero-GC Quant Kernels</text>
+          <text x="378" y="352" fill="#cbd5e1" font-size="11">• Bullish/Bearish Wedges, Triangles, Double Bottom</text>
+          <text x="378" y="370" fill="#cbd5e1" font-size="11">• Swing Tops/Bottoms + Safe Entry/Exit Backtest</text>
+          <text x="378" y="388" fill="#cbd5e1" font-size="11">• Black-Scholes Greeks (Delta, Gamma, Theta, Vega)</text>
+          <text x="378" y="406" fill="#fb7185" font-size="11">• EMA, RSI(14), ATR(14), VWAP Series</text>
+        </g>
+
+        <!-- Redis -->
+        <g class="node" onclick="inspect('redis')">
+          <rect class="box" x="760" y="72" width="255" height="82" rx="10" fill="#0f172a" stroke="#ef4444" stroke-width="1.5"/>
+          <polygon points="776,105 790,94 804,105 790,116" fill="#dc2626"/>
+          <text x="815" y="100" fill="#f8fafc" font-size="13" font-weight="800">Redis 7 (:6379)</text>
+          <text x="815" y="117" fill="#94a3b8" font-size="11">AP Hot State · Last Tick &amp; PE-CE Cache</text>
+          <text x="774" y="138" fill="#fca5a5" font-size="11">Sub-ms reads · Saga rollback target</text>
+        </g>
+
+        <!-- TimescaleDB -->
+        <g class="node" onclick="inspect('timescale')">
+          <rect class="box" x="760" y="176" width="255" height="92" rx="10" fill="#0f172a" stroke="#fbbf24" stroke-width="1.5"/>
+          <rect x="774" y="192" width="26" height="26" rx="5" fill="#d97706"/>
+          <text x="787" y="209" text-anchor="middle" font-size="11" font-weight="900" fill="#020617">TS</text>
+          <text x="810" y="204" fill="#f8fafc" font-size="13" font-weight="800">TimescaleDB (:5432)</text>
+          <text x="810" y="221" fill="#94a3b8" font-size="11">CP Durable Hypertable (azq_rt_ticks)</text>
+          <text x="774" y="246" fill="#fde68a" font-size="11">Idempotent UPSERT · Zero duplicates</text>
+        </g>
+
+        <!-- DuckDB + Parquet -->
+        <g class="node" onclick="inspect('duckdb')">
+          <rect class="box" x="760" y="290" width="255" height="95" rx="10" fill="#0f172a" stroke="#a78bfa" stroke-width="1.5"/>
+          <circle cx="787" cy="318" r="13" fill="#facc15"/>
+          <text x="787" y="322" text-anchor="middle" font-size="10" font-weight="900" fill="#020617">DB</text>
+          <text x="810" y="316" fill="#f8fafc" font-size="13" font-weight="800">DuckDB + Parquet (:8095)</text>
+          <text x="810" y="333" fill="#94a3b8" font-size="11">Single-Writer FastAPI Analytical Worker</text>
+          <text x="774" y="360" fill="#ddd6fe" font-size="11">Exports /data/parquet/{sym}/{tf}.parquet</text>
+        </g>
+
+        <!-- Redpanda + Prometheus -->
+        <g class="node" onclick="inspect('infra')">
+          <rect class="box" x="760" y="408" width="255" height="98" rx="10" fill="#0f172a" stroke="#34d399" stroke-width="1.5"/>
+          <rect x="774" y="424" width="26" height="26" rx="5" fill="#10b981"/>
+          <text x="787" y="441" text-anchor="middle" font-size="10" font-weight="900" fill="#020617">RP</text>
+          <text x="810" y="436" fill="#f8fafc" font-size="13" font-weight="800">Redpanda + Prometheus</text>
+          <text x="810" y="453" fill="#94a3b8" font-size="11">Event Bus (:9092) · Metrics (:9090)</text>
+          <text x="774" y="482" fill="#a7f3d0" font-size="11">Streaming Replay &amp; Health Telemetry</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="inspector">
+      <h2>Component Inspector</h2>
+      <div id="insBox" class="ins-card">
+        <strong>Click any node</strong> in the diagram to inspect its ports, CAP guarantees, and endpoints.
+      </div>
+      <h2>Bidirectional Flow Sequence</h2>
+      <ul class="flow-list">
+        <li><span class="flow-num">1</span>Browser requests `/api/v1/realtime/analyze` or opens `/ws/ticks/{symbol}`.</li>
+        <li><span class="flow-num">2</span>Go Hub broadcasts live price, volume, and PE-CE OI ticks every 1s to subscribed clients.</li>
+        <li><span class="flow-num">3</span>Go Gateway sends OHLCV candles to Rust (`:8090/analyze`) for Wedge/Triangle/Double-Bottom &amp; Swing Backtest.</li>
+        <li><span class="flow-num">4</span>AP Hot Cache (`Redis`) stores latest tick snapshots for sub-ms reads.</li>
+        <li><span class="flow-num">5</span>CP Saga persists durable ticks into `TimescaleDB`; Circuit Breaker isolates DB outages.</li>
+        <li><span class="flow-num">6</span>`DuckDB Worker` (`:8095/archive`) writes partitioned Parquet files without lock contention.</li>
+      </ul>
+    </div>
+  </div>
+
+<script>
+const INFO = {
+  parents: "<strong>Pro Terminal + Parent Apps</strong><br>Pro Terminal runs at <code>http://127.0.0.1:8080/</code>. Both <code>AZQScreener (:8010)</code> and <code>AZQInsights (:8011)</code> link to it via <em>⚡ Realtime Pro (Go+Rust)</em> with zero regression.",
+  opentick: "<strong>OpenTick (120 KB Terminal)</strong><br>Cloned from <code>RitOnchain/opentick</code>. Served cleanly at <code>/opentick</code> and toggleable inside Pro Terminal; backed by 10/10 passing <code>web/engine.test.mjs</code>.",
+  go: "<strong>Go Market Gateway (:8080)</strong><br>Manages WebSocket fanout per symbol, Saga compensating rollback across Redis + TimescaleDB, Circuit Breaker fallback, and proxies <code>/analyze</code>, <code>/greeks</code>, and <code>/archive</code>.",
+  rust: "<strong>Rust Compute Engine (:8090)</strong><br>Compiled with <code>rust:1.86-slim</code>. Executes zero-GC pattern detection (Bullish/Bearish Wedges, Triangles, Double Bottom), Swing Tops/Bottoms &amp; ATR-guarded backtester, and Black-Scholes Greeks.",
+  redis: "<strong>Redis 7 (:6379)</strong><br>AP hot-state cache storing latest symbol tick &amp; PE-CE OI snapshots.",
+  timescale: "<strong>TimescaleDB (:5432)</strong><br>CP durable hypertable <code>azq_rt_ticks</code> with idempotent <code>ON CONFLICT (symbol, ts) DO UPDATE</code>.",
+  duckdb: "<strong>DuckDB + Parquet Worker (:8095)</strong><br>Single-writer FastAPI service exporting partitioned Parquet files for historical analytics.",
+  infra: "<strong>Redpanda (:9092) &amp; Prometheus (:9090)</strong><br>Kafka-compatible event streaming bus and continuous service telemetry."
+};
+function inspect(key) {
+  document.getElementById("insBox").innerHTML = INFO[key] || INFO.go;
+}
+</script>
+</body>
+</html>

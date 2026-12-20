@@ -148,7 +148,8 @@
       <button class="nav-btn active" data-view="pe-ce">PE-CE Difference</button>
       <button class="nav-btn" data-view="option-chain">Option Chain</button>
       <button class="nav-btn" data-view="chart-studio">Chart Studio</button>
-      <a href="/screener" class="nav-btn" style="text-decoration:none;">📊 Stock Screener</a>
+      <a id="lnkStockScreener" href="http://127.0.0.1:8010/" onclick="this.href=/\.vercel\.app$/i.test(location.hostname)?'https://azq-screener.vercel.app/':(location.protocol+'//'+location.hostname+':8010/')" class="nav-btn" style="text-decoration:none;">📊 Stock Screener</a>
+      <a href="http://127.0.0.1:8080/" target="_blank" class="nav-btn" style="text-decoration:none;border-color:#22c55e;color:#4ade80;">⚡ Realtime Pro (Go+Rust)</a>
       <button class="nav-btn" data-view="strategy">Strategy Builder</button>
       <button class="nav-btn" data-view="simulator">Simulator</button>
       <div class="dropdown">
@@ -611,6 +612,25 @@ plot(ta.ema(close, 21), title='EMA 21', color='#f59e0b', overlay=True)</textarea
         <tr><td colspan="8" class="loading">Click Refresh Logs or open this tab to view live API telemetry.</td></tr>
       </tbody>
     </table>
+
+    <div class="subbar" style="margin-top:16px;">
+      <strong>🛡 Incoming IP Observability, Frequency &amp; Sliding-Window Rate Limit</strong>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12px;">
+        <label><input type="checkbox" id="insObsEnabled" checked /> Enabled</label>
+        <label>Max Req: <input id="insObsMax" type="number" min="5" max="10000" value="120" style="width:72px;" /></label>
+        <label>Window(s): <input id="insObsWin" type="number" min="5" max="3600" value="60" style="width:68px;" /></label>
+        <button id="insApplyRlBtn" class="btn btn-primary" type="button">Apply Limit</button>
+        <button id="insResetObsBtn" class="btn btn-secondary" type="button">Reset IPs</button>
+      </div>
+    </div>
+    <table class="oi-table">
+      <thead>
+        <tr><th>Client IP</th><th>Total Req</th><th>10s Count</th><th>Window Req</th><th>Freq / min</th><th>Util %</th><th>429 Blocked</th><th>Avg Latency</th><th>Last Method &amp; Path</th><th>Status</th><th>Last Seen (IST)</th></tr>
+      </thead>
+      <tbody id="insObsBody">
+        <tr><td colspan="11" class="loading">Open API Monitor to view incoming IP metrics.</td></tr>
+      </tbody>
+    </table>
   </section>
 
   <!-- AUTH MODAL -->
@@ -692,8 +712,9 @@ plot(ta.ema(close, 21), title='EMA 21', color='#f59e0b', overlay=True)</textarea
     </div>
   </div>
 
-  <script src="/static/suite.js?v=16"></script>
+  <script src="/static/suite.js?v=17"></script>
   <script src="/static/common/azq_chart_widget.js?v=1"></script>
   <script src="/static/chart_studio.js?v=8"></script>
+  <script src="/static/common/azq_nav_shell.js?v=1"></script>
 </body>
 </html>

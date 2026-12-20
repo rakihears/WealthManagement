@@ -559,7 +559,91 @@
       btn.classList.add("active");
       document.getElementById(`tab-${btn.dataset.tab}`).classList.add("active");
       if (btn.dataset.tab === "technical" && !taMainChart) loadTechnicalDeepDive();
+      if (btn.dataset.tab === "sectors") loadBullishSectors(false);
+      if (btn.dataset.tab === "observability") loadIpObservability();
     });
+  });
+
+  async function loadBullishSectors(force = false) {
+    const tf = document.getElementById("globalTf")?.value || "DAILY";
+    const d = await fetch(`${API}/screener/bullish-sectors?timeframe=${tf}&market=${currentMarket}&refresh=${force}`).then((r) => r.json());
+    const k = d.kpis || {};
+    const kpiEl = document.getElementById("sectorKpis");
+    if (kpiEl) {
+      kpiEl.innerHTML = [
+        ["Total Bullish Indices", k.total_bullish_indices ?? 0],
+        ["Bullish Stock Sectors", `${k.bullish_stock_sectors ?? 0} / ${k.total_sectors ?? 0}`],
+        ["Top Sector by Breadth %", `${k.top_sector_name || "—"} (${k.top_sector_breadth_pct ?? 0}%)`],
+        ["Avg Bullish RSI (Indices)", k.avg_bullish_rsi_indices ?? 0],
+      ].map(([l, v]) => `<div class="kpi"><div class="lbl">${l}</div><div class="val" style="font-size:16px;">${v}</div></div>`).join("");
+    }
+    const idxBody = document.getElementById("sectorIdxBody");
+    if (idxBody) {
+      const ixRows = d.bullish_indices || [];
+      idxBody.innerHTML = ixRows.length
+        ? ixRows.map((r) => `<tr style="cursor:pointer;" onclick="window.inspectAsset('${currentMarket === "US" ? "US Indices" : "Indices"}','${r.ticker}')"><td><strong>${r.name}</strong><div style="font-size:11px;color:var(--muted);">${r.ticker}</div></td><td><strong>${fmt(r.close)}</strong></td><td>${fmt(r.ema21)}</td><td><span class="pill ${pillClass(r.trade_signal)}">${fmt(r.trade_signal)}</span></td><td><span class="pill ${pillClass(r.breakout_verdict)}">${fmt(r.breakout_verdict)}</span></td><td><span class="pill ${pillClass(r.ema_stack)}">${fmt(r.ema_stack)}</span></td><td style="color:#34d399;font-weight:700;">${fmt(r.rsi)}</td><td>${fmt(r.rsi_zone)}</td><td style="color:#34d399;">+${fmt(r.price_vs_ema21_pct)}%</td><td>${fmt(r.ema_spread_pct)}%</td></tr>`).join("")
+        : `<tr><td colspan="10" style="text-align:center;color:var(--muted);">No indices currently qualify (BUY/STRONG BUY + Price &gt; EMA 21 + RSI &gt; 55)</td></tr>`;
+    }
+    const sumBody = document.getElementById("sectorSumBody");
+    if (sumBody) {
+      sumBody.innerHTML = (d.sector_summary || []).map((s) => {
+        const barCol = s.breadth_pct >= 40 ? "#10b981" : (s.breadth_pct >= 20 ? "#38bdf8" : (s.breadth_pct > 0 ? "#f59e0b" : "#334155"));
+        return `<tr style="cursor:pointer;" onclick="window.filterBySector('${s.sector.replace(/'/g, "\\'")}')"><td><strong>${s.sector}</strong></td><td><strong>${s.bullish_stocks}</strong></td><td>${s.total_stocks}</td><td><div style="display:flex;align-items:center;gap:8px;"><div style="width:72px;height:7px;background:#1e293b;border-radius:4px;overflow:hidden;"><div style="width:${Math.min(100, s.breadth_pct)}%;height:100%;background:${barCol};"></div></div><strong style="color:${barCol};">${s.breadth_pct}%</strong></div></td><td style="color:#34d399;">${s.strong_buy_count}</td><td style="color:#38bdf8;">${s.buy_count}</td><td>${s.confirmed_breakouts}</td><td>${s.avg_bullish_rsi}</td><td>${s.avg_bullish_vol}x</td><td>+${s.avg_price_vs_ema21_pct}%</td></tr>`;
+      }).join("");
+    }
+  }
+
+  window.filterBySector = (sec) => {
+    document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === "stocks"));
+    document.querySelectorAll(".panel").forEach((p) => p.classList.toggle("active", p.id === "tab-stocks"));
+    const el = document.getElementById("fSector");
+    if (el) { el.value = sec; renderStocksTable(); }
+  };
+
+  async function loadIpObservability() {
+    const d = await fetch(`${API}/observability/ips`).then((r) => r.json());
+    const rl = d.rate_limit || {};
+    const enEl = document.getElementById("obsEnabled");
+    const maxEl = document.getElementById("obsMaxReq");
+    const winEl = document.getElementById("obsWinSec");
+    if (enEl && document.activeElement !== enEl) enEl.checked = !!rl.enabled;
+    if (maxEl && document.activeElement !== maxEl) maxEl.value = rl.max_requests ?? 120;
+    if (winEl && document.activeElement !== winEl) winEl.value = rl.window_seconds ?? 60;
+    const kpiEl = document.getElementById("obsKpis");
+    if (kpiEl) {
+      kpiEl.innerHTML = [
+        ["Unique Client IPs", d.unique_ips ?? 0],
+        ["Total Requests", d.total_requests ?? 0],
+        ["Rate Limited (429)", d.total_rate_limited ?? 0],
+        ["Active Rate Limit", `${rl.max_requests ?? 120} / ${rl.window_seconds ?? 60}s`],
+      ].map(([l, v]) => `<div class="kpi"><div class="lbl">${l}</div><div class="val">${v}</div></div>`).join("");
+    }
+    const body = document.getElementById("obsIpBody");
+    if (body) {
+      const rows = d.ips || [];
+      body.innerHTML = rows.length
+        ? rows.map((r) => `<tr><td><code>${r.ip}</code></td><td><strong>${r.total_requests}</strong></td><td>${r.req_10s} / 10s</td><td>${r.req_window}</td><td><strong>${r.freq_per_min}/min</strong></td><td style="color:${r.utilization_pct >= 80 ? "#ef4444" : "#34d399"};">${r.utilization_pct}%</td><td style="color:${r.rate_limited_count > 0 ? "#ef4444" : "var(--muted)"};font-weight:700;">${r.rate_limited_count}</td><td>${r.avg_latency_ms} ms</td><td><code>${r.last_method} ${r.last_path}</code></td><td><span class="pill ${r.last_status >= 400 ? "p-ssell" : "p-buy"}">${r.last_status}</span></td><td>${r.last_seen_ist}</td></tr>`).join("")
+        : `<tr><td colspan="11" style="text-align:center;color:var(--muted);">No incoming IP traffic recorded yet.</td></tr>`;
+    }
+  }
+
+  document.getElementById("btnRefreshSectors")?.addEventListener("click", () => loadBullishSectors(true));
+  document.getElementById("btnRefreshObs")?.addEventListener("click", loadIpObservability);
+  document.getElementById("btnApplyRateLimit")?.addEventListener("click", async () => {
+    await fetch(`${API}/observability/rate-limit`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        enabled: document.getElementById("obsEnabled")?.checked,
+        max_requests: Number(document.getElementById("obsMaxReq")?.value || 120),
+        window_seconds: Number(document.getElementById("obsWinSec")?.value || 60),
+      }),
+    });
+    loadIpObservability();
+  });
+  document.getElementById("btnResetObs")?.addEventListener("click", async () => {
+    await fetch(`${API}/observability/reset`, { method: "POST" });
+    loadIpObservability();
   });
 
   ["fSearch", "fSector", "fSignal", "fStack", "fVerdict", "fRsiZone", "fMinVol", "fAbove21"].forEach((id) => {
@@ -662,34 +746,56 @@
     a.click();
   });
   document.getElementById("btnAddStock").addEventListener("click", async () => {
-    await fetch(`${API}/screener/universe/stocks`, {
-      method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name: document.getElementById("uStockName").value, ticker: document.getElementById("uStockTicker").value, sector: document.getElementById("uStockSector").value }),
-    });
-    const backWlBtn = document.getElementById("btnBackWatchlist");
-  if (backWlBtn) {
-    if (window.location.hostname.includes("azq-screener.vercel.app")) {
-      backWlBtn.href = "https://azq-insights.vercel.app/";
-    } else if (window.location.port === "8010") {
-      backWlBtn.href = "http://127.0.0.1:8011/";
+    const nameEl = document.getElementById("uStockName");
+    const tkrEl = document.getElementById("uStockTicker");
+    const secEl = document.getElementById("uStockSector");
+    const ticker = (tkrEl?.value || "").trim().toUpperCase();
+    if (!ticker) {
+      alert("Please enter a Stock Ticker (e.g. RELIANCE).");
+      tkrEl?.focus();
+      return;
     }
-  }
-  loadUniverse();
+    const endpoint = currentMarket === "US" ? "us-stocks" : "stocks";
+    const res = await fetch(`${API}/screener/universe/${endpoint}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name: (nameEl?.value || "").trim() || ticker, ticker, sector: (secEl?.value || "").trim() }),
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      alert(err.detail || `Failed to add stock (${res.status})`);
+      return;
+    }
+    if (nameEl) nameEl.value = "";
+    if (tkrEl) tkrEl.value = "";
+    if (secEl) secEl.value = "";
+    await loadUniverse();
   });
   document.getElementById("btnAddIndex").addEventListener("click", async () => {
-    await fetch(`${API}/screener/universe/indices`, {
-      method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ tv_symbol: document.getElementById("uIxTv").value, gf_symbol: document.getElementById("uIxGf").value, name: document.getElementById("uIxName").value }),
-    });
-    const backWlBtn = document.getElementById("btnBackWatchlist");
-  if (backWlBtn) {
-    if (window.location.hostname.includes("azq-screener.vercel.app")) {
-      backWlBtn.href = "https://azq-insights.vercel.app/";
-    } else if (window.location.port === "8010") {
-      backWlBtn.href = "http://127.0.0.1:8011/";
+    const tvEl = document.getElementById("uIxTv");
+    const gfEl = document.getElementById("uIxGf");
+    const nameEl = document.getElementById("uIxName");
+    const tv_symbol = (tvEl?.value || "").trim().toUpperCase();
+    if (!tv_symbol) {
+      alert("Please enter a TV Symbol (e.g. NIFTY).");
+      tvEl?.focus();
+      return;
     }
-  }
-  loadUniverse();
+    const endpoint = currentMarket === "US" ? "us-indices" : "indices";
+    const res = await fetch(`${API}/screener/universe/${endpoint}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ tv_symbol, gf_symbol: (gfEl?.value || "").trim(), name: (nameEl?.value || "").trim() || tv_symbol }),
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      alert(err.detail || `Failed to add index (${res.status})`);
+      return;
+    }
+    if (tvEl) tvEl.value = "";
+    if (gfEl) gfEl.value = "";
+    if (nameEl) nameEl.value = "";
+    await loadUniverse();
   });
 
   const backWlBtn = document.getElementById("btnBackWatchlist");

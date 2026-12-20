@@ -109,6 +109,7 @@
       <button class="btn btn-primary" id="btnRefreshScan">⟳ Refresh Scan</button>
       <button class="btn" id="btnExportCsv">⬇ Export CSV</button>
       <a id="btnBackWatchlist" href="/" class="btn">← Watchlist Intelligence</a>
+      <a id="btnRealtimePro" href="http://127.0.0.1:8080/" target="_blank" class="btn" style="border-color:#22c55e;color:#4ade80;">⚡ Realtime Pro (Go+Rust)</a>
       <div id="azqEmblemBtn" class="emblem-btn" title="Click to play AnalyticsZoneQ Emblem Showcase">
         <img src="/static/azq_logo.jpg" alt="AnalyticsZoneQ Emblem" class="emblem-img" />
         <span class="emblem-cap">AnalyticsZoneQ · AZQ</span>
@@ -119,10 +120,12 @@
   <nav class="tabs">
     <button class="tab-btn active" data-tab="stocks">Breakout Screener (Stocks)</button>
     <button class="tab-btn" data-tab="indices">Indices Screener</button>
+    <button class="tab-btn" data-tab="sectors">🔥 Bullish Sectors</button>
     <button class="tab-btn" data-tab="technical">Technical Analysis Deep-Dive</button>
     <button class="tab-btn" data-tab="history">Signal History &amp; Live Snapshot</button>
     <button class="tab-btn" data-tab="universe">Universe Manager</button>
-    <button class="tab-btn" data-tab="rules">Rulebook &amp; Legend</button>
+    <button class="tab-btn" data-tab="observability">🛡 IP &amp; Rate Limit</button>
+    <button class="tab-btn" data-tab="rules">Rulebook &amp; README</button>
   </nav>
 
   <main class="wrap">
@@ -217,6 +220,40 @@
           </thead>
           <tbody id="indicesBody"></tbody>
         </table>
+      </div>
+    </section>
+
+    <!-- 2B. BULLISH SECTORS SCREENER -->
+    <section id="tab-sectors" class="panel">
+      <div class="card" style="margin-bottom:12px;border-left:4px solid #10b981;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <div>
+          <strong style="font-size:14px;color:#34d399;">🔥 BULLISH SECTORS SCREENER (INDICES &amp; STOCKS)</strong>
+          <div style="font-size:12px;color:var(--muted);margin-top:3px;">Qualification Criteria: <strong>Trade Signal = BUY or STRONG BUY</strong> · <strong>Price &gt; EMA 21</strong> · <strong>RSI (14) &gt; 55</strong> (Top-Down Sector Rotation &amp; Breadth)</div>
+        </div>
+        <button class="btn btn-primary" id="btnRefreshSectors">⟳ Refresh Bullish Sectors</button>
+      </div>
+      <div class="kpi-row" id="sectorKpis"></div>
+      <div class="card" style="margin-bottom:14px;">
+        <h3>1. Bullish Sectoral Indices <span style="font-size:11px;color:var(--muted);font-weight:400;">(Sorted descending by RSI · Click row to inspect)</span></h3>
+        <div class="table-box" style="max-height:300px;">
+          <table>
+            <thead>
+              <tr><th>Index Name</th><th>Close (LTP)</th><th>EMA 21</th><th>Trade Signal</th><th>Breakout Verdict</th><th>EMA Stack</th><th>RSI (14)</th><th>RSI Zone</th><th>Price vs EMA 21 %</th><th>EMA 21–89 Spread</th></tr>
+            </thead>
+            <tbody id="sectorIdxBody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <h3>2. Bullish Stock Sectors Summary <span style="font-size:11px;color:var(--muted);font-weight:400;">(Click any sector row to filter Breakout Screener)</span></h3>
+        <div class="table-box" style="max-height:420px;">
+          <table>
+            <thead>
+              <tr><th>Sector</th><th>Bullish Stocks</th><th>Total Stocks</th><th>Bullish Breadth %</th><th>Strong Buy</th><th>Buy</th><th>Confirmed Breakouts</th><th>Avg Bullish RSI</th><th>Avg Bullish Vol</th><th>Avg Price vs EMA 21 %</th></tr>
+            </thead>
+            <tbody id="sectorSumBody"></tbody>
+          </table>
+        </div>
       </div>
     </section>
 
@@ -346,18 +383,72 @@
       </div>
     </section>
 
-    <!-- 6. RULEBOOK & LEGEND -->
+    <!-- 5B. IP OBSERVABILITY & RATE LIMITING -->
+    <section id="tab-observability" class="panel">
+      <div class="kpi-row" id="obsKpis"></div>
+      <div class="filter-bar">
+        <label><input type="checkbox" id="obsEnabled" checked /> Rate Limit Enabled</label>
+        <label>Max Requests: <input id="obsMaxReq" type="number" min="5" max="10000" value="120" style="width:85px;" /></label>
+        <label>Window (sec): <input id="obsWinSec" type="number" min="5" max="3600" value="60" style="width:85px;" /></label>
+        <button class="btn btn-primary" id="btnApplyRateLimit">Apply Limit</button>
+        <button class="btn" id="btnRefreshObs">⟳ Refresh IPs</button>
+        <button class="btn" id="btnResetObs" style="color:#f87171;">Reset Counters</button>
+      </div>
+      <div class="table-box">
+        <table>
+          <thead>
+            <tr><th>Client IP</th><th>Total Requests</th><th>10s Count</th><th>Window Count</th><th>Freq / min</th><th>Utilization %</th><th>429 Blocked</th><th>Avg Latency</th><th>Last Method &amp; Path</th><th>Last Status</th><th>Last Seen (IST)</th></tr>
+          </thead>
+          <tbody id="obsIpBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 6. RULEBOOK & EXTENSIVE README -->
     <section id="tab-rules" class="panel">
-      <div class="card">
-        <h3>Signal &amp; Breakout Rulebook (Exact Screened Stocks List Logic)</h3>
-        <div class="kv"><span><span class="pill p-sbuy">STRONG BUY</span></span><span>Confirmed Breakout OR (Bullish EMA Stack + Close &gt; EMA 21 + RSI &gt;= 60)</span></div>
-        <div class="kv"><span><span class="pill p-buy">BUY</span></span><span>Early Breakout OR (Bullish EMA Stack + Close &gt; EMA 21 + RSI &gt;= 50)</span></div>
-        <div class="kv"><span><span class="pill p-hold">HOLD</span></span><span>Bullish EMA Stack (cooling RSI) OR (Close &gt; EMA 21 + RSI &gt;= 45)</span></div>
-        <div class="kv"><span><span class="pill p-watch">WATCH / NEUTRAL</span></span><span>Mixed EMAs or sideways consolidation without clear direction</span></div>
-        <div class="kv"><span><span class="pill p-sell">SELL</span></span><span>Bearish Verdict (Close &lt; EMA 89) OR (Close &lt; EMA 89 &amp; EMA 21 &lt; EMA 89)</span></div>
-        <div class="kv"><span><span class="pill p-ssell">STRONG SELL</span></span><span>Bearish EMA Stack (21 &lt; 34 &lt; 55 &lt; 89) + Close &lt; EMA 89 + RSI &lt; 45</span></div>
-        <div class="kv"><span><strong>CONFIRMED BREAKOUT</strong></span><span>Bullish Stack + Close &gt; 20P High + (Volume &gt;= 1.2x for Stocks, or RSI &gt;= 55 for Indices)</span></div>
-        <div class="kv"><span><strong>EARLY BREAKOUT</strong></span><span>Close &gt; 20P High + (Volume &gt;= 1.2x or RSI &gt;= 55), EMAs still aligning</span></div>
+      <div class="grid-2" style="margin-bottom:14px;">
+        <div class="card">
+          <h3>1. Workbook &amp; App Modules at a Glance</h3>
+          <div class="kv"><span><strong>Breakout Screener</strong></span><span>Scans all India (573) &amp; US (618) stocks with Trade Signals, EMA Stacks, RSI &amp; Verdicts</span></div>
+          <div class="kv"><span><strong>Indices Screener</strong></span><span>Scans all 50 India &amp; 28 US indices with NSE/BSE/MCX TradingView deep links</span></div>
+          <div class="kv"><span><strong>Bullish Sectors</strong></span><span>Top-down alignment: Sectoral Indices (RSI &gt; 55) + Stock Sector Breadth % summary</span></div>
+          <div class="kv"><span><strong>Technical Deep-Dive</strong></span><span>Shared CommonChartKit widget: 1D/1W/1M/15m, OHLCV+Change%+Candles HUD, Buy/Sell/Hold markers, correlated RSI &amp; H-Line/Trend/Fib tools</span></div>
+          <div class="kv"><span><strong>Signal History</strong></span><span>Audits every Trade Signal state change (Upgrade/Downgrade) with entry/exit cues</span></div>
+          <div class="kv"><span><strong>Universe Manager</strong></span><span>Frozen master lists with search, Add Stock/Index &amp; in-app confirmation before delete</span></div>
+        </div>
+        <div class="card">
+          <h3>2. Timeframe Scripts &amp; Lookback Windows</h3>
+          <div class="kv"><span><strong>DAILY (1D · 500d)</strong></span><span>EMA Ribbon <code>21 / 34 / 55 / 89</code> + <code>EMA 200</code> · Swing &amp; positional entry timing</span></div>
+          <div class="kv"><span><strong>WEEKLY (1W · 1095d / 3y)</strong></span><span>EMA Ribbon <code>21 / 34 / 55 / 89</code> + <code>EMA 200</code> · Big-picture multi-year trend</span></div>
+          <div class="kv"><span><strong>MONTHLY (1M · 10y)</strong></span><span>EMA Ribbon <code>10 / 20 / 50 / 100</code> + <code>EMA 200</code> · Macro structural cycle</span></div>
+          <div class="kv"><span><strong>INTRADAY 15m (15m · 1mo)</strong></span><span>EMA Ribbon <code>5 / 8 / 13 / 21</code> + <code>VWAP</code> + <code>SMC Order Blocks</code> + <code>L/SC/S/LU</code></span></div>
+          <div class="kv"><span><strong>Chart Controls</strong></span><span>Double-click main chart (or use Grouped <code>📊 Indicators</code> menu) to toggle RSI pane, EMAs &amp; Markers</span></div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:14px;">
+        <div class="card">
+          <h3>3. Trade Signal &amp; Breakout Verdict Color Legend</h3>
+          <div class="kv"><span><span class="pill p-sbuy">STRONG BUY</span></span><span>Confirmed Breakout OR (Bullish EMA Stack + Close &gt; EMA 21 + RSI &gt;= 60)</span></div>
+          <div class="kv"><span><span class="pill p-buy">BUY</span></span><span>Early Breakout OR (Bullish EMA Stack + Close &gt; EMA 21 + RSI &gt;= 50)</span></div>
+          <div class="kv"><span><span class="pill p-hold">HOLD</span></span><span>Bullish EMA Stack (cooling RSI) OR (Close &gt; EMA 21 + RSI &gt;= 45)</span></div>
+          <div class="kv"><span><span class="pill p-watch">WATCH / NEUTRAL</span></span><span>Mixed EMAs or sideways consolidation without clear direction</span></div>
+          <div class="kv"><span><span class="pill p-sell">SELL</span></span><span>Bearish Verdict (Close &lt; EMA 89) OR (Close &lt; EMA 89 &amp; EMA 21 &lt; EMA 89)</span></div>
+          <div class="kv"><span><span class="pill p-ssell">STRONG SELL</span></span><span>Bearish EMA Stack (21 &lt; 34 &lt; 55 &lt; 89) + Close &lt; EMA 89 + RSI &lt; 45</span></div>
+          <div class="kv"><span><strong>CONFIRMED BREAKOUT</strong></span><span>Bullish Stack + Close &gt; 20P High + (Vol &gt;= 1.2x for Stocks, or RSI &gt;= 55 for Indices)</span></div>
+          <div class="kv"><span><strong>BULLISH TREND (WATCH R)</strong></span><span>Bullish Stack + Close &gt; EMA 21 + RSI &gt;= 50 (approaching 20P resistance)</span></div>
+          <div class="kv"><span><strong>EARLY BREAKOUT</strong></span><span>Close &gt; 20P High + (Vol &gt;= 1.2x or RSI &gt;= 55), EMAs still aligning</span></div>
+        </div>
+        <div class="card">
+          <h3>4. Exact Technical Formulas, RSI Zones &amp; SMC</h3>
+          <div class="kv"><span><strong>EMA Stack</strong></span><span><code>BULLISH STACK</code>: EMA1 &gt; EMA2 &gt; EMA3 &gt; EMA4 · <code>BEARISH STACK</code>: EMA1 &lt; EMA2 &lt; EMA3 &lt; EMA4</span></div>
+          <div class="kv"><span><strong>EMA 21/89 Cross</strong></span><span><code>FRESH GOLDEN CROSS</code> if EMA 21 crossed above EMA 89 within last 5 bars</span></div>
+          <div class="kv"><span><strong>RSI (14) Zones</strong></span><span><code>&gt;=70</code> Overbought · <code>55-70</code> Bullish · <code>45-55</code> Neutral · <code>30-45</code> Weak · <code>&lt;=30</code> Oversold</span></div>
+          <div class="kv"><span><strong>Price vs EMA 21 &amp; Spread</strong></span><span><code>(Close - EMA21) / EMA21</code> and <code>(EMA21 - EMA89) / EMA89</code></span></div>
+          <div class="kv"><span><strong>L / SC / S / LU Positioning</strong></span><span><code>L</code> (Price↑ Vol↑) · <code>SC</code> (Price↑ Vol↓) · <code>S</code> (Price↓ Vol↑) · <code>LU</code> (Price↓ Vol↓)</span></div>
+          <div class="kv"><span><strong>SMC Order Blocks</strong></span><span>Detects 10-bar Break of Structure (BOS) &amp; Bullish/Bearish OB retests</span></div>
+          <div class="kv"><span><strong>Bullish Sectors Logic</strong></span><span>Filters <code>BUY/STRONG BUY</code> + <code>Close &gt; EMA 21</code> + <code>RSI &gt; 55</code>; pairs Sectoral Indices with Stock Breadth % to confirm institutional rotation</span></div>
+        </div>
       </div>
     </section>
   </main>
@@ -390,7 +481,7 @@
   </div>
 
   <script src="/static/common/azq_chart_widget.js?v=1"></script>
-  <script src="/static/screener.js?v=12"></script>
+  <script src="/static/screener.js?v=13"></script>
   <script>
     (function () {
       const logos = ["/static/azq_logo.jpg","/static/azq_logo_10.jpg","/static/azq_logo_10_smooth.jpg","/static/azq_logo_12.jpg","/static/azq_logo_vector_1797523791069.jpg"];
@@ -418,5 +509,6 @@
       });
     })();
   </script>
+  <script src="/static/common/azq_nav_shell.js?v=1"></script>
 </body>
 </html>

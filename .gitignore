@@ -41,6 +41,10 @@ data/
 .vercel/
 node_modules/
 
+# Rust build artifacts
+AZQRealtime/rust-engine/target/
+target/
+
 # OS & Editor
 .DS_Store
 Thumbs.db

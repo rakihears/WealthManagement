@@ -18,8 +18,13 @@ from typing import Any, Dict, List, Optional
 import httpx
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse  # noqa: E402
 from pydantic import BaseModel
+
+try:
+    from .ip_observability import ip_observability_middleware
+except ImportError:
+    from ip_observability import ip_observability_middleware  # type: ignore
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 ASSETS_DIR = Path(__file__).resolve().parent / "_assets"
@@ -285,6 +290,7 @@ async def fetch_yahoo_chart_async(
 
 app = FastAPI(title="AnalyticsZoneQ AZQ Screener (Vercel)", version="1.0.0")
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
+app.middleware("http")(ip_observability_middleware)
 
 
 @app.get("/health")
@@ -306,6 +312,11 @@ async def serve_screener_js():
 @app.get("/static/common/azq_chart_widget.js")
 async def serve_common_widget_js():
     return FileResponse(str(PUBLIC_DIR / "azq_chart_widget.js"), headers={"Cache-Control": "no-store"})
+
+
+@app.get("/static/common/azq_nav_shell.js")
+async def serve_common_nav_shell_js():
+    return FileResponse(str(PUBLIC_DIR / "azq_nav_shell.js"), headers={"Cache-Control": "no-store"})
 
 
 @app.get("/api/v1/azq/screener/universe")
@@ -502,5 +513,9 @@ async def serve_static(filename: str):
     return FileResponse(str(target))
 
 
+@app.post("/api/v1/azq/screener/universe/stocks")
+@app.post("/api/v1/azq/screener/universe/indices")
+@app.post("/api/v1/azq/screener/universe/us-stocks")
+@app.post("/api/v1/azq/screener/universe/us-indices")
 async def add_stock(body: UniverseReq):
-    raise HTTPException(status_code=501, detail="Read-only serverless deployment")
+    raise HTTPException(status_code=501, detail="Read-only serverless deployment — add/remove items locally on http://127.0.0.1:8010")

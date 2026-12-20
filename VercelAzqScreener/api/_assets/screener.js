@@ -662,34 +662,56 @@
     a.click();
   });
   document.getElementById("btnAddStock").addEventListener("click", async () => {
-    await fetch(`${API}/screener/universe/stocks`, {
-      method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name: document.getElementById("uStockName").value, ticker: document.getElementById("uStockTicker").value, sector: document.getElementById("uStockSector").value }),
-    });
-    const backWlBtn = document.getElementById("btnBackWatchlist");
-  if (backWlBtn) {
-    if (window.location.hostname.includes("azq-screener.vercel.app")) {
-      backWlBtn.href = "https://azq-insights.vercel.app/";
-    } else if (window.location.port === "8010") {
-      backWlBtn.href = "http://127.0.0.1:8011/";
+    const nameEl = document.getElementById("uStockName");
+    const tkrEl = document.getElementById("uStockTicker");
+    const secEl = document.getElementById("uStockSector");
+    const ticker = (tkrEl?.value || "").trim().toUpperCase();
+    if (!ticker) {
+      alert("Please enter a Stock Ticker (e.g. RELIANCE).");
+      tkrEl?.focus();
+      return;
     }
-  }
-  loadUniverse();
+    const endpoint = currentMarket === "US" ? "us-stocks" : "stocks";
+    const res = await fetch(`${API}/screener/universe/${endpoint}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name: (nameEl?.value || "").trim() || ticker, ticker, sector: (secEl?.value || "").trim() }),
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      alert(err.detail || `Failed to add stock (${res.status})`);
+      return;
+    }
+    if (nameEl) nameEl.value = "";
+    if (tkrEl) tkrEl.value = "";
+    if (secEl) secEl.value = "";
+    await loadUniverse();
   });
   document.getElementById("btnAddIndex").addEventListener("click", async () => {
-    await fetch(`${API}/screener/universe/indices`, {
-      method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ tv_symbol: document.getElementById("uIxTv").value, gf_symbol: document.getElementById("uIxGf").value, name: document.getElementById("uIxName").value }),
-    });
-    const backWlBtn = document.getElementById("btnBackWatchlist");
-  if (backWlBtn) {
-    if (window.location.hostname.includes("azq-screener.vercel.app")) {
-      backWlBtn.href = "https://azq-insights.vercel.app/";
-    } else if (window.location.port === "8010") {
-      backWlBtn.href = "http://127.0.0.1:8011/";
+    const tvEl = document.getElementById("uIxTv");
+    const gfEl = document.getElementById("uIxGf");
+    const nameEl = document.getElementById("uIxName");
+    const tv_symbol = (tvEl?.value || "").trim().toUpperCase();
+    if (!tv_symbol) {
+      alert("Please enter a TV Symbol (e.g. NIFTY).");
+      tvEl?.focus();
+      return;
     }
-  }
-  loadUniverse();
+    const endpoint = currentMarket === "US" ? "us-indices" : "indices";
+    const res = await fetch(`${API}/screener/universe/${endpoint}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ tv_symbol, gf_symbol: (gfEl?.value || "").trim(), name: (nameEl?.value || "").trim() || tv_symbol }),
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      alert(err.detail || `Failed to add index (${res.status})`);
+      return;
+    }
+    if (tvEl) tvEl.value = "";
+    if (gfEl) gfEl.value = "";
+    if (nameEl) nameEl.value = "";
+    await loadUniverse();
   });
 
   const backWlBtn = document.getElementById("btnBackWatchlist");

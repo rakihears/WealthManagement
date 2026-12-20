@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 820" width="1400" height="820" style="background:#0b0f17;font-family:Inter,Segoe UI,Arial,sans-serif;">
+  <defs>
+    <marker id="arrCyan" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#38bdf8"/></marker>
+    <marker id="arrEm" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#34d399"/></marker>
+    <marker id="arrAmb" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#f59e0b"/></marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="40" y="46" fill="#f8fafc" font-size="24" font-weight="800">AZQ Insights (AnalyticsZoneQ) — High-Level Design Architecture</text>
+  <text x="40" y="70" fill="#94a3b8" font-size="13">Strict View-Only Derivatives &amp; Chart Studio • zero_money_transactions=true • Shared CommonChartKit</text>
+
+  <!-- 1. Browser UI -->
+  <rect x="40" y="105" width="330" height="320" rx="14" fill="#111827" stroke="#38bdf8" stroke-width="2"/>
+  <circle cx="72" cy="138" r="16" fill="#0ea5e9" opacity="0.2" stroke="#38bdf8"/>
+  <text x="72" y="143" text-anchor="middle" fill="#38bdf8" font-size="12" font-weight="800">TV</text>
+  <text x="98" y="136" fill="#f8fafc" font-size="15" font-weight="700">1. Browser UI (suite.html)</text>
+  <text x="98" y="154" fill="#38bdf8" font-size="11">CommonChartKit/ui/azq_chart_widget.js</text>
+  <line x1="56" y1="168" x2="354" y2="168" stroke="#1e293b"/>
+  <text x="58" y="192" fill="#cbd5e1" font-size="12">• PE-CE Difference (1m / 3m / 5m / 15m / 1h)</text>
+  <text x="58" y="216" fill="#cbd5e1" font-size="12">• Option Chain (Auto/Fixed ATM, Range/Custom)</text>
+  <text x="58" y="240" fill="#34d399" font-size="12">• Chart Studio: Grouped Indicators (N) Menu</text>
+  <text x="58" y="264" fill="#cbd5e1" font-size="12">• Correlated Main ↔ Subpane Crosshair Sync</text>
+  <text x="58" y="288" fill="#f59e0b" font-size="12">• Drawing Tools: H-Line, Trendline, Fib, Clear</text>
+  <text x="58" y="312" fill="#a855f7" font-size="12">• Pine/Python Editor • Strategy Builder • Simulator</text>
+  <text x="58" y="336" fill="#94a3b8" font-size="12">• AI Analyst • API Monitor • IST/Symbol Timezone</text>
+  <rect x="58" y="356" width="294" height="46" rx="8" fill="#0b0f17" stroke="#334155"/>
+  <text x="205" y="384" text-anchor="middle" fill="#34d399" font-size="12" font-weight="700">OHLCV + Change% + Candles HUD</text>
+
+  <!-- 2. FastAPI Gateway -->
+  <rect x="445" y="105" width="320" height="205" rx="14" fill="#111827" stroke="#10b981" stroke-width="2"/>
+  <circle cx="477" cy="138" r="16" fill="#059669"/>
+  <path d="M479 126 L470 139 L477 139 L475 150 L484 137 L477 137 Z" fill="#ffffff"/>
+  <text x="503" y="136" fill="#f8fafc" font-size="15" font-weight="700">2. FastAPI Gateway</text>
+  <text x="503" y="154" fill="#34d399" font-size="11">/api/v1/azq/* &amp; /static/common/*</text>
+  <line x1="461" y1="168" x2="749" y2="168" stroke="#1e293b"/>
+  <text x="463" y="194" fill="#cbd5e1" font-size="12">• Guardrail: zero_money_transactions=true</text>
+  <text x="463" y="218" fill="#cbd5e1" font-size="12">• API Monitor Telemetry &amp; Latency Logs</text>
+  <text x="463" y="242" fill="#34d399" font-size="12">• 19/19 Pytest + Ruff/Bandit-S Passed</text>
+  <text x="463" y="266" fill="#94a3b8" font-size="12">• Local :8011 + /screener Proxy Route</text>
+
+  <!-- 3. Analytics & Pine Studio -->
+  <rect x="445" y="345" width="320" height="235" rx="14" fill="#111827" stroke="#f59e0b" stroke-width="2"/>
+  <circle cx="477" cy="378" r="16" fill="#1e293b" stroke="#f59e0b"/>
+  <text x="477" y="383" text-anchor="middle" fill="#fbbf24" font-size="12" font-weight="800">Py</text>
+  <text x="503" y="376" fill="#f8fafc" font-size="15" font-weight="700">3. Analytics &amp; Indicator Studio</text>
+  <text x="503" y="394" fill="#fbbf24" font-size="11">azq_analytics.py • indicator_studio.py</text>
+  <line x1="461" y1="408" x2="749" y2="408" stroke="#1e293b"/>
+  <text x="463" y="434" fill="#cbd5e1" font-size="12">• Black-Scholes IV, Delta, Gamma, Max Pain</text>
+  <text x="463" y="458" fill="#cbd5e1" font-size="12">• L / SC / S / LU Buildup &amp; Sentiment Engine</text>
+  <text x="463" y="482" fill="#38bdf8" font-size="12">• AST-Sandboxed Pine/Python Evaluator</text>
+  <text x="463" y="506" fill="#34d399" font-size="12">• MCX Commodities (GOLD/SILVER) + Indices</text>
+  <text x="463" y="530" fill="#fbbf24" font-size="12">• Persistent Drawings &amp; Layouts Store</text>
+  <text x="463" y="554" fill="#94a3b8" font-size="12">• Strategy Payoff &amp; Option Simulator</text>
+
+  <!-- 4. MarketDataFacade & Circuit Breaker -->
+  <rect x="40" y="455" width="330" height="190" rx="14" fill="#111827" stroke="#10b981" stroke-width="2"/>
+  <circle cx="72" cy="488" r="16" fill="#10b981" opacity="0.2" stroke="#10b981"/>
+  <path d="M66 488 L72 482 L72 486 L78 486 L72 494 L72 490 Z" fill="#34d399"/>
+  <text x="98" y="486" fill="#f8fafc" font-size="15" font-weight="700">4. MarketDataFacade + Breaker</text>
+  <text x="98" y="504" fill="#34d399" font-size="11">CommonChartKit/market_facade.py</text>
+  <line x1="56" y1="518" x2="354" y2="518" stroke="#1e293b"/>
+  <text x="58" y="544" fill="#cbd5e1" font-size="12">• primary_feed • secondary_feed</text>
+  <text x="58" y="568" fill="#cbd5e1" font-size="12">• historical_feed • quote_feed</text>
+  <text x="58" y="592" fill="#f59e0b" font-size="12">• 180s Circuit Breaker on 404/429/Timeout</text>
+  <text x="58" y="616" fill="#94a3b8" font-size="12">• Vendor APIs strictly internal to backend</text>
+
+  <!-- 5. TimeSeriesStore (3 Distinct DB Logos - ZERO Postgres Elephant) -->
+  <rect x="840" y="105" width="520" height="310" rx="14" fill="#111827" stroke="#38bdf8" stroke-width="2"/>
+  <text x="862" y="138" fill="#f8fafc" font-size="16" font-weight="700">5. Switchable TimeSeriesStore (CommonChartKit/ts_store.py)</text>
+  <text x="862" y="158" fill="#94a3b8" font-size="12">Option Snapshots + OHLCV Bars + Chart Drawings/Layouts</text>
+
+  <!-- SQLite Card -->
+  <rect x="862" y="178" width="150" height="140" rx="10" fill="#0b0f17" stroke="#0284c7" stroke-width="1.5"/>
+  <circle cx="937" cy="214" r="20" fill="#0284c7" opacity="0.2" stroke="#38bdf8"/>
+  <path d="M930 224 Q938 202 948 200 Q942 214 934 224 Z" fill="#38bdf8"/>
+  <text x="937" y="254" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="700">SQLite</text>
+  <text x="937" y="274" text-anchor="middle" fill="#38bdf8" font-size="11">Default Local</text>
+  <text x="937" y="294" text-anchor="middle" fill="#94a3b8" font-size="10">WAL + Single-Flight</text>
+
+  <!-- DuckDB Card -->
+  <rect x="1025" y="178" width="150" height="140" rx="10" fill="#0b0f17" stroke="#eab308" stroke-width="1.5"/>
+  <circle cx="1100" cy="214" r="20" fill="#facc15"/>
+  <circle cx="1097" cy="211" r="6" fill="#0b0f17"/>
+  <polygon points="1104,213 1115,216 1104,219" fill="#ea580c"/>
+  <text x="1100" y="254" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="700">DuckDB</text>
+  <text x="1100" y="274" text-anchor="middle" fill="#facc15" font-size="11">OLAP Switch</text>
+  <text x="1100" y="294" text-anchor="middle" fill="#94a3b8" font-size="10">Columnar Analytics</text>
+
+  <!-- TimescaleDB Card (Gold Tiger/Clock-T Logo - NO Postgres Elephant) -->
+  <rect x="1188" y="178" width="150" height="140" rx="10" fill="#0b0f17" stroke="#f59e0b" stroke-width="1.5"/>
+  <circle cx="1263" cy="214" r="20" fill="#f59e0b" opacity="0.2" stroke="#fbbf24" stroke-width="2"/>
+  <path d="M1254 206 L1272 206 M1263 206 L1263 224" stroke="#fbbf24" stroke-width="3.5" stroke-linecap="round"/>
+  <text x="1263" y="254" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="700">TimescaleDB</text>
+  <text x="1263" y="274" text-anchor="middle" fill="#fbbf24" font-size="11">Hypertable</text>
+  <text x="1263" y="294" text-anchor="middle" fill="#94a3b8" font-size="10">TIMESCALE_DSN</text>
+
+  <!-- Backup Manager -->
+  <rect x="862" y="336" width="476" height="58" rx="8" fill="#0b0f17" stroke="#334155"/>
+  <text x="1100" y="360" text-anchor="middle" fill="#34d399" font-size="12" font-weight="700">backup_manager.py — Deduplicated JSONL Snapshot (729,432+ OHLCV Bars)</text>
+  <text x="1100" y="378" text-anchor="middle" fill="#94a3b8" font-size="11">Auto-dump on shutdown • Auto-restore on startup</text>
+
+  <!-- 6. Vercel Hosting -->
+  <rect x="840" y="455" width="520" height="150" rx="14" fill="#111827" stroke="#e2e8f0" stroke-width="1.5"/>
+  <polygon points="878,480 894,508 862,508" fill="#ffffff"/>
+  <text x="908" y="495" fill="#f8fafc" font-size="15" font-weight="700">6. VercelAzqInsights Serverless</text>
+  <text x="908" y="514" fill="#38bdf8" font-size="11">https://azq-insights.vercel.app • /suite • /screener</text>
+  <line x1="860" y1="526" x2="1340" y2="526" stroke="#1e293b"/>
+  <text x="862" y="552" fill="#cbd5e1" font-size="12">• Read-only serverless mirror of AZQInsights + CommonChartKit + AZQScreener</text>
+  <text x="862" y="576" fill="#fbbf24" font-size="12">• Local-First Freeze Rule: Develop &amp; verify on :8011 before Git push / Vercel deploy</text>
+
+  <!-- Directional Flows -->
+  <path d="M370,205 L437,205" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arrCyan)"/>
+  <text x="404" y="196" text-anchor="middle" fill="#38bdf8" font-size="11" font-weight="700">1</text>
+
+  <path d="M605,310 L605,337" stroke="#34d399" stroke-width="2.5" marker-end="url(#arrEm)"/>
+  <text x="620" y="329" fill="#34d399" font-size="11" font-weight="700">2</text>
+
+  <path d="M370,520 L437,520" stroke="#f59e0b" stroke-width="2.5" marker-end="url(#arrAmb)"/>
+  <text x="404" y="510" text-anchor="middle" fill="#f59e0b" font-size="11" font-weight="700">3</text>
+
+  <path d="M765,240 L832,240" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arrCyan)"/>
+  <text x="798" y="230" text-anchor="middle" fill="#38bdf8" font-size="11" font-weight="700">4</text>
+
+  <path d="M765,455 L832,390" stroke="#34d399" stroke-width="2.5" marker-end="url(#arrEm)"/>
+  <text x="794" y="415" fill="#34d399" font-size="11" font-weight="700">5</text>
+
+  <path d="M765,500 L832,520" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#arrAmb)"/>
+  <text x="798" y="498" fill="#f59e0b" font-size="11" font-weight="700">6</text>
+</svg>

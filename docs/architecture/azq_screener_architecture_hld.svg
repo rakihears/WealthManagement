@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 820" width="1400" height="820" style="background:#0b0f17;font-family:Inter,Segoe UI,Arial,sans-serif;">
+  <defs>
+    <marker id="arrCyan" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#38bdf8"/></marker>
+    <marker id="arrEm" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#34d399"/></marker>
+    <marker id="arrAmb" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#f59e0b"/></marker>
+    <filter id="glow"><feGaussianBlur stdDeviation="2.5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+
+  <!-- Title -->
+  <text x="40" y="46" fill="#f8fafc" font-size="24" font-weight="800">AZQ Screener (AnalyticsZoneQ) — High-Level Design Architecture</text>
+  <text x="40" y="70" fill="#94a3b8" font-size="13">Strict Read-Only (zero_money_transactions=true) • Multi-Timeframe (1D/1W/1M/15m) • Shared CommonChartKit</text>
+
+  <!-- 1. Browser UI -->
+  <rect x="40" y="105" width="320" height="310" rx="14" fill="#111827" stroke="#38bdf8" stroke-width="2"/>
+  <!-- HTML5 / JS + TradingView TV Logo -->
+  <circle cx="72" cy="138" r="16" fill="#0ea5e9" opacity="0.2" stroke="#38bdf8"/>
+  <text x="72" y="143" text-anchor="middle" fill="#38bdf8" font-size="12" font-weight="800">TV</text>
+  <text x="98" y="136" fill="#f8fafc" font-size="15" font-weight="700">1. Browser UI (screener.html)</text>
+  <text x="98" y="154" fill="#38bdf8" font-size="11">CommonChartKit/ui/azq_chart_widget.js</text>
+  <line x1="56" y1="168" x2="344" y2="168" stroke="#1e293b"/>
+  <text x="58" y="192" fill="#cbd5e1" font-size="12">• 1D / 1W / 1M / 15m Chart Tabs</text>
+  <text x="58" y="216" fill="#cbd5e1" font-size="12">• OHLCV + Change/Pct% + Candles HUD</text>
+  <text x="58" y="240" fill="#34d399" font-size="12">• Buy / Strong Buy / Hold / Sell Markers</text>
+  <text x="58" y="264" fill="#cbd5e1" font-size="12">• Correlated Main ↔ RSI(14) Crosshair</text>
+  <text x="58" y="288" fill="#a855f7" font-size="12">• Grouped Indicators (N) Dropdown</text>
+  <text x="58" y="312" fill="#f59e0b" font-size="12">• Drawing Tools: H-Line, Trendline, Fib</text>
+  <text x="58" y="336" fill="#94a3b8" font-size="12">• India &amp; US/Global Tabs + CSV Export</text>
+  <rect x="58" y="356" width="284" height="40" rx="8" fill="#0b0f17" stroke="#334155"/>
+  <text x="200" y="381" text-anchor="middle" fill="#34d399" font-size="12" font-weight="700">azq_screener_*.csv • Zero Vendor Labels</text>
+
+  <!-- 2. FastAPI Router -->
+  <rect x="440" y="105" width="320" height="200" rx="14" fill="#111827" stroke="#10b981" stroke-width="2"/>
+  <!-- FastAPI Teal Lightning Logo -->
+  <circle cx="472" cy="138" r="16" fill="#059669"/>
+  <path d="M474 126 L465 139 L472 139 L470 150 L479 137 L472 137 Z" fill="#ffffff"/>
+  <text x="498" y="136" fill="#f8fafc" font-size="15" font-weight="700">2. FastAPI Router</text>
+  <text x="498" y="154" fill="#34d399" font-size="11">/api/v1/azq/screener/* &amp; /chart/*</text>
+  <line x1="456" y1="168" x2="744" y2="168" stroke="#1e293b"/>
+  <text x="458" y="194" fill="#cbd5e1" font-size="12">• Read-Only Guardrail (0 Orders/GTT)</text>
+  <text x="458" y="218" fill="#cbd5e1" font-size="12">• Shared CommonChartKit/router.py</text>
+  <text x="458" y="242" fill="#34d399" font-size="12">• 22/22 Pytest + Ruff/Bandit-S Passed</text>
+  <text x="458" y="266" fill="#94a3b8" font-size="12">• Local :8010 + /static/common/azq_chart_widget.js</text>
+
+  <!-- 3. ScreenerEngine & Evaluators -->
+  <rect x="440" y="345" width="320" height="225" rx="14" fill="#111827" stroke="#f59e0b" stroke-width="2"/>
+  <!-- Python Snakes Logo -->
+  <circle cx="472" cy="378" r="16" fill="#1e293b" stroke="#f59e0b"/>
+  <text x="472" y="383" text-anchor="middle" fill="#fbbf24" font-size="12" font-weight="800">Py</text>
+  <text x="498" y="376" fill="#f8fafc" font-size="15" font-weight="700">3. ScreenerEngine &amp; Evaluators</text>
+  <text x="498" y="394" fill="#fbbf24" font-size="11">screener_engine.py • evaluators.py</text>
+  <line x1="456" y1="408" x2="744" y2="408" stroke="#1e293b"/>
+  <text x="458" y="432" fill="#cbd5e1" font-size="12">• DAILY (500d): EMA 21/34/55/89/200</text>
+  <text x="458" y="456" fill="#cbd5e1" font-size="12">• WEEKLY (1095d/3y): EMA 21/34/55/89/200</text>
+  <text x="458" y="480" fill="#38bdf8" font-size="12">• MONTHLY (10y): EMA 10/20/50/100/200</text>
+  <text x="458" y="504" fill="#34d399" font-size="12">• INTRADAY 15m: EMA 5/8/13/21 + VWAP/SMC</text>
+  <text x="458" y="528" fill="#fbbf24" font-size="12">• compute_chart_signal_markers() + L/SC/S/LU</text>
+  <text x="458" y="552" fill="#94a3b8" font-size="12">• _build_in_tv_url() (NSE / BSE / MCX)</text>
+
+  <!-- 4. Dual-Market Universe & Signal History -->
+  <rect x="40" y="455" width="320" height="225" rx="14" fill="#111827" stroke="#a855f7" stroke-width="2"/>
+  <circle cx="72" cy="488" r="16" fill="#a855f7" opacity="0.2" stroke="#a855f7"/>
+  <text x="72" y="493" text-anchor="middle" fill="#c084fc" font-size="12" font-weight="800">U</text>
+  <text x="98" y="486" fill="#f8fafc" font-size="15" font-weight="700">4. Dual-Market Universe</text>
+  <text x="98" y="504" fill="#c084fc" font-size="11">screener_universe.json &amp; Signal Ledger</text>
+  <line x1="56" y1="518" x2="344" y2="518" stroke="#1e293b"/>
+  <text x="58" y="544" fill="#cbd5e1" font-size="12">• India Stocks: 573 • India Indices: 50</text>
+  <text x="58" y="568" fill="#cbd5e1" font-size="12">• US Stocks: 618 • US Indices: 28</text>
+  <text x="58" y="592" fill="#34d399" font-size="12">• State-Change Signal History Ledger</text>
+  <text x="58" y="616" fill="#94a3b8" font-size="12">• Confirm-Modal Frozen Master List</text>
+  <text x="58" y="640" fill="#94a3b8" font-size="12">• Entry/Exit Upside &amp; Downside Cues</text>
+
+  <!-- 5. TimeSeriesStore (3 Distinct DB Logos - ZERO Postgres Elephant) -->
+  <rect x="840" y="105" width="520" height="310" rx="14" fill="#111827" stroke="#38bdf8" stroke-width="2"/>
+  <text x="862" y="138" fill="#f8fafc" font-size="16" font-weight="700">5. Switchable TimeSeriesStore (CommonChartKit/ts_store.py)</text>
+  <text x="862" y="158" fill="#94a3b8" font-size="12">Historical OHLCV + Derived Scan Cache + User Drawings/Layouts</text>
+
+  <!-- SQLite Card (Blue Feather Logo) -->
+  <rect x="862" y="178" width="150" height="140" rx="10" fill="#0b0f17" stroke="#0284c7" stroke-width="1.5"/>
+  <circle cx="937" cy="214" r="20" fill="#0284c7" opacity="0.2" stroke="#38bdf8"/>
+  <path d="M930 224 Q938 202 948 200 Q942 214 934 224 Z" fill="#38bdf8"/>
+  <text x="937" y="254" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="700">SQLite</text>
+  <text x="937" y="274" text-anchor="middle" fill="#38bdf8" font-size="11">Default Local</text>
+  <text x="937" y="294" text-anchor="middle" fill="#94a3b8" font-size="10">WAL + Single-Flight</text>
+
+  <!-- DuckDB Card (Yellow Duck Circle Logo) -->
+  <rect x="1025" y="178" width="150" height="140" rx="10" fill="#0b0f17" stroke="#eab308" stroke-width="1.5"/>
+  <circle cx="1100" cy="214" r="20" fill="#facc15"/>
+  <circle cx="1097" cy="211" r="6" fill="#0b0f17"/>
+  <polygon points="1104,213 1115,216 1104,219" fill="#ea580c"/>
+  <text x="1100" y="254" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="700">DuckDB</text>
+  <text x="1100" y="274" text-anchor="middle" fill="#facc15" font-size="11">OLAP Switch</text>
+  <text x="1100" y="294" text-anchor="middle" fill="#94a3b8" font-size="10">Columnar Analytics</text>
+
+  <!-- TimescaleDB Card (Gold Tiger/Clock-T Logo - NO Postgres Elephant) -->
+  <rect x="1188" y="178" width="150" height="140" rx="10" fill="#0b0f17" stroke="#f59e0b" stroke-width="1.5"/>
+  <circle cx="1263" cy="214" r="20" fill="#f59e0b" opacity="0.2" stroke="#fbbf24" stroke-width="2"/>
+  <path d="M1254 206 L1272 206 M1263 206 L1263 224" stroke="#fbbf24" stroke-width="3.5" stroke-linecap="round"/>
+  <text x="1263" y="254" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="700">TimescaleDB</text>
+  <text x="1263" y="274" text-anchor="middle" fill="#fbbf24" font-size="11">Hypertable</text>
+  <text x="1263" y="294" text-anchor="middle" fill="#94a3b8" font-size="10">TIMESCALE_DSN</text>
+
+  <!-- Backup Manager -->
+  <rect x="862" y="336" width="476" height="58" rx="8" fill="#0b0f17" stroke="#334155"/>
+  <text x="1100" y="360" text-anchor="middle" fill="#34d399" font-size="12" font-weight="700">backup_manager.py — Deduplicated JSONL Snapshot (729,432+ OHLCV Bars)</text>
+  <text x="1100" y="378" text-anchor="middle" fill="#94a3b8" font-size="11">Auto-dump on shutdown • Auto-restore on startup</text>
+
+  <!-- 6. MarketDataFacade & Circuit Breaker -->
+  <rect x="840" y="455" width="520" height="130" rx="14" fill="#111827" stroke="#10b981" stroke-width="2"/>
+  <text x="862" y="486" fill="#f8fafc" font-size="15" font-weight="700">6. MarketDataFacade + Circuit Breaker (market_facade.py)</text>
+  <text x="862" y="512" fill="#34d399" font-size="12">• Internal Feeds: primary_feed • historical_feed • quote_feed • secondary_feed</text>
+  <text x="862" y="536" fill="#cbd5e1" font-size="12">• 180s Cooldown Circuit Breaker on 404/429/Timeout • Zero Vendor Leaks to UI</text>
+  <text x="862" y="560" fill="#94a3b8" font-size="12">• Delta-only OHLCV refresh to minimize external API calls</text>
+
+  <!-- 7. CI/CD & Vercel Hosting -->
+  <rect x="840" y="615" width="520" height="150" rx="14" fill="#111827" stroke="#e2e8f0" stroke-width="1.5"/>
+  <!-- Vercel Triangle Logo -->
+  <polygon points="878,640 894,668 862,668" fill="#ffffff"/>
+  <text x="908" y="655" fill="#f8fafc" font-size="15" font-weight="700">7. VercelAzqScreener &amp; GitHub CI/CD</text>
+  <text x="908" y="674" fill="#38bdf8" font-size="11">https://azq-screener.vercel.app • GitHub: rakihears/WealthManagement</text>
+  <line x1="860" y1="686" x2="1340" y2="686" stroke="#1e293b"/>
+  <!-- GitHub Actions badge -->
+  <circle cx="878" cy="712" r="12" fill="#1e293b" stroke="#38bdf8"/>
+  <polygon points="875,707 884,712 875,717" fill="#38bdf8"/>
+  <text x="900" y="716" fill="#cbd5e1" font-size="12">GitHub Actions (azq_screener_harness.yml): 22/22 Pytest + Ruff/Bandit-S</text>
+  <text x="862" y="744" fill="#fbbf24" font-size="12">Local-First Freeze Rule: Develop &amp; verify on :8010 before Git push / Vercel deploy</text>
+
+  <!-- Directional Flows -->
+  <path d="M360,205 L432,205" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arrCyan)" filter="url(#glow)"/>
+  <text x="396" y="196" text-anchor="middle" fill="#38bdf8" font-size="11" font-weight="700">1</text>
+
+  <path d="M600,305 L600,337" stroke="#34d399" stroke-width="2.5" marker-end="url(#arrEm)"/>
+  <text x="615" y="326" fill="#34d399" font-size="11" font-weight="700">2</text>
+
+  <path d="M360,520 L432,520" stroke="#f59e0b" stroke-width="2.5" marker-end="url(#arrAmb)"/>
+  <text x="396" y="510" text-anchor="middle" fill="#f59e0b" font-size="11" font-weight="700">3</text>
+
+  <path d="M760,240 L832,240" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arrCyan)"/>
+  <text x="796" y="230" text-anchor="middle" fill="#38bdf8" font-size="11" font-weight="700">4</text>
+
+  <path d="M760,505 L832,505" stroke="#34d399" stroke-width="2.5" marker-end="url(#arrEm)"/>
+  <text x="796" y="495" text-anchor="middle" fill="#34d399" font-size="11" font-weight="700">5</text>
+
+  <path d="M1100,455 L1100,423" stroke="#34d399" stroke-width="2.5" marker-end="url(#arrEm)"/>
+  <text x="1114" y="443" fill="#34d399" font-size="11" font-weight="700">6</text>
+
+  <path d="M760,560 L832,665" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#arrAmb)"/>
+  <text x="786" y="622" fill="#f59e0b" font-size="11" font-weight="700">7</text>
+</svg>

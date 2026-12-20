@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WealthManagement & AZQ — Holistic Logo-First HLD Architecture</title>
+  <style>
+    :root {
+      --bg: #050914;
+      --panel: #0b1222;
+      --border: #1e293b;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --cyan: #38bdf8;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --violet: #a855f7;
+      --rose: #f43f5e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 50% 0%, #0f172a 0%, var(--bg) 70%);
+      color: var(--text);
+      font-family: Inter, Segoe UI, system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 20px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(5, 9, 20, 0.92);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 0.2px;
+    }
+    .brand span.sub {
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 12px;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .pill {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 11px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.2s ease;
+    }
+    .pill:hover, .pill.active {
+      border-color: var(--cyan);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.28);
+      color: #fff;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+    .canvas-wrap {
+      width: 100%;
+      padding: 14px 18px 80px;
+      display: flex;
+      justify-content: center;
+    }
+    svg#arch {
+      width: 100%;
+      max-width: 1620px;
+      height: auto;
+      border: 1px solid #162238;
+      border-radius: 16px;
+      background: linear-gradient(180deg, rgba(11, 18, 34, 0.96) 0%, rgba(5, 9, 20, 0.98) 100%);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+    .zone-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      fill: #64748b;
+      text-transform: uppercase;
+    }
+    .node { cursor: pointer; transition: opacity 0.2s ease; }
+    .node:hover .logo-ring { stroke-width: 2.6; filter: url(#glow); }
+    .node-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      fill: #f1f5f9;
+      text-anchor: middle;
+    }
+    .node-port {
+      font-size: 9.8px;
+      font-weight: 600;
+      fill: #94a3b8;
+      text-anchor: middle;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .flow-path {
+      fill: none;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      opacity: 0.88;
+      transition: opacity 0.2s ease, stroke-width 0.2s ease;
+    }
+    .flow-pulse {
+      fill: none;
+      stroke-width: 2.6;
+      stroke-dasharray: 10 18;
+      stroke-linecap: round;
+      filter: url(#glow);
+      animation: flowMove 1.6s linear infinite;
+    }
+    .flow-pulse.reverse {
+      animation: flowMoveRev 1.6s linear infinite;
+    }
+    .flow-badge circle {
+      fill: #0b1222;
+      stroke-width: 1.6;
+    }
+    .flow-badge text {
+      font-size: 9.5px;
+      font-weight: 800;
+      fill: #f8fafc;
+      text-anchor: middle;
+      dominant-baseline: central;
+    }
+    @keyframes flowMove {
+      from { stroke-dashoffset: 56; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes flowMoveRev {
+      from { stroke-dashoffset: 0; }
+      to { stroke-dashoffset: 56; }
+    }
+    .dimmed { opacity: 0.18 !important; }
+    #inspector {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(11, 18, 34, 0.96);
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(8px);
+      z-index: 30;
+      max-width: 92vw;
+    }
+    #inspector strong { color: var(--cyan); }
+    #inspector .meta { color: var(--muted); font-family: ui-monospace, monospace; font-size: 11px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg width="26" height="26" viewBox="0 0 32 32">
+        <defs><linearGradient id="azqG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#10b981"/></linearGradient></defs>
+        <circle cx="16" cy="16" r="14" fill="#0f172a" stroke="url(#azqG)" stroke-width="2.2"/>
+        <path d="M9 21 L14 10 L18 17 L23 9" fill="none" stroke="url(#azqG)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>Holistic WealthManagement &amp; AZQ Architecture</span>
+      <span class="sub">Logo-First End-to-End HLD · Numbered 1-Way (→) &amp; 2-Way (↔) Glowing Flows</span>
+    </div>
+    <div class="controls">
+      <button class="pill active" onclick="filterFlows('all', this)"><span class="dot" style="background:#e2e8f0"></span>All Flows (01–18)</button>
+      <button class="pill" onclick="filterFlows('edge', this)"><span class="dot" style="background:#38bdf8"></span>Client &amp; Edge</button>
+      <button class="pill" onclick="filterFlows('data', this)"><span class="dot" style="background:#10b981"></span>DB &amp; Streaming (↔)</button>
+      <button class="pill" onclick="filterFlows('feeds', this)"><span class="dot" style="background:#f59e0b"></span>Market Feeds</button>
+      <button class="pill" onclick="filterFlows('cicd', this)"><span class="dot" style="background:#a855f7"></span>GitHub &amp; Vercel</button>
+    </div>
+  </header>
+
+  <div class="canvas-wrap">
+    <svg id="arch" viewBox="0 0 1600 1040" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+          <feGaussianBlur stdDeviation="3.2" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+
+        <!-- 1-way & 2-way Arrow Markers -->
+        <marker id="arr-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8"/>
+        </marker>
+        <marker id="arr-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#10b981"/>
+        </marker>
+        <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f59e0b"/>
+        </marker>
+        <marker id="arr-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#a855f7"/>
+        </marker>
+      </defs>
+
+      <!-- Subtle Zone Dividers (no heavy boxes) -->
+      <line x1="30" y1="190" x2="1570" y2="190" stroke="#1e293b" stroke-dasharray="6 6"/>
+      <line x1="30" y1="620" x2="1570" y2="620" stroke="#1e293b" stroke-dasharray="6 6"/>
+      <line x1="1250" y1="190" x2="1250" y2="1010" stroke="#334155" stroke-dasharray="5 5"/>
+
+      <text x="40" y="34" class="zone-label">1. Clients, Edge Gateways &amp; CI/CD</text>
+      <text x="40" y="216" class="zone-label">2. AZQ Suite &amp; WealthMgmt Microservices (Docker + Local FastAPI / Go / Rust)</text>
+      <text x="40" y="646" class="zone-label">3. Databases, Cache, Event Streaming &amp; Observability (Authentic Engine Logos)</text>
+      <text x="1272" y="216" class="zone-label">4. External Feeds &amp; Isolation</text>
+
+      <!-- Docker Umbrella Halo around Containerized Services -->
+      <rect x="440" y="232" width="790" height="365" rx="24" fill="rgba(14, 165, 233, 0.03)" stroke="#0ea5e9" stroke-opacity="0.35" stroke-dasharray="8 5"/>
+      <g transform="translate(460, 242)">
+        <!-- Docker Whale Icon -->
+        <rect x="0" y="6" width="6" height="5" fill="#0ea5e9" rx="1"/><rect x="7" y="6" width="6" height="5" fill="#0ea5e9" rx="1"/><rect x="14" y="6" width="6" height="5" fill="#0ea5e9" rx="1"/>
+        <rect x="7" y="0" width="6" height="5" fill="#0ea5e9" rx="1"/><rect x="14" y="0" width="6" height="5" fill="#0ea5e9" rx="1"/>
+        <path d="M-2 13 H26 C26 20 18 23 11 23 C4 23 -1 19 -2 13 Z" fill="#0ea5e9"/>
+        <text x="34" y="16" font-size="11" font-weight="700" fill="#38bdf8">Docker Compose Runtime (AZQRealtime 7 + WealthMgmt 10 = 17 Containers)</text>
+      </g>
+
+      <!-- ================= FLOWS (Numbered 01..18, 1-way & 2-way, Glowing) ================= -->
+      <g id="flows">
+        <!-- 01: User Browser -> AZQ Screener (2-way) -->
+        <g class="flow" data-cat="edge">
+          <path d="M 245 105 C 210 175, 130 215, 120 275" class="flow-path" stroke="#38bdf8" marker-start="url(#arr-cyan)" marker-end="url(#arr-cyan)"/>
+          <path d="M 245 105 C 210 175, 130 215, 120 275" class="flow-pulse" stroke="#7dd3fc"/>
+          <g class="flow-badge" transform="translate(175, 185)"><circle r="11" stroke="#38bdf8"/><text>01</text></g>
+        </g>
+
+        <!-- 02: User Browser -> AZQ Insights (2-way) -->
+        <g class="flow" data-cat="edge">
+          <path d="M 265 112 L 265 275" class="flow-path" stroke="#38bdf8" marker-start="url(#arr-cyan)" marker-end="url(#arr-cyan)"/>
+          <path d="M 265 112 L 265 275" class="flow-pulse" stroke="#7dd3fc"/>
+          <g class="flow-badge" transform="translate(265, 192)"><circle r="11" stroke="#38bdf8"/><text>02</text></g>
+        </g>
+
+        <!-- 03: User Browser -> WealthMgmt Frontend :5173 (2-way) -->
+        <g class="flow" data-cat="edge">
+          <path d="M 300 102 C 370 110, 440 105, 510 102" class="flow-path" stroke="#38bdf8" marker-start="url(#arr-cyan)" marker-end="url(#arr-cyan)"/>
+          <path d="M 300 102 C 370 110, 440 105, 510 102" class="flow-pulse" stroke="#7dd3fc"/>
+          <g class="flow-badge" transform="translate(405, 105)"><circle r="11" stroke="#38bdf8"/><text>03</text></g>
+        </g>
+
+        <!-- 04: User Browser -> Vercel Edge (2-way) -->
+        <g class="flow" data-cat="cicd">
+          <path d="M 295 82 C 470 30, 690 30, 865 82" class="flow-path" stroke="#a855f7" marker-start="url(#arr-violet)" marker-end="url(#arr-violet)"/>
+          <path d="M 295 82 C 470 30, 690 30, 865 82" class="flow-pulse" stroke="#d8b4fe"/>
+          <g class="flow-badge" transform="translate(580, 43)"><circle r="11" stroke="#a855f7"/><text>04</text></g>
+        </g>
+
+        <!-- 05: GitHub -> GitHub Actions -> Vercel Deploy (1-way) -->
+        <g class="flow" data-cat="cicd">
+          <path d="M 1185 95 L 1055 95" class="flow-path" stroke="#a855f7" marker-end="url(#arr-violet)"/>
+          <path d="M 1185 95 L 1055 95" class="flow-pulse" stroke="#d8b4fe"/>
+          <g class="flow-badge" transform="translate(1120, 95)"><circle r="11" stroke="#a855f7"/><text>05</text></g>
+        </g>
+
+        <!-- 06: Vercel Edge -> VercelAzqScreener & VercelAzqInsights (2-way) -->
+        <g class="flow" data-cat="cicd">
+          <path d="M 900 130 L 900 165 L 980 165 L 980 130" class="flow-path" stroke="#a855f7" marker-start="url(#arr-violet)" marker-end="url(#arr-violet)"/>
+          <path d="M 900 130 L 900 165 L 980 165 L 980 130" class="flow-pulse" stroke="#d8b4fe"/>
+          <g class="flow-badge" transform="translate(940, 165)"><circle r="11" stroke="#a855f7"/><text>06</text></g>
+        </g>
+
+        <!-- 07: AZQ Screener & Insights <-> CommonChartKit (2-way) -->
+        <g class="flow" data-cat="edge">
+          <path d="M 145 340 L 185 430 M 245 340 L 210 430" class="flow-path" stroke="#38bdf8" marker-start="url(#arr-cyan)" marker-end="url(#arr-cyan)"/>
+          <path d="M 145 340 L 185 430 M 245 340 L 210 430" class="flow-pulse" stroke="#7dd3fc"/>
+          <g class="flow-badge" transform="translate(195, 392)"><circle r="11" stroke="#38bdf8"/><text>07</text></g>
+        </g>
+
+        <!-- 08: AZQ Screener/Insights -> AZQRealtime Go Gateway (2-way WS/HTTP) -->
+        <g class="flow" data-cat="edge">
+          <path d="M 302 310 L 478 310" class="flow-path" stroke="#38bdf8" marker-start="url(#arr-cyan)" marker-end="url(#arr-cyan)"/>
+          <path d="M 302 310 L 478 310" class="flow-pulse" stroke="#7dd3fc"/>
+          <g class="flow-badge" transform="translate(390, 310)"><circle r="11" stroke="#38bdf8"/><text>08</text></g>
+        </g>
+
+        <!-- 09: Go Gateway <-> Rust Engine + OpenTick (2-way) -->
+        <g class="flow" data-cat="edge">
+          <path d="M 552 310 L 668 310" class="flow-path" stroke="#38bdf8" marker-start="url(#arr-cyan)" marker-end="url(#arr-cyan)"/>
+          <path d="M 552 310 L 668 310" class="flow-pulse" stroke="#7dd3fc"/>
+          <g class="flow-badge" transform="translate(610, 310)"><circle r="11" stroke="#38bdf8"/><text>09</text></g>
+        </g>
+
+        <!-- 10: WealthMgmt Frontend :5173 -> API Gateway :8001 (2-way) -->
+        <g class="flow" data-cat="edge">
+          <path d="M 545 130 C 610 175, 760 190, 860 275" class="flow-path" stroke="#38bdf8" marker-start="url(#arr-cyan)" marker-end="url(#arr-cyan)"/>
+          <path d="M 545 130 C 610 175, 760 190, 860 275" class="flow-pulse" stroke="#7dd3fc"/>
+          <g class="flow-badge" transform="translate(715, 198)"><circle r="11" stroke="#38bdf8"/><text>10</text></g>
+        </g>
+
+        <!-- 11: WealthMgmt Gateway :8001 <-> Monolith :8020 + 6 Domain Microservices (2-way) -->
+        <g class="flow" data-cat="edge">
+          <path d="M 885 345 L 885 415 M 850 325 L 780 420 M 920 325 L 1005 420 M 930 310 L 1110 310 M 925 335 L 1110 425" class="flow-path" stroke="#38bdf8" marker-start="url(#arr-cyan)" marker-end="url(#arr-cyan)"/>
+          <path d="M 885 345 L 885 415 M 850 325 L 780 420 M 920 325 L 1005 420 M 930 310 L 1110 310 M 925 335 L 1110 425" class="flow-pulse" stroke="#7dd3fc"/>
+          <g class="flow-badge" transform="translate(965, 368)"><circle r="11" stroke="#38bdf8"/><text>11</text></g>
+        </g>
+
+        <!-- 12: Go Gateway <-> TimescaleDB + Redis + Redpanda (2-way) -->
+        <g class="flow" data-cat="data">
+          <path d="M 505 348 C 480 480, 410 600, 330 710 M 520 348 C 520 500, 520 600, 515 710 M 535 348 C 590 500, 640 600, 675 710" class="flow-path" stroke="#10b981" marker-start="url(#arr-emerald)" marker-end="url(#arr-emerald)"/>
+          <path d="M 505 348 C 480 480, 410 600, 330 710 M 520 348 C 520 500, 520 600, 515 710 M 535 348 C 590 500, 640 600, 675 710" class="flow-pulse" stroke="#6ee7b7"/>
+          <g class="flow-badge" transform="translate(475, 575)"><circle r="11" stroke="#10b981"/><text>12</text></g>
+        </g>
+
+        <!-- 13: Redpanda -> DuckDB Worker :8095 -> DuckDB/Parquet (1-way ETL) -->
+        <g class="flow" data-cat="data">
+          <path d="M 650 755 L 405 755" class="flow-path" stroke="#10b981" marker-end="url(#arr-emerald)"/>
+          <path d="M 650 755 L 405 755" class="flow-pulse" stroke="#6ee7b7"/>
+          <g class="flow-badge" transform="translate(595, 755)"><circle r="11" stroke="#10b981"/><text>13</text></g>
+        </g>
+
+        <!-- 14: CommonChartKit <-> SQLite & DuckDB (2-way) -->
+        <g class="flow" data-cat="data">
+          <path d="M 180 515 L 135 710 M 220 515 L 250 710" class="flow-path" stroke="#10b981" marker-start="url(#arr-emerald)" marker-end="url(#arr-emerald)"/>
+          <path d="M 180 515 L 135 710 M 220 515 L 250 710" class="flow-pulse" stroke="#6ee7b7"/>
+          <g class="flow-badge" transform="translate(175, 622)"><circle r="11" stroke="#10b981"/><text>14</text></g>
+        </g>
+
+        <!-- 15: WealthMgmt Services <-> MongoDB + Neo4j + Consul (2-way) -->
+        <g class="flow" data-cat="data">
+          <path d="M 885 505 L 845 710 M 915 505 L 995 710 M 940 505 L 1135 710" class="flow-path" stroke="#10b981" marker-start="url(#arr-emerald)" marker-end="url(#arr-emerald)"/>
+          <path d="M 885 505 L 845 710 M 915 505 L 995 710 M 940 505 L 1135 710" class="flow-pulse" stroke="#6ee7b7"/>
+          <g class="flow-badge" transform="translate(945, 622)"><circle r="11" stroke="#10b981"/><text>15</text></g>
+        </g>
+
+        <!-- 16: Prometheus :9090 <- Scrapes Go/Rust/Gateways (1-way pull) -->
+        <g class="flow" data-cat="data">
+          <path d="M 705 348 C 720 520, 740 680, 740 855" class="flow-path" stroke="#10b981" marker-end="url(#arr-emerald)"/>
+          <path d="M 705 348 C 720 520, 740 680, 740 855" class="flow-pulse" stroke="#6ee7b7"/>
+          <g class="flow-badge" transform="translate(725, 622)"><circle r="11" stroke="#10b981"/><text>16</text></g>
+        </g>
+
+        <!-- 17: External Market Feeds -> CommonChartKit & Go Gateway (1-way ingest) -->
+        <g class="flow" data-cat="feeds">
+          <path d="M 1345 310 C 1280 230, 620 205, 305 295" class="flow-path" stroke="#f59e0b" marker-end="url(#arr-amber)"/>
+          <path d="M 1345 310 C 1280 230, 620 205, 305 295" class="flow-pulse" stroke="#fcd34d"/>
+          <path d="M 1345 430 C 1220 560, 650 560, 540 345" class="flow-path" stroke="#f59e0b" marker-end="url(#arr-amber)"/>
+          <path d="M 1345 430 C 1220 560, 650 560, 540 345" class="flow-pulse" stroke="#fcd34d"/>
+          <g class="flow-badge" transform="translate(1250, 268)"><circle r="11" stroke="#f59e0b"/><text>17</text></g>
+        </g>
+
+        <!-- 18: Kaalakanitham :8000 (Segregated Sibling, 2-way with Browser only) -->
+        <g class="flow" data-cat="edge">
+          <path d="M 290 112 C 450 215, 1180 650, 1380 845" class="flow-path" stroke="#64748b" stroke-dasharray="5 5" marker-start="url(#arr-cyan)" marker-end="url(#arr-cyan)"/>
+          <g class="flow-badge" transform="translate(1285, 760)"><circle r="11" stroke="#64748b"/><text>18</text></g>
+        </g>
+      </g>
+
+      <!-- ================= LOGO NODES ================= -->
+
+      <!-- 1. Browser Client -->
+      <g class="node" transform="translate(265, 95)" onclick="inspect('Browser Client', 'HTTPS / WebSocket / Lightweight Charts', 'User entry point for AZQ Screener, AZQ Insights, AZQ Realtime Pro, WealthMgmt & Vercel apps')">
+        <circle class="logo-ring" r="30" fill="#0f172a" stroke="#38bdf8" stroke-width="1.8"/>
+        <circle r="14" fill="none" stroke="#38bdf8" stroke-width="2"/>
+        <circle r="5" fill="#38bdf8"/>
+        <path d="M16 10 L27 10 M11 22 L16 14 M21 22 L16 14" stroke="#38bdf8" stroke-width="2" transform="translate(-16,-14)"/>
+        <text y="46" class="node-title">Web Browser</text>
+        <text y="59" class="node-port">HTTP / WS</text>
+      </g>
+
+      <!-- 2. WealthMgmt Vite/HTTP Frontend -->
+      <g class="node" transform="translate(545, 95)" onclick="inspect('WealthMgmt Dashboard', 'Port :5173 (Static / Vite UI)', 'Portfolio valuation, allocation, dividend & tax dashboard talking to API Gateway :8001')">
+        <circle class="logo-ring" r="28" fill="#0f172a" stroke="#38bdf8" stroke-width="1.8"/>
+        <polygon points="-11,-10 11,-10 0,13" fill="#a855f7" stroke="#facc15" stroke-width="1.6"/>
+        <text y="44" class="node-title">WealthMgmt UI</text>
+        <text y="57" class="node-port">:5173</text>
+      </g>
+
+      <!-- 3. Vercel Edge -->
+      <g class="node" transform="translate(900, 95)" onclick="inspect('Vercel Serverless Edge', 'azq-screener.vercel.app & azq-insights.vercel.app', 'Public production with strict AZQ_ADMIN_IPS allowlist & /tmp log storage')">
+        <circle class="logo-ring" r="28" fill="#020617" stroke="#a855f7" stroke-width="1.8"/>
+        <polygon points="0,-13 14,11 -14,11" fill="#ffffff"/>
+        <text y="44" class="node-title">Vercel Edge</text>
+        <text y="57" class="node-port">HTTPS :443</text>
+      </g>
+
+      <!-- 4. VercelAzqScreener & VercelAzqInsights -->
+      <g class="node" transform="translate(985, 95)" onclick="inspect('VercelAzqScreener & VercelAzqInsights', 'Local :8012 / :8013 | Prod Vercel', 'FastAPI + DuckDB + IP Observability bundles deployed to Vercel')">
+        <circle class="logo-ring" r="28" fill="#0f172a" stroke="#a855f7" stroke-width="1.8"/>
+        <path d="M-9 5 L-2 -9 L5 5 M-6 1 L2 1" stroke="#38bdf8" stroke-width="2.2" fill="none"/>
+        <circle cx="9" cy="-4" r="4" fill="#10b981"/>
+        <text y="44" class="node-title">Vercel Bundles</text>
+        <text y="57" class="node-port">:8012 / :8013</text>
+      </g>
+
+      <!-- 5. GitHub & Actions -->
+      <g class="node" transform="translate(1220, 95)" onclick="inspect('GitHub (rakihears)', 'rakihears/WealthManagement (Public) & rakihears/WealthMgmt (Private)', 'Source control & GitHub Actions CI harness')">
+        <circle class="logo-ring" r="28" fill="#0f172a" stroke="#a855f7" stroke-width="1.8"/>
+        <path d="M0 -13 C-8 -13 -13 -7 -13 0 C-13 6 -9 11 -4 13 C-3 13 -3 12 -3 11 V9 C-7 10 -8 7 -8 7 C-9 5 -10 4 -10 4 C-11 3 -10 3 -10 3 C-8 3 -7 5 -7 5 C-6 7 -4 6 -3 6 C-3 5 -2 4 -2 4 C-5 3 -8 2 -8 -3 C-8 -5 -7 -6 -6 -7 C-6 -8 -7 -10 -6 -11 C-6 -11 -4 -11 -2 -9 C-1 -9 1 -9 2 -9 C4 -11 6 -11 6 -11 C7 -10 6 -8 6 -7 C7 -6 8 -5 8 -3 C8 2 5 3 2 4 C3 5 3 6 3 7 V11 C3 12 3 13 4 13 C9 11 13 6 13 0 C13 -7 8 -13 0 -13 Z" fill="#f8fafc"/>
+        <text y="44" class="node-title">GitHub + Actions</text>
+        <text y="57" class="node-port">rakihears/*</text>
+      </g>
+
+      <!-- 6. AZQ Screener (FastAPI) -->
+      <g class="node" transform="translate(120, 310)" onclick="inspect('AZQ Screener', 'Port :8010 (/ Watchlist & /screener)', 'India (573) + US (500+) multi-timeframe EMA/RSI/Volume screener + Watchlist Intelligence')">
+        <circle class="logo-ring" r="30" fill="#0f172a" stroke="#10b981" stroke-width="2"/>
+        <circle r="13" fill="#059669"/>
+        <path d="M-2 -8 L-6 1 H0 L-2 8 L6 -1 H0 Z" fill="#ffffff"/>
+        <text y="46" class="node-title">AZQ Screener</text>
+        <text y="59" class="node-port">:8010 (FastAPI)</text>
+      </g>
+
+      <!-- 7. AZQ Insights (FastAPI) -->
+      <g class="node" transform="translate(265, 310)" onclick="inspect('AZQ Insights', 'Port :8011', 'Options Chain, PE-CE Diff, Strategy Simulator, Chart Studio & API Monitor')">
+        <circle class="logo-ring" r="30" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+        <circle r="13" fill="#0284c7"/>
+        <path d="M-7 5 L-2 -3 L3 2 L8 -6" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        <text y="46" class="node-title">AZQ Insights</text>
+        <text y="59" class="node-port">:8011 (FastAPI)</text>
+      </g>
+
+      <!-- 8. CommonChartKit (TradingView Lightweight) -->
+      <g class="node" transform="translate(195, 470)" onclick="inspect('CommonChartKit', 'Shared Library & Facade', 'TradingView Lightweight widget, MarketDataFacade, DB Switcher, Indicator Studio & IP Observability')">
+        <circle class="logo-ring" r="30" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+        <rect x="-12" y="-7" width="5" height="14" fill="#38bdf8" rx="1"/>
+        <rect x="-3" y="-12" width="5" height="19" fill="#10b981" rx="1"/>
+        <rect x="6" y="-3" width="5" height="10" fill="#f59e0b" rx="1"/>
+        <text y="46" class="node-title">CommonChartKit</text>
+        <text y="59" class="node-port">Shared Core</text>
+      </g>
+
+      <!-- 9. AZQRealtime Go Gateway -->
+      <g class="node" transform="translate(515, 310)" onclick="inspect('AZQRealtime Go Gateway', 'Port :8080 (Go + WebSocket + OpenTick)', 'High-speed tick fanout, /ws/ticks, Yahoo live fetcher, OpenTick backend & Walk-Forward API')">
+        <circle class="logo-ring" r="30" fill="#0f172a" stroke="#06b6d4" stroke-width="2"/>
+        <text y="4" font-size="14" font-weight="900" fill="#22d3ee" text-anchor="middle">GO</text>
+        <text y="46" class="node-title">Go Gateway</text>
+        <text y="59" class="node-port">:8080 (OpenTick)</text>
+      </g>
+
+      <!-- 10. AZQRealtime Rust Engine -->
+      <g class="node" transform="translate(705, 310)" onclick="inspect('AZQRealtime Rust Engine', 'Port :8090 (Rust)', 'Zero-lookahead Walk-Forward Backtester, EQL/EQH, Wedges/Channels, Black-Scholes Greeks')">
+        <circle class="logo-ring" r="30" fill="#0f172a" stroke="#f97316" stroke-width="2"/>
+        <circle r="11" fill="none" stroke="#fb923c" stroke-width="3" stroke-dasharray="4 3"/>
+        <text y="4" font-size="10" font-weight="900" fill="#fdba74" text-anchor="middle">RS</text>
+        <text y="46" class="node-title">Rust Engine</text>
+        <text y="59" class="node-port">:8090 (Compute)</text>
+      </g>
+
+      <!-- 11. WealthMgmt API Gateway -->
+      <g class="node" transform="translate(885, 310)" onclick="inspect('WealthMgmt API Gateway', 'Port :8001 (Docker + FastAPI)', 'Routes portfolio, tax, dividend, rebalancing, market-data & inflation requests with Consul discovery')">
+        <circle class="logo-ring" r="30" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+        <path d="M-10 -6 L0 -12 L10 -6 V6 L0 12 L-10 6 Z" fill="none" stroke="#38bdf8" stroke-width="2"/>
+        <circle r="3.5" fill="#10b981"/>
+        <text y="46" class="node-title">Wealth Gateway</text>
+        <text y="59" class="node-port">:8001</text>
+      </g>
+
+      <!-- 12. WealthMgmt Monolith -->
+      <g class="node" transform="translate(885, 460)" onclick="inspect('WealthMgmt Core Monolith', 'Port :8020 (Local Python)', 'Core wealth_tracker server (shifted from :8000 to avoid colliding with Kaalakanitham)')">
+        <circle class="logo-ring" r="28" fill="#0f172a" stroke="#facc15" stroke-width="1.8"/>
+        <path d="M-7 -6 C-7 -11 7 -11 7 -6 V0 H-7 Z" fill="#38bdf8"/>
+        <path d="M-7 0 H7 V6 C7 11 -7 11 -7 6 Z" fill="#facc15"/>
+        <text y="44" class="node-title">Wealth Monolith</text>
+        <text y="57" class="node-port">:8020</text>
+      </g>
+
+      <!-- 13. WealthMgmt Domain Microservices (Individual Logos) -->
+      <g class="node" transform="translate(765, 460)" onclick="inspect('Portfolio & Rebalancing Services', 'Ports :8006 / :8002', 'Holdings, asset-allocation & drift rebalancing microservices')">
+        <circle class="logo-ring" r="26" fill="#0f172a" stroke="#38bdf8" stroke-width="1.6"/>
+        <circle r="10" fill="none" stroke="#38bdf8" stroke-width="3" stroke-dasharray="22 40"/>
+        <circle r="10" fill="none" stroke="#10b981" stroke-width="3" stroke-dasharray="18 44" stroke-dashoffset="-24"/>
+        <text y="42" class="node-title">Portfolio/Rebal</text>
+        <text y="55" class="node-port">:8006 / :8002</text>
+      </g>
+
+      <g class="node" transform="translate(1015, 460)" onclick="inspect('Tax & Dividend Services', 'Ports :8005 / :8004', 'Capital gains tax rules & dividend payout/yield microservices')">
+        <circle class="logo-ring" r="26" fill="#0f172a" stroke="#10b981" stroke-width="1.6"/>
+        <text y="5" font-size="15" font-weight="800" fill="#34d399" text-anchor="middle">₹%</text>
+        <text y="42" class="node-title">Tax &amp; Dividend</text>
+        <text y="55" class="node-port">:8005 / :8004</text>
+      </g>
+
+      <g class="node" transform="translate(1140, 310)" onclick="inspect('Market Data & Inflation Services', 'Ports :8007 / :8008', 'Price feed & CPI inflation adjustment microservices')">
+        <circle class="logo-ring" r="26" fill="#0f172a" stroke="#f59e0b" stroke-width="1.6"/>
+        <path d="M-8 6 L-2 -2 L3 2 L9 -7" stroke="#fbbf24" stroke-width="2.2" fill="none"/>
+        <text y="42" class="node-title">MktData/Inflat</text>
+        <text y="55" class="node-port">:8007 / :8008</text>
+      </g>
+
+      <!-- ================= DATABASES & STREAMING (AUTHENTIC LOGOS) ================= -->
+
+      <!-- SQLite -->
+      <g class="node" transform="translate(120, 755)" onclick="inspect('SQLite', 'wealth_tracker.db & local state', 'Embedded relational DB for WealthMgmt & CommonChartKit local mode')">
+        <circle class="logo-ring" r="30" fill="#0f172a" stroke="#38bdf8" stroke-width="1.8"/>
+        <path d="M-9 -10 H5 L10 -5 V10 H-9 Z" fill="#0ea5e9" fill-opacity="0.25" stroke="#38bdf8" stroke-width="1.8"/>
+        <path d="M-5 5 C-2 -3 3 -6 8 -6 C4 -1 1 4 -2 8 Z" fill="#7dd3fc"/>
+        <text y="46" class="node-title">SQLite</text>
+        <text y="59" class="node-port">Embedded .db</text>
+      </g>
+
+      <!-- DuckDB -->
+      <g class="node" transform="translate(265, 755)" onclick="inspect('DuckDB + Parquet Worker', 'Port :8095 + In-Process OLAP', 'Columnar OLAP analytics & Parquet archive (DuckDB yellow circle mark)')">
+        <circle class="logo-ring" r="30" fill="#0f172a" stroke="#facc15" stroke-width="1.8"/>
+        <circle r="13" fill="#facc15"/>
+        <circle cx="-3" cy="-2" r="4" fill="#0f172a"/>
+        <rect x="3" y="-3" width="6" height="3" rx="1" fill="#0f172a"/>
+        <text y="46" class="node-title">DuckDB</text>
+        <text y="59" class="node-port">:8095 / OLAP</text>
+      </g>
+
+      <!-- TimescaleDB -->
+      <g class="node" transform="translate(410, 755)" onclick="inspect('TimescaleDB', 'Port :5432 (Docker)', 'Time-series hypertables for OHLCV ticks & candles (Timescale mark — not generic Postgres)')">
+        <circle class="logo-ring" r="30" fill="#0f172a" stroke="#f59e0b" stroke-width="1.8"/>
+        <path d="M0 -13 L11 -6 V6 L0 13 L-11 6 V-6 Z" fill="#f59e0b" fill-opacity="0.2" stroke="#fbbf24" stroke-width="2"/>
+        <path d="M-5 -5 H5 L-3 2 H4 L-4 8" fill="none" stroke="#fde047" stroke-width="2" stroke-linecap="round"/>
+        <text y="46" class="node-title">TimescaleDB</text>
+        <text y="59" class="node-port">:5432</text>
+      </g>
+
+      <!-- Redis -->
+      <g class="node" transform="translate(545, 755)" onclick="inspect('Redis', 'Port :6379 (Docker)', 'Low-latency quote cache, pub/sub & rate-limit windows')">
+        <circle class="logo-ring" r="30" fill="#0f172a" stroke="#ef4444" stroke-width="1.8"/>
+        <polygon points="0,-11 11,-5 0,1 -11,-5" fill="#ef4444"/>
+        <polygon points="0,-2 11,4 0,10 -11,4" fill="#dc2626"/>
+        <text y="46" class="node-title">Redis</text>
+        <text y="59" class="node-port">:6379</text>
+      </g>
+
+      <!-- Redpanda / Kafka -->
+      <g class="node" transform="translate(680, 755)" onclick="inspect('Redpanda (Kafka API)', 'Port :9092 (Docker)', 'High-throughput tick event streaming bus')">
+        <circle class="logo-ring" r="30" fill="#0f172a" stroke="#f43f5e" stroke-width="1.8"/>
+        <circle r="11" fill="#e11d48"/>
+        <circle cx="-4" cy="-3" r="2.2" fill="#fff"/><circle cx="4" cy="-3" r="2.2" fill="#fff"/>
+        <path d="M-5 4 Q0 8 5 4" stroke="#fff" stroke-width="1.8" fill="none"/>
+        <text y="46" class="node-title">Redpanda</text>
+        <text y="59" class="node-port">:9092</text>
+      </g>
+
+      <!-- MongoDB -->
+      <g class="node" transform="translate(845, 755)" onclick="inspect('MongoDB', 'Port :27017 (Docker)', 'Document store for WealthMgmt portfolio/tax/dividend microservices')">
+        <circle class="logo-ring" r="30" fill="#0f172a" stroke="#22c55e" stroke-width="1.8"/>
+        <path d="M0 -13 C6 -6 8 2 0 13 C-8 2 -6 -6 0 -13 Z" fill="#22c55e"/>
+        <line x1="0" y1="-8" x2="0" y2="12" stroke="#052e16" stroke-width="1.5"/>
+        <text y="46" class="node-title">MongoDB</text>
+        <text y="59" class="node-port">:27017</text>
+      </g>
+
+      <!-- Neo4j -->
+      <g class="node" transform="translate(995, 755)" onclick="inspect('Neo4j Graph DB', 'Ports :7474 / :7687 (Docker)', 'Asset & holding relationship graph database')">
+        <circle class="logo-ring" r="30" fill="#0f172a" stroke="#38bdf8" stroke-width="1.8"/>
+        <line x1="-8" y1="-6" x2="8" y2="-4" stroke="#38bdf8" stroke-width="1.6"/>
+        <line x1="-8" y1="-6" x2="0" y2="9" stroke="#38bdf8" stroke-width="1.6"/>
+        <line x1="8" y1="-4" x2="0" y2="9" stroke="#38bdf8" stroke-width="1.6"/>
+        <circle cx="-8" cy="-6" r="4.5" fill="#10b981"/>
+        <circle cx="8" cy="-4" r="4.5" fill="#38bdf8"/>
+        <circle cx="0" cy="9" r="4.5" fill="#f59e0b"/>
+        <text y="46" class="node-title">Neo4j</text>
+        <text y="59" class="node-port">:7474 / :7687</text>
+      </g>
+
+      <!-- Consul -->
+      <g class="node" transform="translate(1140, 755)" onclick="inspect('HashiCorp Consul', 'Port :8500 (Docker)', 'Service registry & health discovery for WealthMgmt microservices')">
+        <circle class="logo-ring" r="30" fill="#0f172a" stroke="#ec4899" stroke-width="1.8"/>
+        <circle r="7" fill="none" stroke="#f472b6" stroke-width="3" stroke-dasharray="18 8"/>
+        <circle cx="6" cy="-5" r="2.2" fill="#f472b6"/><circle cx="8" cy="2" r="2.2" fill="#f472b6"/><circle cx="4" cy="7" r="2.2" fill="#f472b6"/>
+        <text y="46" class="node-title">Consul</text>
+        <text y="59" class="node-port">:8500</text>
+      </g>
+
+      <!-- Prometheus -->
+      <g class="node" transform="translate(740, 900)" onclick="inspect('Prometheus', 'Port :9090 (Docker)', 'Metrics scraping & observability for Go/Rust & backend services')">
+        <circle class="logo-ring" r="28" fill="#0f172a" stroke="#f97316" stroke-width="1.8"/>
+        <circle r="11" fill="none" stroke="#f97316" stroke-width="2.2"/>
+        <path d="M-4 3 C-4 -3 0 -8 0 -8 C0 -8 4 -3 4 3 Z" fill="#fb923c"/>
+        <line x1="-6" y1="6" x2="6" y2="6" stroke="#fb923c" stroke-width="2"/>
+        <text y="44" class="node-title">Prometheus</text>
+        <text y="57" class="node-port">:9090</text>
+      </g>
+
+      <!-- ================= EXTERNAL FEEDS & SEGREGATED BOUNDARY ================= -->
+
+      <!-- Kotak Neo & Kite APIs (Backend Only) -->
+      <g class="node" transform="translate(1380, 310)" onclick="inspect('Kotak Neo & Kite Broker APIs', 'Strict Read-Only Backend Adapter', 'Option chain, quotes & history (zero money transactions enforced)')">
+        <circle class="logo-ring" r="28" fill="#0f172a" stroke="#f59e0b" stroke-width="1.8"/>
+        <polygon points="0,-12 12,0 0,12 -12,0" fill="#ef4444" stroke="#fbbf24" stroke-width="1.5"/>
+        <text y="44" class="node-title">Kotak / Kite APIs</text>
+        <text y="57" class="node-port">Read-Only Feed</text>
+      </g>
+
+      <!-- Yahoo Finance & Google Finance -->
+      <g class="node" transform="translate(1380, 435)" onclick="inspect('Yahoo & Google Finance', 'MarketDataFacade Feeds', 'Global & India OHLCV candles, indices & fallback quotes')">
+        <circle class="logo-ring" r="28" fill="#0f172a" stroke="#f59e0b" stroke-width="1.8"/>
+        <text x="-5" y="4" font-size="13" font-weight="900" fill="#c084fc" text-anchor="middle">Y!</text>
+        <text x="8" y="4" font-size="13" font-weight="900" fill="#34d399" text-anchor="middle">G</text>
+        <text y="44" class="node-title">Yahoo / Google</text>
+        <text y="57" class="node-port">HTTPS Feeds</text>
+      </g>
+
+      <!-- Kaalakanitham (Segregated Boundary) -->
+      <g class="node" transform="translate(1410, 880)" onclick="inspect('Kaalakanitham (Segregated)', 'd:\\Data\\Kaalakanitham | Port :8000', 'Independent Jyotisha Shastra app — zero cross-contamination with WealthManagement')">
+        <circle class="logo-ring" r="30" fill="#0f172a" stroke="#64748b" stroke-width="1.8" stroke-dasharray="4 3"/>
+        <circle r="11" fill="none" stroke="#eab308" stroke-width="1.6"/>
+        <polygon points="0,-9 8,5 -8,5" fill="none" stroke="#eab308" stroke-width="1.4"/>
+        <text y="46" class="node-title">Kaalakanitham</text>
+        <text y="59" class="node-port">:8000 (Isolated)</text>
+      </g>
+    </svg>
+  </div>
+
+  <div id="inspector">
+    <strong>Click any logo</strong>
+    <span>to inspect its port, protocol, and role in the holistic WealthManagement + AZQ architecture.</span>
+    <span class="meta">Arrows: → 1-way | ↔ 2-way | Glowing pulse = active data direction</span>
+  </div>
+
+  <script>
+    function inspect(title, meta, desc) {
+      document.getElementById('inspector').innerHTML =
+        `<strong>${title}</strong> <span class="meta">[${meta}]</span> <span>${desc}</span>`;
+    }
+    function filterFlows(cat, btn) {
+      document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('#flows .flow').forEach(el => {
+        if (cat === 'all' || el.dataset.cat === cat) el.classList.remove('dimmed');
+        else el.classList.add('dimmed');
+      });
+    }
+  </script>
+</body>
+</html>

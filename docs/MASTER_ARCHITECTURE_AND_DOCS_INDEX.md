@@ -7,6 +7,7 @@
 
 ## 1. High-Level Design (HLD) Architecture Diagrams (In Workspace)
 
+- **Holistic WealthManagement & AZQ Umbrella HLD (Logo-First, All Services & DBs, Numbered 1-Way/2-Way Glowing Flows)**: [`docs/architecture/holistic_wealthmanagement_hld.html`](./architecture/holistic_wealthmanagement_hld.html)
 - **AZQ Insights Interactive HLD (Animated Flows + CAP + All Sub-Modules)**: [`docs/architecture/azq_insights_hld.html`](./architecture/azq_insights_hld.html) (and [`azq_insights_architecture_hld.svg`](./architecture/azq_insights_architecture_hld.svg))
 - **AZQ Screener Interactive HLD (Animated Flows + CAP + All Sub-Modules)**: [`docs/architecture/azq_screener_hld.html`](./architecture/azq_screener_hld.html) (and [`azq_screener_architecture_hld.svg`](./architecture/azq_screener_architecture_hld.svg))
 - **AZQ Realtime Interactive HLD (Go + Rust + OpenTick + CAP Zones)**: [`docs/architecture/azq_realtime_hld.html`](./architecture/azq_realtime_hld.html)
